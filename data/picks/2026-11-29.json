@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-29",
+  "full_name": "mjmirza/app-store-compliance",
+  "reason": "利用 AI 預判 App Store 退件風險，開發者的上架防護神器。",
+  "repo": {
+    "full_name": "mjmirza/app-store-compliance",
+    "url": "https://github.com/mjmirza/app-store-compliance",
+    "description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+    "description_zh": "避免常見的 App Store 與 Google Play 退件。透過包含 128 種已記錄的退件模式與修復方法、隱私清單（privacy manifest）與資料安全檢查、117 個追蹤截止日期（EU AI Act、DSA、COPPA、年齡法規），以及針對 AI coding agents 的技能，提供實戰指南與提交前防護。",
+    "language": "Shell",
+    "stars": 8800,
+    "stars_period": 908,
+    "forks": 710,
+    "license": "NOASSERTION",
+    "categories": [
+      "行動開發",
+      "AI Agent",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/34001140?v=4",
+    "homepage": "https://mjmirza.github.io/app-store-compliance/",
+    "image": "https://raw.githubusercontent.com/mjmirza/app-store-compliance/HEAD/assets/first-try-approval.png",
+    "rank": 12
+  },
+  "card": {
+    "hook": "App 上架一直被退件？",
+    "tagline": "預防 App Store 與 Google Play 審核失敗的實戰指南。",
+    "points": [
+      {
+        "icon": "🛡️",
+        "title": "防退件模式",
+        "text": "收錄 128 種常見退件原因與修復方法。"
+      },
+      {
+        "icon": "⚖️",
+        "title": "法規自動檢查",
+        "text": "包含 Privacy Manifest 與各國隱私法規追蹤。"
+      },
+      {
+        "icon": "🤖",
+        "title": "AI Agent 支援",
+        "text": "針對 AI coding agents 優化的檢查技能。"
+      }
+    ],
+    "audience": "iOS 與 Android App 開發者",
+    "image_prompt": "A high-tech shield protecting a small glowing app icon from a storm of red warning symbols. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AppStore退件",
+    "#GooglePlay政策",
+    "#PrivacyManifest",
+    "#iOSAndroid開發",
+    "#AI智能開發"
+  ],
+  "image": "picks/2026-11-29.jpg"
+}

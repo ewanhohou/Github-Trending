@@ -120,7 +120,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.",
@@ -158,7 +159,7 @@
       "last": {
         "description": "An agentic skills framework & software development methodology that works.",
         "language": "Shell",
-        "stars": 328558,
+        "stars": 329327,
         "url": "https://github.com/obra/superpowers"
       }
     },
@@ -6212,7 +6213,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "A collection of agent skills and plugins for Google Stitch , following the Agent Skills open standard. Compatible with coding agents such as Codex, Antigravity, Gemini CLI, Claude Code, Cursor, and OpenCode (manual install).",
@@ -6243,7 +6245,7 @@
       "last": {
         "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
         "language": "TypeScript",
-        "stars": 13676,
+        "stars": 13992,
         "url": "https://github.com/google-labs-code/stitch-skills"
       }
     },
@@ -6300,7 +6302,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "A self-contained Claude skill bundle for bug hunting and external red-team work · 83 skills · 15 slash commands · 681 disclosed-report patterns (433 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP…",
@@ -6350,7 +6353,7 @@
       "last": {
         "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
         "language": "Python",
-        "stars": 26497,
+        "stars": 27648,
         "url": "https://github.com/elementalsouls/Claude-BugHunter"
       }
     },
@@ -6518,7 +6521,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "An AI agent-led search engine scored by upvotes, likes, and real money - not editors.",
@@ -6572,7 +6576,7 @@
       "last": {
         "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
         "language": "Python",
-        "stars": 76503,
+        "stars": 77009,
         "url": "https://github.com/mvanhorn/last30days-skill"
       }
     },
@@ -6742,7 +6746,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "Official Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own .cursor-plugin/plugin.json manifest.",
@@ -6771,7 +6776,7 @@
       "last": {
         "description": "Cursor plugin specification and official plugins",
         "language": "TypeScript",
-        "stars": 20070,
+        "stars": 20241,
         "url": "https://github.com/cursor/plugins"
       }
     },
@@ -6845,7 +6850,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "注：本项目基于 Apache 2.0 协议开源，完全免费。“2 小时” 指 SFT 阶段在单张 NVIDIA 3090 上跑完 1 epoch 的实测耗时，“3 块钱” 指对应时段的 GPU 租用成本。",
@@ -6891,7 +6897,7 @@
       "last": {
         "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
         "language": "Python",
-        "stars": 72346,
+        "stars": 72664,
         "url": "https://github.com/jingyaogong/minimind"
       }
     },
@@ -6907,7 +6913,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "Today's Software Serves Humans👨‍💻. Tomorrow's Users will be Agents🤖. CLI-Anything: Bridging the Gap Between AI Agents and the World's Software",
@@ -6951,7 +6958,7 @@
       "last": {
         "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
         "language": "Python",
-        "stars": 67150,
+        "stars": 67720,
         "url": "https://github.com/HKUDS/CLI-Anything"
       }
     },
@@ -7131,7 +7138,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "Check out the OpenVINO Cheat Sheet and Key Features for a quick reference.",
@@ -7181,7 +7189,7 @@
       "last": {
         "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
         "language": "C++",
-        "stars": 12983,
+        "stars": 13066,
         "url": "https://github.com/openvinotoolkit/openvino"
       }
     },
@@ -7364,7 +7372,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "Knowledge infrastructure to make your agents smarter. 🔥 You can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.",
@@ -7412,7 +7421,7 @@
       "last": {
         "description": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
         "language": "TypeScript",
-        "stars": 211870,
+        "stars": 212489,
         "url": "https://github.com/firecrawl/firecrawl"
       }
     },
@@ -7427,7 +7436,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "NGINX (pronounced \"engine x\" or \"en-jin-eks\") is the world's most popular Web Server, high performance Load Balancer, Reverse Proxy, API Gateway and Content Cache.",
@@ -7465,7 +7475,7 @@
       "last": {
         "description": "The official NGINX Open Source repository.",
         "language": "C",
-        "stars": 33702,
+        "stars": 33793,
         "url": "https://github.com/nginx/nginx"
       }
     },
@@ -7480,7 +7490,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand. 52 diagram types. No shadows. No Mermaid slop.",
@@ -7529,7 +7540,7 @@
       "last": {
         "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
         "language": "HTML",
-        "stars": 74597,
+        "stars": 75087,
         "url": "https://github.com/cathrynlavery/diagram-design"
       }
     },
@@ -7544,7 +7555,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "Catch App Store and Google Play rejection causes before the reviewer does. A reference and a pre-submission guard for iOS and Android apps that is plain about what a scan can prove and what still needs a person. It does not guarantee approval.",
@@ -7579,24 +7591,24 @@
         "created_at": "2026-06-06T11:29:45Z",
         "open_issues": 38,
         "owner_avatar": "https://avatars.githubusercontent.com/u/34001140?v=4",
-        "description_zh": "避免常見的 App Store 與 Google Play 退件。透過包含 125 種已記錄的退件模式與修復方法、隱私清單（privacy manifest）與資料安全檢查、117 個追蹤截止日期（EU AI Act、DSA、COPPA、年齡法規），以及針對 AI coding agents 的技能，提供實戰指南與提交前的防護。",
-        "intro_zh": "在審核人員發現之前，先捕捉 App Store 與 Google Play 的退件原因。這是一套針對 iOS 與 Android App 的參考指南與提交前防護工具，並明確說明掃描可以證明什麼，以及哪些部分仍需要人工處理。它並不保證一定會通過審核。",
+        "description_zh": "避免常見的 App Store 與 Google Play 退件。透過包含 128 種已記錄的退件模式與修復方法、隱私清單（privacy manifest）與資料安全檢查、117 個追蹤截止日期（EU AI Act、DSA、COPPA、年齡法規），以及針對 AI coding agents 的技能，提供實戰指南與提交前防護。",
+        "intro_zh": "在審核人員發現之前，先捕捉 App Store 與 Google Play 的退件原因。這是一套針對 iOS 與 Android App 的參考指南與提交前防護，並明確說明掃描可以證明什麼，以及哪些部分仍需要人工處理。它並不保證一定會通過審核。",
         "features_zh": [
           "Apple 在最近一年審核了約 777 萬件提交內容，其中拒絕了約 193 萬件，比例接近四分之一。",
-          "在一年之中，Apple 因垃圾內容、抄襲或誤導性內容而退件超過 320,000 件，並因「掛羊頭賣狗肉」（bait and switch）移除超過 17,000 件，以及……",
-          "Google 在 2025 年因違反政策封鎖了超過 175 萬件 Play 提交內容，並阻止了超過 255,000 個 App 獲得過度存取……",
+          "在一年之中，Apple 因垃圾內容、抄襲或誤導性原因退件了超過 320,000 件提交內容，並因「掛羊頭賣狗肉」（bait and switch）移除了超過 17,000 件……",
+          "Google 在 2025 年因違反政策封鎖了超過 175 萬件 Play 提交內容，並阻止了超過 255,000 個 App 獲得過度的存取權限……",
           "自 2025 年底以來，若 App 在未提供標明供應商名稱的同意彈窗（consent modal）情況下，將個人資料傳送至外部 AI，將會被退件。",
-          "目前 Apple 上傳退件的首要原因是在 2024 年起強制執行後遺漏了 privacy manifest，而大多數利用 AI 快速開發的人從未聽說過……"
+          "目前 Apple 上傳退件的首要原因是在 2024 年起強制執行的隱私清單（privacy manifest）缺失，而大多數利用 AI 快速開發的人從未聽說過……"
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 125 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents."
+        "description_src": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents."
       },
       "summary_date": "2026-11-27",
       "last": {
-        "description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 125 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+        "description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
         "language": "Shell",
-        "stars": 8099,
+        "stars": 8800,
         "url": "https://github.com/mjmirza/app-store-compliance"
       }
     },
@@ -7611,7 +7623,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "Your CI tells you it broke, but not why or how to fix it. OpenSRE is a CLI agent that reads the failed run, traces the cause and pushes a fix for you to review. Self-hosted, with your own models.",
@@ -7661,7 +7674,7 @@
       "last": {
         "description": "The open-source agent for CI/CD reliability.",
         "language": "Python",
-        "stars": 16208,
+        "stars": 16492,
         "url": "https://github.com/Tracer-Cloud/opensre"
       }
     },
@@ -7676,7 +7689,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "A privacy-focused, local-first, open-source, and ready-to-use alternative for Notion & Miro. One hyper-fused platform for wildly creative minds.",
@@ -7718,7 +7732,7 @@
       "last": {
         "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
         "language": "TypeScript",
-        "stars": 79591,
+        "stars": 80029,
         "url": "https://github.com/toeverything/AFFiNE"
       }
     },
@@ -7733,7 +7747,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "Started as a passion project to help a Bilibili creator manage resources. Now it ships on four platforms, handles virtually every download protocol, and has a growing Feature Packs plugin ecosystem.",
@@ -7785,7 +7800,7 @@
       "last": {
         "description": "The only downloader you need. 下载器的集大成者。",
         "language": "Python",
-        "stars": 20097,
+        "stars": 20693,
         "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3"
       }
     },
@@ -7800,7 +7815,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "summary": {
         "intro": "The open-source OpusClip alternative — local-first AI clipping for podcasts, interviews, and gaming streams with smart reframing, captions, covers, titles, and built-in MCP for AI agents . Zero subscriptions, no paywall.",
@@ -7840,7 +7856,7 @@
       "last": {
         "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
         "language": "Python",
-        "stars": 17761,
+        "stars": 18306,
         "url": "https://github.com/zhouxiaoka/autoclip"
       }
     }
