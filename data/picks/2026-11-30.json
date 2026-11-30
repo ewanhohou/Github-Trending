@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "full_name": "cursor/plugins",
+  "reason": "Cursor 官方插件規範，讓 AI 編輯器開發更強大的關鍵。",
+  "repo": {
+    "full_name": "cursor/plugins",
+    "url": "https://github.com/cursor/plugins",
+    "description": "Cursor plugin specification and official plugins",
+    "description_zh": "Cursor plugin 規範與官方 plugins",
+    "language": "TypeScript",
+    "stars": 20480,
+    "stars_period": 175,
+    "forks": 2402,
+    "license": "",
+    "categories": [
+      "開發者工具"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/126759922?v=4",
+    "homepage": "",
+    "image": "",
+    "rank": 5
+  },
+  "card": {
+    "hook": "讓 Cursor AI 變超強的秘密武器",
+    "tagline": "Cursor 官方插件規範，讓 AI 更懂你的開發工具與框架",
+    "points": [
+      {
+        "icon": "🔌",
+        "title": "官方標準規範",
+        "text": "統一的 plugin.json 格式，讓 AI 快速上手"
+      },
+      {
+        "icon": "🛠️",
+        "title": "深度整合工具",
+        "text": "針對熱門 Framework 與 SaaS 提供專屬支援"
+      },
+      {
+        "icon": "📂",
+        "title": "結構超簡單",
+        "text": "每個插件都是獨立目錄，開發與管理超直覺"
+      }
+    ],
+    "audience": "想讓 AI 寫 Code 更精準的開發者",
+    "image_prompt": "A high-tech modular power adapter plugging into a glowing neural network core. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#CursorAI",
+    "#AI編輯器",
+    "#TypeScript",
+    "#開發者工具",
+    "#Plugin開發"
+  ],
+  "image": "picks/2026-11-30.jpg"
+}
