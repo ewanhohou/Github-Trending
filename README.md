@@ -122,7 +122,7 @@ New Meta apps can only use the Instagram API's **Unified login**, which needs th
 
 If the token stops working (for example after you remove the app in your business settings), Telegram tells you; generate a new one, save it as `INSTAGRAM_TOKEN` and deploy again.
 
-Threads tokens expire after 60 days; the Worker refreshes it once a day and tells you on Telegram if that fails, in which case open `/auth` again. The topics are listed in `worker/topics.json`, the first being the default; push a change and the Worker redeploys. A topic is at most 50 characters and can't contain `.` or `&`. Your time zone and the hours you can reply to comments are `OWNER_TZ` and `OWNER_HOURS` in `worker/wrangler.jsonc` (Sydney, 8–23 by default); scheduling only picks a slot where you're available for the hour after posting. When you add a permission later, add it in Meta and open `/auth` again.
+Threads tokens expire after 60 days; the Worker refreshes it once a day and tells you on Telegram if that fails, in which case open `/auth` again. The topics are listed in `worker/topics.json`, the first being the default; push a change and the Worker redeploys. A topic is at most 50 characters and can't contain `.` or `&`. Your time zone and the hours you can reply to comments are `OWNER_TZ` and `OWNER_HOURS` in `worker/wrangler.jsonc` (Sydney, 8–24 by default); scheduling only picks a slot where you're available for the hour after posting.Every 4th scheduled post goes to the slot with the least data, so the hours can be compared; send `/stats` to the bot on Telegram to see all posts broken down by hour, weekday, topic and content type. When you add a permission later, add it in Meta and open `/auth` again.
 
 ## Environment variables
 

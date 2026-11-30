@@ -7,3 +7,4 @@ __pycache__/
 data/picks/*.post.txt
 voice.local.md
 node_modules/
+worker/.build/

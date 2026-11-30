@@ -14,7 +14,7 @@
     // 你所在的時區與方便回留言的時段（當地幾點到幾點）：排程只挑發文後 1 小時都在這段時間內的時段
     "OWNER_TZ": "Australia/Sydney",
     "OWNER_LABEL": "雪梨",
-    "OWNER_HOURS": "8-23",
+    "OWNER_HOURS": "8-24",
     "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it"
   }
   // 可以選的頻道（主題標籤）在 topics.json，第一個是預設

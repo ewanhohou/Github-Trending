@@ -2,6 +2,9 @@
   "name": "github-trending-threads",
   "private": true,
   "type": "module",
+  "scripts": {
+    "test": "npx --yes wrangler@4.149.0 deploy --dry-run --outdir .build >/dev/null && for f in test/*.test.mjs; do node \"$f\" .build/index.js || exit 1; done"
+  },
   "dependencies": {
     "opencc-js": "1.4.2"
   }

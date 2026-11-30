@@ -122,7 +122,7 @@ Public repo 使用 GitHub Actions 不計費，每次執行約 1～2 分鐘。
 
 token 失效時（例如你在商業設定裡移除了這個 app），Telegram 會通知，重新產生一組存進 `INSTAGRAM_TOKEN` 再部署就好。
 
-Threads 的 token 60 天到期，Worker 每天自動更新一次；更新失敗會在 Telegram 通知，重新打開 `/auth` 授權就好。頻道清單在 `worker/topics.json`，第一個是預設，改完 push 就會重新部署。頻道名稱最多 50 字，不能有 `.` 和 `&`。你所在的時區和方便回留言的時段在 `worker/wrangler.jsonc` 的 `OWNER_TZ`、`OWNER_HOURS`（預設雪梨 8～23 點），排程只會挑發文後 1 小時你都方便回留言的時段。之後要加權限時，在 Meta 加好再重新打開 `/auth` 授權一次。
+Threads 的 token 60 天到期，Worker 每天自動更新一次；更新失敗會在 Telegram 通知，重新打開 `/auth` 授權就好。頻道清單在 `worker/topics.json`，第一個是預設，改完 push 就會重新部署。頻道名稱最多 50 字，不能有 `.` 和 `&`。你所在的時區和方便回留言的時段在 `worker/wrangler.jsonc` 的 `OWNER_TZ`、`OWNER_HOURS`（預設雪梨 8～24 點），排程只會挑發文後 1 小時你都方便回留言的時段。每 4 篇排程會有 1 篇改排到資料最少的時段，累積各時段的數據；在 Telegram 傳 `/stats` 給機器人可以看全部貼文依時段、星期、頻道、內容類型的成效。之後要加權限時，在 Meta 加好再重新打開 `/auth` 授權一次。
 
 ## 環境變數
 

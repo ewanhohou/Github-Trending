@@ -5,7 +5,8 @@
 //
 // /auth            用 Threads 帳號授權（只有 app 的 Threads 測試人員能授權），完成後順便設定 Telegram webhook
 // /auth/callback   授權完成的轉址
-// /telegram        Telegram webhook，處理按鈕、你回覆留言通知的文字，以及 /ig_backfill（把之前的貼文補發到 IG）
+// /telegram        Telegram webhook，處理按鈕、你回覆留言通知的文字，以及指令：
+//                  /stats（成效統計）、/ig_backfill（把之前的貼文補發到 IG）
 // 排程每 15 分鐘跑一次：發排好的文、發文 1 小時後回報成績、檢查新留言、每小時更新成效、每天更新 token、每週一送週報
 
 import * as OpenCC from "opencc-js/cn2t";
@@ -31,6 +32,7 @@ const TAIPEI_OFFSET = 8 * HOUR;
 const METRICS = ["views", "likes", "replies", "reposts", "quotes", "shares"];
 // 自己的貼文累積到這麼多篇有成效資料，才改用自己的數據挑時段
 const MIN_POSTS_FOR_BEST_TIME = 10;
+const KIND_LABELS = { daily: "每日精選", weekly: "每週 Top 5", model: "AI 模型", stars: "星數里程碑" };
 const HISTORY_LIMIT = 100;
 // 免費方案每次執行最多 50 個對外請求，成效分批更新
 const INSIGHTS_PER_RUN = 20;
@@ -41,6 +43,11 @@ const HIDDEN_STATUSES = ["HIDDEN", "COVERED", "BLOCKED", "RESTRICTED"];
 const toTraditional = OpenCC.Converter({ from: "cn", to: "twp" });
 // 還沒有自己的數據時，台北時間的時段偏好順序（台灣 Threads 平日晚上互動最高，中午次之）
 const DEFAULT_HOURS = [21, 20, 22, 19, 18, 12, 17, 16, 13, 15, 14, 11, 10, 23, 9];
+// 每 EXPLORE_EVERY 篇排程就挑一個資料最少的時段試試，不然只會一直發在同一個時段，永遠比不出別的時段好不好
+const EXPLORE_EVERY = 4;
+const EXPLORE_HOURS = [20, 19, 18, 12, 13, 17, 21, 22, 8];
+// 剛發的文觀看數還在長，比較時段只算發文超過這麼久的
+const SETTLED_AFTER = 2 * 24 * 3600 * 1000;
 
 export default {
   async fetch(request, env) {
@@ -168,8 +175,11 @@ async function onTelegram(request, env) {
   const chatId = query ? query.message?.chat?.id : update.message?.chat?.id;
   if (String(chatId) !== String(env.TELEGRAM_CHAT_ID)) return new Response("ok");
   try {
-    if (/^\/ig_backfill(@\w+)?(\s|$)/.test(update.message?.text || "")) {
-      await queueBackfill(env, update.message.text.split(/\s+/)[1] === "stop");
+    const [command, arg] = commandOf(update.message?.text);
+    if (command === "ig_backfill") {
+      await queueBackfill(env, arg === "stop");
+    } else if (command === "stats") {
+      await sendStats(env, Date.now());
     } else if (update.message?.reply_to_message && update.message.text) {
       await replyWithOwnText(env, update.message);
     } else if (query?.data?.startsWith("c:")) {
@@ -183,6 +193,12 @@ async function onTelegram(request, env) {
     await notify(env, `❌ 按鈕處理失敗：${e.message}`).catch(() => {});
   }
   return new Response("ok");
+}
+
+// 「/stats」或「/stats@機器人名稱 參數」→ ["stats", "參數"]
+function commandOf(text) {
+  const m = /^\/(\w+)(?:@\w+)?(?:\s+(\S+))?/.exec(text || "");
+  return m ? [m[1].toLowerCase(), m[2]] : [];
 }
 
 async function handleButton(env, query, action, day, arg) {
@@ -370,23 +386,30 @@ async function runFollowups(env, now) {
 
 // 下一個最佳時段（台北時間整點）：照排名一個個試，跳過已經過了的、發文後 1 小時你那邊不方便回留言的
 async function nextSlot(env, now) {
-  const { hours, basis } = await rankedHours(env);
+  const { hours, basis, explore } = await rankedHours(env, now);
   for (let days = 0; days <= 1; days++) {
     for (const hour of hours) {
       const at = Date.parse(`${taipei(now + days * DAY).date}T${pad(hour)}:00:00+08:00`);
       if (at >= now + 10 * 60 * 1000 && awake(env, at)) {
-        const shifted = hour !== hours[0] ? `；${hours[0]} 點你那邊太晚或已經過了，改排 ${hour} 點` : "";
-        return { at, basis: basis + shifted };
+        const shifted = !explore && hour !== hours[0] ? `；${hours[0]} 點你那邊太晚或已經過了，改排 ${hour} 點` : "";
+        return { at, basis: explore ? `${basis}：${hour} 點目前只有 ${explore[hour] || 0} 篇資料` : basis + shifted };
       }
     }
   }
   return { at: now + 10 * 60 * 1000, basis: "找不到你方便的時段，10 分鐘後發" };
 }
 
-// 時段排名：自己的貼文夠多就照觀看中位數，不夠就用 DEFAULT_HOURS
-async function rankedHours(env) {
-  const posts = (await getJSON(env, "history", { posts: [] })).posts.filter((p) => p.metrics);
+// 時段排名：自己的貼文夠多就照觀看中位數，不夠就用 DEFAULT_HOURS。
+// 每 EXPLORE_EVERY 篇有一篇改排到資料最少的時段，累積各時段的數據
+async function rankedHours(env, now) {
+  const all = (await getJSON(env, "history", { posts: [] })).posts;
   const fallback = [...DEFAULT_HOURS, ...Array.from({ length: 24 }, (_, h) => h).filter((h) => !DEFAULT_HOURS.includes(h))];
+  if (all.length % EXPLORE_EVERY === EXPLORE_EVERY - 1) {
+    const counts = Object.fromEntries(hourStats(all.filter((p) => p.metrics)).map((b) => [b.hour, b.count]));
+    const hours = [...EXPLORE_HOURS].sort((a, b) => (counts[a] || 0) - (counts[b] || 0));
+    return { hours: [...hours, ...fallback.filter((h) => !hours.includes(h))], basis: "這篇試試資料比較少的時段", explore: counts };
+  }
+  const posts = all.filter((p) => p.metrics && p.at <= now - SETTLED_AFTER);
   if (posts.length < MIN_POSTS_FOR_BEST_TIME) {
     return { hours: fallback, basis: `台灣 Threads 平日晚上互動最高；累積 ${MIN_POSTS_FOR_BEST_TIME} 篇成效後改用你自己的數據（目前 ${posts.length} 篇）` };
   }
@@ -967,6 +990,53 @@ async function fetchFollowers(auth) {
   });
   const item = (data || []).find((d) => d.name === "followers_count");
   return item?.total_value?.value ?? item?.values?.at(-1)?.value ?? null;
+}
+
+// /stats：全部貼文的成效，用來決定時段和內容方向
+async function sendStats(env, now) {
+  const history = await getJSON(env, "history", { posts: [] });
+  const posts = history.posts.filter((p) => p.metrics);
+  if (!posts.length) return notify(env, "還沒有成效資料。");
+  const settled = posts.filter((p) => p.at <= now - SETTLED_AFTER);
+  const views = (list) => list.map((p) => p.metrics.views);
+  const lines = [`📊 <b>成效統計</b>：${posts.length} 篇（${shortDate(posts[0].at)}～${shortDate(posts.at(-1).at)}）`];
+  lines.push(`👀 觀看中位數 ${median(views(posts))}・總觀看 ${views(posts).reduce((a, b) => a + b, 0)}`);
+  const followers = history.followers || [];
+  if (followers.length) {
+    const first = followers[0];
+    lines.push(`👥 追蹤者 ${followers.at(-1).count}（${shortDate(Date.parse(first.date))} 起 ${signed(followers.at(-1).count - first.count)}）`);
+  }
+  const groups = (title, list, keyOf, labelOf) => {
+    const buckets = {};
+    for (const p of list) (buckets[keyOf(p)] ||= []).push(p);
+    const rows = Object.entries(buckets).sort(([a], [b]) => (a < b ? -1 : 1));
+    if (!rows.length) return;
+    lines.push("", title);
+    for (const [key, list] of rows) {
+      const m = (k) => median(list.map((p) => p.metrics[k] || 0));
+      lines.push(`　${labelOf(key)}：👀 ${m("views")}・❤️ ${m("likes")}・💬 ${m("replies")}（${list.length} 篇）`);
+    }
+  };
+  groups(`⏰ 各時段（台北，只算發文超過 2 天的 ${settled.length} 篇，中位數）：`, settled, (p) => pad(taipei(p.at).hour), (h) => {
+    const local = ownerTime(env, Date.parse(`${taipei(now).date}T${h}:00:00+08:00`)).hour;
+    return `${h} 點（${escape(ownerLabel(env))} ${pad(local)} 點）`;
+  });
+  const weekdays = "日一二三四五六";
+  groups("📅 星期幾（台北）：", settled, (p) => taipei(p.at).weekday, (d) => `星期${weekdays[d]}`);
+  groups("🏷 頻道：", posts.filter((p) => p.topic !== undefined), (p) => p.topic || "不加頻道", escape);
+  groups("🧩 內容類型：", posts.filter((p) => p.kind), (p) => p.kind, (k) => KIND_LABELS[k] || escape(k));
+  lines.push("", "🏆 觀看最高：");
+  for (const p of [...posts].sort((a, b) => b.metrics.views - a.metrics.views).slice(0, 5)) {
+    lines.push(`　👀 ${p.metrics.views} <a href="${escape(p.permalink)}">${escape(p.hook || "（沒有文字）")}</a>（${shortDate(p.at)} ${pad(taipei(p.at).hour)} 點）`);
+  }
+  const { at, basis } = await nextSlot(env, now);
+  lines.push("", `👉 下一篇排程會排在 ${escape(slotLabel(env, at, now))}：${escape(basis)}`);
+  await telegram(env, "sendMessage", {
+    chat_id: env.TELEGRAM_CHAT_ID,
+    text: lines.join("\n").slice(0, 4096),
+    parse_mode: "HTML",
+    disable_web_page_preview: true,
+  });
 }
 
 async function weeklyReport(env, now) {
