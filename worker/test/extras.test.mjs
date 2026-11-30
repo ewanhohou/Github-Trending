@@ -82,7 +82,7 @@ const subrequests = calls.length;
 assert.ok(subrequests < 45, `用了 ${subrequests} 個請求`);
 console.log(`carousel ok (${subrequests} requests)`);
 
-// 2. 里程碑：那天精選發過就引用，純文字；IG 用原本的說明圖
+// 2. 里程碑：那天精選發過就引用，純文字；IG 用 image 那張
 store.set("post:2026-11-03", JSON.stringify({ postId: "orig3", replied: true }));
 calls = [];
 await press("post:2026-12-01-stars", "🎉 破 1 萬星");
@@ -108,3 +108,24 @@ const schedule = JSON.parse(store.get("schedule"));
 const gap = Math.abs(schedule["2026-12-03"].at - schedule["2026-12-03-model"].at);
 assert.ok(gap >= 3 * 3600 * 1000, `只隔了 ${gap / 3600000} 小時`);
 console.log("schedule gap ok");
+
+// 4. 準時觸發 GitHub 日報：08:30 那次觸發一次，同一天不重複；週日 09:00 觸發週報
+env.GH_DISPATCH_TOKEN = "ghp"; env.GITHUB_REPO = "o/r";
+const realFetch = globalThis.fetch;
+const dispatches = [];
+globalThis.fetch = async (input, init = {}) => {
+  const url = new URL(typeof input === "string" ? input : input.url);
+  if (url.host === "api.github.com") { dispatches.push({ path: url.pathname, body: JSON.parse(init.body), auth: init.headers.Authorization }); return new Response(null, { status: 204 }); }
+  return realFetch(input, init);
+};
+store.delete("schedule");
+await worker.scheduled({ scheduledTime: Date.parse("2026-12-03T08:30:00+08:00") }, env);
+await worker.scheduled({ scheduledTime: Date.parse("2026-12-03T08:31:00+08:00") }, env);
+await worker.scheduled({ scheduledTime: Date.parse("2026-12-03T08:45:00+08:00") }, env);
+assert.equal(dispatches.length, 1);
+assert.equal(dispatches[0].path, "/repos/o/r/actions/workflows/report.yml/dispatches");
+assert.deepEqual(dispatches[0].body, { ref: "main", inputs: { kind: "daily", notify: "true", only_if_missing: "true" } });
+assert.equal(dispatches[0].auth, "Bearer ghp");
+await worker.scheduled({ scheduledTime: Date.parse("2026-12-06T09:00:00+08:00") }, env); // 週日
+assert.deepEqual(dispatches.slice(1).map((d) => d.body.inputs.kind), ["weekly"]);
+console.log("dispatch ok");

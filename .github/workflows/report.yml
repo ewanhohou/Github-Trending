@@ -1,5 +1,7 @@
 name: Trending report
 
+# GitHub 的排程常常晚好幾個小時，設定了 GH_DISPATCH_TOKEN 的話由 Cloudflare Worker 準時觸發（only_if_missing），
+# 這裡的排程當備援：報告已經有了就跳過
 on:
   schedule:
     - cron: "30 0 * * *"  # 每日 08:30（台北）
@@ -16,6 +18,10 @@ on:
         description: 是否發送 Telegram 通知
         type: boolean
         default: true
+      only_if_missing:
+        description: 今天的報告已經有了就不跑（Worker 觸發時用）
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,7 +33,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          KIND: ${{ inputs.kind }}
+          ONLY_IF_MISSING: ${{ inputs.only_if_missing }}
+        run: |
+          skip=false
+          if [ "$EVENT" = "schedule" ] || [ "$ONLY_IF_MISSING" = "true" ]; then
+            if [ "$SCHEDULE" = "0 1 * * 0" ] || [ "$KIND" = "weekly" ]; then f="data/weekly/$(TZ=Asia/Taipei date +%G-W%V).json"
+            else f="data/daily/$(TZ=Asia/Taipei date +%F).json"; fi
+            if [ -f "$f" ]; then skip=true; echo "$f already exists, skipping"; fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
   report:
+    needs: check
+    if: needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

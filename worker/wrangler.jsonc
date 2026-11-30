@@ -15,9 +15,11 @@
     "OWNER_TZ": "Australia/Sydney",
     "OWNER_LABEL": "雪梨",
     "OWNER_HOURS": "8-24",
+    // 有設定 GH_DISPATCH_TOKEN 時，準時觸發這個 repo 的日報與週報
+    "GITHUB_REPO": "ewanhohou/Github-Trending",
     "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it"
   }
   // 可以選的頻道（主題標籤）在 topics.json，第一個是預設
   // Secrets（由 .github/workflows/worker.yml 從 repo Secrets 同步）：
-  // TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, THREADS_APP_ID, THREADS_APP_SECRET，有設定的話還有 VOICE_PROMPT、INSTAGRAM_TOKEN
+  // TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, THREADS_APP_ID, THREADS_APP_SECRET，有設定的話還有 VOICE_PROMPT、INSTAGRAM_TOKEN、GH_DISPATCH_TOKEN
 }

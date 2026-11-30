@@ -2,7 +2,7 @@
 
 - weekly：每週日，這週 GitHub Trending 前 5 名的輪播（封面加每個 repo 一張）
 - model：每週三、六，Hugging Face 上這週最熱門的開源 AI 模型
-- stars：其他平日，之前介紹過的 repo 星數破里程碑時發一篇，引用當天那篇精選
+- stars：其他平日，之前介紹過的 repo 星數破里程碑時發一篇，引用當天那篇精選，說明圖重畫成最新的星數
 
 資料存在 data/picks/<id>.json（worker 從這裡讀），圖在 docs/picks/，貼文在 data/picks/<id>.post.txt（不進 repo）。
 id：weekly 是週次（2026-W48），model 是 <日期>-model，stars 是 <日期>-stars。
@@ -319,6 +319,16 @@ def build_stars(day: date) -> dict | None:
     text = "\n".join(lines)
     _save_text(post_id, text)
 
+    # 重畫一張說明圖：當天那張的星數是介紹那天的，改成「之前 → 現在」。背景沿用當天的
+    image = PICKS_DOCS / f"{post_id}.jpg"
+    repo = {**pick["repo"], "stars": now}
+    stats = [{"icon": "⭐", "text": f"{_stars_label(old)} → {_stars_label(now)}"}, {"text": growth, "up": True}]
+    if repo.get("language"):
+        stats.append({"text": repo["language"]})
+    if not render_card({**pick, "repo": repo}, image, label_icon="🎉", label=f"破 {_stars_label(threshold)}{'' if threshold >= 10000 else ' '}星",
+                       stats=stats):
+        image = config.DOCS_DIR / pick["image"]
+
     # 門檻記下來就不會再發；比它小的門檻也一起記，免得之後又說破 5,000
     announced = json.loads(MILESTONES_FILE.read_text()) if MILESTONES_FILE.exists() else {}
     announced[full_name] = sorted(set(announced.get(full_name, [])) | {t for t in THRESHOLDS if t <= threshold})
@@ -327,6 +337,6 @@ def build_stars(day: date) -> dict | None:
         "date": post_id, "day": day.isoformat(), "kind": "stars", "quote": pick["date"],
         "title": KIND_TITLES["stars"],
         "summary": [f'<a href="{pick["repo"]["url"]}">{full_name}</a> 破 {_stars_label(threshold)} 星（{picked.month}/{picked.day} 介紹）'],
-        "image": pick["image"], "repo": {**pick["repo"], "stars": now}, "tags": pick.get("tags", []),
+        "image": str(image.relative_to(config.DOCS_DIR)), "repo": repo, "tags": pick.get("tags", []),
         "milestone": threshold,
     }

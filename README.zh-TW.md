@@ -63,6 +63,11 @@
      `https://api.telegram.org/bot<TOKEN>/getUpdates`，回應裡的 `message.chat.id` 就是
    - 沒設定的話流程照常跑，只是不發通知
    - 每日精選是第二則訊息：說明圖加上貼文，貼文放在有「複製」按鈕的區塊裡
+4. **準時跑報告**（選用，要先設定好下面的 [發到 Threads](#發到-threads選用) 的 Worker）：GitHub 自己的排程常常晚好幾個小時，可以改由 Cloudflare Worker 在台北 08:30（週報週日 09:00）觸發
+   - GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token
+   - Repository access 只選這個 repo；Permissions → Repository permissions → **Actions** 選 Read and write，其他不用；期限選最長
+   - 存成 repo Secret `GH_DISPATCH_TOKEN`，再到 Actions 跑一次 **Deploy Threads worker**
+   - GitHub 自己的排程還是會跑，當天的報告已經有了就跳過；token 過期時 Telegram 會通知
    - 設定 [發到 Threads](#發到-threads選用) 之後 bot 會改用 webhook，`getUpdates` 就查不到訊息了，chat id 要先查好
 4. 到 Actions → Trending report → Run workflow 手動跑一次確認
 

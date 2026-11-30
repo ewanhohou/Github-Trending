@@ -63,6 +63,11 @@ Want your own copy? Fork this repo and follow the steps below. Your report will 
      `https://api.telegram.org/bot<TOKEN>/getUpdates`; it's the `message.chat.id` in the response
    - Without these the workflow still runs; it just doesn't send notifications
    - The daily pick is a second message: the card, plus the post in a block with a copy button
+4. **Run reports on time** (optional, needs the Worker from [Posting to Threads](#posting-to-threads-optional)): GitHub's own schedule often runs hours late, so the Cloudflare Worker can trigger it at 08:30 Taipei time (09:00 on Sundays for the weekly)
+   - GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token
+   - Repository access: only this repo; Permissions → Repository permissions → **Actions**: Read and write, nothing else; pick the longest expiration
+   - Save it as the repo secret `GH_DISPATCH_TOKEN`, then run **Deploy Threads worker** in Actions
+   - GitHub's own schedule still runs as a fallback and skips when the day's report already exists; Telegram tells you when the token expires
    - After [posting to Threads](#posting-to-threads-optional) is set up the bot uses a webhook, so `getUpdates` no longer shows messages; look up the chat id first
 4. Go to Actions → Trending report → Run workflow to try it
 

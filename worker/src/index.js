@@ -9,7 +9,9 @@
 // /auth/callback   授權完成的轉址
 // /telegram        Telegram webhook，處理按鈕、你回覆留言通知的文字，以及指令：
 //                  /stats（成效統計）、/ig_backfill（把之前的貼文補發到 IG）
-// 排程每 15 分鐘跑一次：發排好的文、發文 1 小時後回報成績、檢查新留言、每小時更新成效、每天更新 token、每週一送週報
+// 排程每 15 分鐘跑一次：發排好的文、發文 1 小時後回報成績、檢查新留言、每小時更新成效、每天更新 token、每週一送週報。
+// 設定了 GH_DISPATCH_TOKEN 的話，也由這裡準時觸發 GitHub Actions 的日報（08:30）和週報（週日 09:00）：
+// GitHub 自己的排程常常晚好幾個小時
 
 import * as OpenCC from "opencc-js/cn2t";
 import topicsConfig from "../topics.json";
@@ -72,6 +74,10 @@ export default {
     // 發文那次已經用掉不少請求，成效留到下次
     if (!published && t.minute >= 30 && t.minute < 45) await run("insights", () => updateInsights(env, event.scheduledTime));
     if (t.hour === 11 && t.minute < 15) await run("token", () => refreshToken(env));
+    if (env.GH_DISPATCH_TOKEN) {
+      if (t.hour === 8 && t.minute >= 30 && t.minute < 45) await run("dispatch daily", () => dispatchReport(env, "daily", t.date));
+      if (t.weekday === 0 && t.hour === 9 && t.minute < 15) await run("dispatch weekly", () => dispatchReport(env, "weekly", t.date));
+    }
     if (t.weekday === 1 && t.hour === 8 && t.minute < 15) await run("weekly", () => weeklyReport(env, event.scheduledTime));
   },
 };
@@ -1136,6 +1142,30 @@ async function weeklyReport(env, now) {
     parse_mode: "HTML",
     disable_web_page_preview: true,
   });
+}
+
+// ---------- 觸發 GitHub Actions ----------
+
+// 叫 GitHub 跑一次報告。only_if_missing：今天的報告已經有了（例如 GitHub 自己的排程剛好準時）就不重跑
+async function dispatchReport(env, kind, date) {
+  const key = `dispatch:${kind}:${date}`;
+  if (await env.KV.get(key)) return;
+  await env.KV.put(key, "1", { expirationTtl: 2 * 24 * 3600 });
+  const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/report.yml/dispatches`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "github-trending-threads",
+    },
+    body: JSON.stringify({ ref: "main", inputs: { kind, notify: "true", only_if_missing: "true" } }),
+  });
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => "")).slice(0, 200);
+    await notify(env, `❌ 沒辦法觸發 GitHub 的${kind === "weekly" ? "週報" : "日報"}（HTTP ${res.status}）：${detail}\n` +
+      (res.status === 401 || res.status === 403 ? "GH_DISPATCH_TOKEN 可能過期或權限不夠，重新產生一組存進去再部署。" : "GitHub 自己的排程晚點還是會跑。"));
+  }
 }
 
 // ---------- 共用 ----------
