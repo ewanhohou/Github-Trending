@@ -346,7 +346,7 @@ def has_text(image: bytes) -> bool | None:
 
 def generate_background(prompt: str) -> bytes | None:
     """產生背景圖；畫出文字就重畫，一直都有文字就不用 AI 背景，改用漸層。"""
-    if not (translate.enabled() and prompt):
+    if not (translate.cloudflare_enabled() and prompt):  # 背景圖只能用 Workers AI 的 FLUX
         return None
     for attempt in range(1, BACKGROUND_ATTEMPTS + 1):
         result = translate.run_model(config.CLOUDFLARE_IMAGE_MODEL, {"prompt": prompt, "steps": 8})

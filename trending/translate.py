@@ -1,5 +1,6 @@
-"""用 Cloudflare Workers AI 把摘要翻成繁體中文（台灣用語）。
-沒設定 CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN 時略過，頁面會顯示英文原文。"""
+"""用 Cloudflare Workers AI 把摘要翻成繁體中文（台灣用語），貼文、說明圖文案也從這裡呼叫文字模型。
+Workers AI 的免費額度（每天 10,000 Neurons）用完時，有設定 GEMINI_API_KEY 的話文字改用 Gemini 的免費額度。
+兩個都沒設定時略過，頁面會顯示英文原文。"""
 from __future__ import annotations
 
 import base64
@@ -31,12 +32,23 @@ VERSION = 2
 # 連續幾個 repo 翻譯失敗就停止本次執行的翻譯，避免空轉浪費額度
 MAX_CONSECUTIVE_FAILURES = 3
 
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+
 _session = requests.Session()
 _failures = 0
+# Workers AI 當天的免費額度用完了，這次執行剩下的文字都直接改用 Gemini
+_cloudflare_out = False
+# 這個 Gemini 模型不接受 reasoning_effort，之後就不送
+_gemini_reasoning = True
+
+
+def cloudflare_enabled() -> bool:
+    return bool(config.CLOUDFLARE_ACCOUNT_ID and config.CLOUDFLARE_API_TOKEN) and not _cloudflare_out
 
 
 def enabled() -> bool:
-    return bool(config.CLOUDFLARE_ACCOUNT_ID and config.CLOUDFLARE_API_TOKEN) and _failures < MAX_CONSECUTIVE_FAILURES
+    """有可以用的文字模型。產生背景圖只能用 Workers AI，另外看 cloudflare_enabled()。"""
+    return (cloudflare_enabled() or bool(config.GEMINI_API_KEY)) and _failures < MAX_CONSECUTIVE_FAILURES
 
 
 def needs_translation(summary: dict, description: str) -> bool:
@@ -77,6 +89,9 @@ def _parse_batch(text: str, expected: int) -> list[str] | None:
 
 def run_model(model: str, payload: dict) -> dict | None:
     """呼叫一次 Workers AI 模型，回傳 result；設定錯誤、額度用完或連線失敗時回傳 None。"""
+    global _cloudflare_out
+    if not cloudflare_enabled():
+        return None
     url = f"https://api.cloudflare.com/client/v4/accounts/{config.CLOUDFLARE_ACCOUNT_ID}/ai/run/{model}"
     for attempt in range(2):
         try:
@@ -88,6 +103,11 @@ def run_model(model: str, payload: dict) -> dict | None:
             if resp.ok:
                 return resp.json().get("result")
             log.warning("workers ai HTTP %s: %s", resp.status_code, resp.text[:200])
+            if resp.status_code == 429 and "daily free allocation" in resp.text:
+                _cloudflare_out = True
+                log.warning("workers ai daily allocation used up%s",
+                            ", using gemini for text" if config.GEMINI_API_KEY else "")
+                return None
             if resp.status_code in (400, 401, 403):  # 重試也沒用
                 return None
         time.sleep(3 * (attempt + 1))
@@ -109,10 +129,43 @@ def chat(system: str, user: str, *, temperature: float = 0.2, max_tokens: int = 
         "chat_template_kwargs": {"enable_thinking": False},
     }
     result = run_model(config.CLOUDFLARE_AI_MODEL, payload)
-    if result is None:
+    text = _content(result) if result is not None else gemini(payload["messages"], temperature, max_tokens)
+    if text is None:
         return None
     # 模型偶爾會混進簡體字，所有輸出統一轉成繁體
-    return to_traditional(re.sub(r"<think>.*?</think>", "", _content(result), flags=re.S).strip())
+    return to_traditional(re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip())
+
+
+def gemini(messages: list[dict], temperature: float, max_tokens: int) -> str | None:
+    """Gemini 的 OpenAI 相容 API（免費額度）。沒設定 GEMINI_API_KEY 或失敗時回傳 None。
+    新的 Gemini 模型不能完全關掉思考，設成最少，並多留一點 max_tokens 給思考用。"""
+    global _gemini_reasoning
+    if not config.GEMINI_API_KEY:
+        return None
+    payload = {"model": config.GEMINI_MODEL, "messages": messages, "temperature": temperature,
+               "max_tokens": max_tokens + 2048}
+    if _gemini_reasoning:
+        payload["reasoning_effort"] = "minimal"
+    for attempt in range(3):
+        try:
+            resp = _session.post(GEMINI_URL, json=payload, timeout=90,
+                                 headers={"Authorization": f"Bearer {config.GEMINI_API_KEY}"})
+        except requests.RequestException as e:
+            log.warning("gemini request failed: %s", e)
+        else:
+            if resp.ok:
+                choices = resp.json().get("choices") or [{}]
+                return (choices[0].get("message") or {}).get("content") or ""
+            log.warning("gemini HTTP %s: %s", resp.status_code, resp.text[:200])
+            # 這個模型不支援 reasoning_effort 的這個值，拿掉再試
+            if resp.status_code == 400 and "reasoning" in resp.text.lower() and "reasoning_effort" in payload:
+                payload.pop("reasoning_effort")
+                _gemini_reasoning = False
+                continue
+            if resp.status_code in (400, 401, 403, 404):
+                return None
+        time.sleep(5 * (attempt + 1))  # 429 多半是每分鐘的次數限制，等一下再試
+    return None
 
 
 def translate_many(texts: list[str]) -> list[str] | None:

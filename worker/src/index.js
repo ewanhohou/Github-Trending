@@ -954,15 +954,20 @@ async function draftReply(env, c) {
     `@${c.username} 的留言：\n${c.text}`,
     c.avoid?.length ? `換個說法，不要跟這些太像：\n${c.avoid.join("\n")}` : "",
   ].filter(Boolean).join("\n\n");
+  const messages = [{ role: "system", content: system }, { role: "user", content: user }];
   try {
-    const result = await env.AI.run(env.AI_MODEL, {
-      messages: [{ role: "system", content: system }, { role: "user", content: user }],
+    // Workers AI 的免費額度用完（或出錯）時，有 GEMINI_API_KEY 就改用 Gemini
+    const raw = await env.AI.run(env.AI_MODEL, {
+      messages,
       max_tokens: 300,
       temperature: 0.8,
       // 關閉思考模式，免得思考吃掉 max_tokens
       chat_template_kwargs: { enable_thinking: false },
-    });
-    const raw = typeof result?.response === "string" ? result.response : result?.choices?.[0]?.message?.content || "";
+    }).then((result) => (typeof result?.response === "string" ? result.response : result?.choices?.[0]?.message?.content || ""))
+      .catch((e) => {
+        console.log(`workers ai failed: ${e.message}`);
+        return "";
+      }) || await gemini(env, messages, 300, 0.8);
     const text = raw.replace(/<think>[\s\S]*?<\/think>/g, "").trim().replace(/^["「『]|["」』]$/g, "").trim();
     if (!text) return null;
     if (/^SKIP\b/i.test(text)) return "SKIP";
@@ -1142,6 +1147,22 @@ async function weeklyReport(env, now) {
     parse_mode: "HTML",
     disable_web_page_preview: true,
   });
+}
+
+// Gemini 的 OpenAI 相容 API（免費額度），跟 trending/translate.py 的 gemini() 一樣。新模型不能完全關掉思考，設成最少
+async function gemini(env, messages, maxTokens, temperature) {
+  if (!env.GEMINI_API_KEY) return "";
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.GEMINI_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: env.GEMINI_MODEL || "gemini-3.5-flash-lite", messages, temperature,
+      max_tokens: maxTokens + 2048, reasoning_effort: "minimal",
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Gemini：${data.error?.message || data[0]?.error?.message || `HTTP ${res.status}`}`);
+  return data.choices?.[0]?.message?.content || "";
 }
 
 // ---------- 觸發 GitHub Actions ----------

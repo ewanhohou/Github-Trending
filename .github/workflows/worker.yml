@@ -66,7 +66,9 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           # 選填：讓 Worker 準時觸發日報與週報（只要這個 repo 的 Actions 讀寫權限）
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          # 選填：Workers AI 免費額度用完時，草擬留言回覆改用 Gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          node -e 'const k=["TELEGRAM_BOT_TOKEN","TELEGRAM_CHAT_ID","THREADS_APP_ID","THREADS_APP_SECRET","VOICE_PROMPT","INSTAGRAM_TOKEN","GH_DISPATCH_TOKEN"];process.stdout.write(JSON.stringify(Object.fromEntries(k.filter(n=>process.env[n]).map(n=>[n,process.env[n]]))))' > "$RUNNER_TEMP/secrets.json"
+          node -e 'const k=["TELEGRAM_BOT_TOKEN","TELEGRAM_CHAT_ID","THREADS_APP_ID","THREADS_APP_SECRET","VOICE_PROMPT","INSTAGRAM_TOKEN","GH_DISPATCH_TOKEN","GEMINI_API_KEY"];process.stdout.write(JSON.stringify(Object.fromEntries(k.filter(n=>process.env[n]).map(n=>[n,process.env[n]]))))' > "$RUNNER_TEMP/secrets.json"
           npx --yes wrangler@4.149.0 secret bulk "$RUNNER_TEMP/secrets.json"
           rm -f "$RUNNER_TEMP/secrets.json"

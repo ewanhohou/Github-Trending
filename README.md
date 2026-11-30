@@ -56,6 +56,7 @@ Want your own copy? Fork this repo and follow the steps below. Your report will 
    - `CLOUDFLARE_API_TOKEN`: click **Create a Workers AI API Token**
    - `CLOUDFLARE_ACCOUNT_ID`: the **Account ID** on the same page
    - The free plan includes 10,000 Neurons a day; translating one repo takes about 20
+   - Optional fallback `GEMINI_API_KEY`: create a free key in [Google AI Studio](https://aistudio.google.com/apikey). When Workers AI runs out for the day, translations, posts, card text and comment-reply drafts use Gemini instead (`gemini-3.5-flash-lite` by default, override with `GEMINI_MODEL`); backgrounds need Workers AI, so that day's card uses the gradient. Google may use free-tier content to improve its products; what's sent is public repo data and post drafts. Run **Deploy Threads worker** afterwards so the Worker gets it too
    - Then run the workflow once with `translate` to translate existing reports
 3. **Telegram notifications** (also repo secrets)
    - `TELEGRAM_BOT_TOKEN`: message @BotFather on Telegram and create a bot with `/newbot`
@@ -144,6 +145,8 @@ In GitHub Actions, the ones marked "Secret" go in the repo's secrets; the workfl
 | `CLOUDFLARE_ACCOUNT_ID` | Secret. Your Cloudflare account ID, used to call Workers AI for translation | — | No translation; the Chinese site shows English |
 | `CLOUDFLARE_API_TOKEN` | Secret. A Cloudflare API token with Workers AI permission | — | Same as above |
 | `CLOUDFLARE_AI_MODEL` | The Workers AI model used for translation | `@cf/google/gemma-4-26b-a4b-it` | Uses the default model |
+| `GEMINI_API_KEY` | Text fallback when Workers AI runs out (secret) | — | Workers AI only |
+| `GEMINI_MODEL` | The Gemini model used as the fallback | `gemini-3.5-flash-lite` | Uses the default model |
 | `TELEGRAM_BOT_TOKEN` | Secret. Token of the Telegram bot that sends notifications, from @BotFather | — | No notification; the message is only printed to the log |
 | `TELEGRAM_CHAT_ID` | Secret. The chat to notify (a person, group or channel) | — | Same as above |
 | `PAGES_URL` | The site's public URL, used for report links in notifications and the language links in the pages. Actions sets it from the repo automatically | `https://ewanhohou.github.io/Github-Trending/` | Uses the default URL |

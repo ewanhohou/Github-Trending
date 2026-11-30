@@ -56,6 +56,7 @@
    - `CLOUDFLARE_API_TOKEN`：選 **Create a Workers AI API Token** 建立
    - `CLOUDFLARE_ACCOUNT_ID`：同一頁的 **Account ID**
    - 免費方案每天 10,000 Neurons，每個 repo 翻譯約用 20 Neurons
+   - 選用備援 `GEMINI_API_KEY`：到 [Google AI Studio](https://aistudio.google.com/apikey) 建立免費金鑰。Workers AI 當天額度用完時，翻譯、貼文、說明圖文案、留言回覆草稿改用 Gemini（預設 `gemini-3.5-flash-lite`，可以用 `GEMINI_MODEL` 換）；背景圖只能用 Workers AI，額度用完那天改用漸層。免費版的內容 Google 可能拿去改進產品，這裡送過去的都是公開的 repo 資料和貼文草稿。設定後也要跑一次 **Deploy Threads worker**，Worker 才拿得到
    - 設定好之後到 Actions 用 `translate` 跑一次，可以替既有報告補上中文
 3. **Telegram 通知**（同樣放在 repo Secrets）
    - `TELEGRAM_BOT_TOKEN`：在 Telegram 找 @BotFather，用 `/newbot` 建立 bot 後取得
@@ -144,6 +145,8 @@ Threads 的 token 60 天到期，Worker 每天自動更新一次；更新失敗�
 | `CLOUDFLARE_ACCOUNT_ID` | Secret。Cloudflare 帳號 ID，用來呼叫 Workers AI 翻譯 | — | 不翻譯，中文版也顯示英文 |
 | `CLOUDFLARE_API_TOKEN` | Secret。有 Workers AI 權限的 Cloudflare API token | — | 同上 |
 | `CLOUDFLARE_AI_MODEL` | 翻譯用的 Workers AI 模型 | `@cf/google/gemma-4-26b-a4b-it` | 用預設模型 |
+| `GEMINI_API_KEY` | Workers AI 額度用完時的文字備援（Secret） | — | 只用 Workers AI |
+| `GEMINI_MODEL` | 備援用的 Gemini 模型 | `gemini-3.5-flash-lite` | 用預設模型 |
 | `TELEGRAM_BOT_TOKEN` | Secret。發送通知的 Telegram bot token，向 @BotFather 取得 | — | 不發通知，只把訊息印在 log |
 | `TELEGRAM_CHAT_ID` | Secret。通知要送到的聊天室 ID（個人、群組或頻道） | — | 同上 |
 | `PAGES_URL` | 網站的公開網址，用在通知裡的報告連結與網頁的語言對照連結。Actions 會依 repo 自動設定 | `https://ewanhohou.github.io/Github-Trending/` | 用預設網址 |
