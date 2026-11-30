@@ -1,0 +1,31 @@
+{
+  "date": "2026-W48",
+  "day": "2026-12-01",
+  "kind": "weekly",
+  "title": "🗓 每週 Top 5 輪播（11/23～11/29）",
+  "summary": [
+    "1. backnotprop/plannotator",
+    "2. google-labs-code/stitch-skills",
+    "3. GoogleChrome/modern-web-guidance-src",
+    "4. n8n-io/nod",
+    "5. alibaba/open-code-review"
+  ],
+  "image": "picks/2026-W48-0.jpg",
+  "images": [
+    "picks/2026-W48-0.jpg",
+    "picks/2026-W48-1.jpg",
+    "picks/2026-W48-2.jpg",
+    "picks/2026-W48-3.jpg",
+    "picks/2026-W48-4.jpg",
+    "picks/2026-W48-5.jpg"
+  ],
+  "reply": "🔗 這週的 5 個專案：\n1. github.com/backnotprop/plannotator\n2. github.com/google-labs-code/stitch-skills\n3. github.com/GoogleChrome/modern-web-guidance-src\n4. github.com/n8n-io/nod\n5. github.com/alibaba/open-code-review\n\n📊 完整週報：https://ewanhohou.github.io/Github-Trending/weekly/2026-W48.html",
+  "ig_link": "🔗 GitHub：\n1. github.com/backnotprop/plannotator\n2. github.com/google-labs-code/stitch-skills\n3. github.com/GoogleChrome/modern-web-guidance-src\n4. github.com/n8n-io/nod\n5. github.com/alibaba/open-code-review",
+  "tags": [
+    "#GitHub",
+    "#開源",
+    "#AI工具",
+    "#開發者",
+    "#科技新知"
+  ]
+}
