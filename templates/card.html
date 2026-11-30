@@ -91,8 +91,8 @@ h1.long { font-size: 62px; }
 {% if not background and card.points %}<div class="big-icon emoji">{{ card.points[0].icon }}</div>{% endif %}
 
 <div class="top">
-  <span class="pill"><span class="emoji">⭐</span>今日精選</span>
-  <span class="brand">📈 GitHub Trending</span>
+  <span class="pill"><span class="emoji">{{ label_icon or "⭐" }}</span>{{ label or "今日精選" }}</span>
+  <span class="brand">{{ brand or "📈 GitHub Trending" }}</span>
 </div>
 
 <div class="main">
@@ -102,11 +102,15 @@ h1.long { font-size: 62px; }
   {% if card.tagline %}<p class="tagline">{{ card.tagline }}</p>{% endif %}
 
   <div class="stats">
+    {% if stats %}
+    {% for s in stats %}<span class="stat{% if s.up %} up{% endif %}">{% if s.icon %}<span class="emoji">{{ s.icon }}</span>{% endif %}{{ s.text }}</span>{% endfor %}
+    {% else %}
     <span class="stat"><span class="emoji">⭐</span>{{ r.stars|num }}</span>
     {% if r.stars_period %}<span class="stat up">▲ 今日 +{{ r.stars_period|num }}</span>{% endif %}
     {% if r.language %}<span class="stat"><i class="dot" style="background:{{ langcolor }}"></i>{{ r.language }}</span>{% endif %}
     {% if r.first_time %}<span class="stat"><span class="emoji">🆕</span>首次上榜</span>{% endif %}
     {% if r.license and r.license != "NOASSERTION" %}<span class="stat">{{ r.license }}</span>{% endif %}
+    {% endif %}
   </div>
 
   {% if card.points %}
@@ -123,7 +127,7 @@ h1.long { font-size: 62px; }
   {% if card.audience %}<p class="audience"><b><span class="emoji">👥</span> 適合</b>{{ card.audience }}</p>{% endif %}
 
   <div class="footer">
-    <span class="url">github.com/{{ r.full_name }}</span>
+    <span class="url">{{ footer or "github.com/" ~ r.full_name }}</span>
   </div>
 </div>
 </body>

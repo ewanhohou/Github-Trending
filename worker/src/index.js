@@ -2,6 +2,8 @@
 // 也會記錄每篇貼文的成效，用你自己的數據算出最佳發文時段，每週一早上在 Telegram 送週報。
 // 有新留言時送到 Telegram，附上 AI 草擬的回覆，你按「用這個回」或直接回覆那則訊息才會送出。
 // 設定了 INSTAGRAM_TOKEN 的話，發 Threads 時同一張圖也會發到 IG。
+// 除了每日精選，也發每週 Top 5 輪播、AI 模型、星數里程碑（trending/extras.py 產生）：
+// 資料一樣在 PICKS_URL/<id>.json，images 有好幾張就發輪播，quote 是要引用的那天精選，reply 是留言區那句。
 //
 // /auth            用 Threads 帳號授權（只有 app 的 Threads 測試人員能授權），完成後順便設定 Telegram webhook
 // /auth/callback   授權完成的轉址
@@ -48,6 +50,9 @@ const EXPLORE_EVERY = 4;
 const EXPLORE_HOURS = [20, 19, 18, 12, 13, 17, 21, 22, 8];
 // 剛發的文觀看數還在長，比較時段只算發文超過這麼久的
 const SETTLED_AFTER = 2 * 24 * 3600 * 1000;
+const MIN_GAP = 3 * 3600 * 1000;
+const QUOTE_NOTE = "👇 當時的介紹";
+const QUOTE_LINE = /\n+👇 當時的介紹$/;
 
 export default {
   async fetch(request, env) {
@@ -292,7 +297,7 @@ async function schedulePost(env, query, msg, day) {
     await answer(env, query, "這篇已經發過了");
     return setKeyboard(env, msg, postedKeyboard(posted, day));
   }
-  const { at, basis } = await nextSlot(env, Date.now());
+  const { at, basis } = await nextSlot(env, Date.now(), day);
   await updateSchedule(env, (s) => { s[day] = { at, text, ...msg }; });
   await answer(env, query, `已排在 ${slotLabel(env, at)} 發。${basis}`);
   await setKeyboard(env, msg, await mainKeyboard(env, day));
@@ -366,7 +371,7 @@ async function afterPublish(env, msg, done) {
   await env.KV.put("followups", JSON.stringify(followups));
   const history = await getJSON(env, "history", { posts: [] });
   if (!history.posts.some((p) => p.id === done.postId)) {
-    history.posts.push({ id: done.postId, at: Date.now(), permalink: done.permalink, hook: done.hook, topic: done.topic });
+    history.posts.push({ id: done.postId, at: Date.now(), permalink: done.permalink, hook: done.hook, topic: done.topic, kind: done.kind });
     await env.KV.put("history", JSON.stringify(history));
   }
 }
@@ -385,12 +390,17 @@ async function runFollowups(env, now) {
 }
 
 // 下一個最佳時段（台北時間整點）：照排名一個個試，跳過已經過了的、發文後 1 小時你那邊不方便回留言的
-async function nextSlot(env, now) {
+// 同一天有兩篇時（例如每日精選加 AI 模型），兩篇至少隔 MIN_GAP，免得互搶觀看
+async function nextSlot(env, now, day) {
   const { hours, basis, explore } = await rankedHours(env, now);
+  const schedule = await getJSON(env, "schedule", {});
+  const lastPost = (await getJSON(env, "history", { posts: [] })).posts.at(-1)?.at || 0;
+  const taken = [lastPost, ...Object.entries(schedule).filter(([d]) => d !== day).map(([, job]) => job.at)];
+  const free = (at) => taken.every((t) => Math.abs(at - t) >= MIN_GAP);
   for (let days = 0; days <= 1; days++) {
     for (const hour of hours) {
       const at = Date.parse(`${taipei(now + days * DAY).date}T${pad(hour)}:00:00+08:00`);
-      if (at >= now + 10 * 60 * 1000 && awake(env, at)) {
+      if (at >= now + 10 * 60 * 1000 && awake(env, at) && free(at)) {
         const shifted = !explore && hour !== hours[0] ? `；${hours[0]} 點你那邊太晚或已經過了，改排 ${hour} 點` : "";
         return { at, basis: explore ? `${basis}：${hour} 點目前只有 ${explore[hour] || 0} 篇資料` : basis + shifted };
       }
@@ -459,8 +469,24 @@ async function publish(env, day, text, topic) {
   let fresh = false;
 
   if (!done.postId) {
-    const post = { media_type: pick.image ? "IMAGE" : "TEXT", text };
-    if (pick.image) post.image_url = `${env.PAGES_URL}${pick.image}`;
+    const images = imagesOf(env, pick);
+    // 里程碑引用當天那篇精選；那篇沒透過按鈕發過的話就照一般貼文發圖
+    const quoted = pick.quote ? (await getJSON(env, `post:${pick.quote}`, {})).postId : null;
+    let post;
+    if (quoted) {
+      post = { media_type: "TEXT", text: `${text}\n\n${QUOTE_NOTE}`, quote_post_id: quoted };
+    } else if (images.length > 1) {
+      const children = [];
+      for (const url of images) {
+        children.push((await call("POST", "/v1.0/me/threads", {
+          media_type: "IMAGE", image_url: url, is_carousel_item: "true", access_token: auth.token,
+        })).id);
+      }
+      post = { media_type: "CAROUSEL", children: children.join(","), text };
+    } else {
+      post = { media_type: images.length ? "IMAGE" : "TEXT", text };
+      if (images.length) post.image_url = images[0];
+    }
     if (topic) post.topic_tag = topic;
     done.postId = await createAndPublish(auth, post);
     done.topic = topic;
@@ -474,7 +500,7 @@ async function publish(env, day, text, topic) {
   if (!done.replied) {
     await createAndPublish(auth, {
       media_type: "TEXT",
-      text: `🔗 留言區連結：${pick.repo.url}`,
+      text: pick.reply || `🔗 留言區連結：${pick.repo.url}`,
       reply_to_id: done.postId,
     });
     done.replied = true;
@@ -487,7 +513,13 @@ async function publish(env, day, text, topic) {
     igFailed = Boolean(done.ig.error);
     await env.KV.put(`post:${day}`, JSON.stringify(done));
   }
-  return { ...done, day, fresh, igFailed, hook: firstLine(text) };
+  return { ...done, day, fresh, igFailed, kind: pick.kind || "daily", hook: firstLine(text) };
+}
+
+// 這篇要發的圖（完整網址）：輪播是 images，一般貼文是 image
+function imagesOf(env, pick) {
+  const paths = pick.images?.length ? pick.images : pick.image ? [pick.image] : [];
+  return paths.map((path) => `${env.PAGES_URL}${path}`);
 }
 
 async function loadPick(env, day) {
@@ -505,10 +537,11 @@ function stripTags(text) {
 
 // ---------- Instagram ----------
 
-// IG 的圖說：同一篇貼文，連結在 IG 點不了，所以寫成文字，最後接上這個專案的標籤
+// IG 的圖說：同一篇貼文，連結在 IG 點不了，所以寫成文字（ig_link 那行），最後接上標籤
 function instagramCaption(pick, text) {
   const tags = (pick.tags || []).slice(0, IG_TAG_LIMIT).join(" ");
-  return [text, `🔗 GitHub：github.com/${pick.repo.full_name}`, tags].filter(Boolean).join("\n\n");
+  const link = pick.ig_link ?? `🔗 GitHub：github.com/${pick.repo.full_name}`;
+  return [text, link, tags].filter(Boolean).join("\n\n");
 }
 
 // 這個 token 可以管理的 IG 帳號，第一次用到時查一次存起來
@@ -526,15 +559,27 @@ async function instagramAccount(env) {
 
 async function publishInstagram(env, pick, text) {
   if (!env.INSTAGRAM_TOKEN) throw new Error("還沒設定 INSTAGRAM_TOKEN");
-  if (!pick.image) throw new Error("這篇沒有說明圖，IG 一定要有圖");
+  const images = imagesOf(env, pick);
+  if (!images.length) throw new Error("這篇沒有說明圖，IG 一定要有圖");
   const token = env.INSTAGRAM_TOKEN;
   try {
     const account = await instagramAccount(env);
-    const { id } = await call("POST", `${IG_GRAPH}/${account.id}/media`, {
-      image_url: `${env.PAGES_URL}${pick.image}`,
-      caption: instagramCaption(pick, text),
-      access_token: token,
-    });
+    const caption = instagramCaption(pick, text);
+    let id;
+    if (images.length > 1) {
+      // 輪播：先建每張圖，再用這些圖建輪播（IG 最多 10 張）
+      const children = [];
+      for (const url of images.slice(0, 10)) {
+        children.push((await call("POST", `${IG_GRAPH}/${account.id}/media`, {
+          image_url: url, is_carousel_item: "true", access_token: token,
+        })).id);
+      }
+      ({ id } = await call("POST", `${IG_GRAPH}/${account.id}/media`, {
+        media_type: "CAROUSEL", children: children.join(","), caption, access_token: token,
+      }));
+    } else {
+      ({ id } = await call("POST", `${IG_GRAPH}/${account.id}/media`, { image_url: images[0], caption, access_token: token }));
+    }
     for (let i = 0; i < POLL_ATTEMPTS; i++) {
       const { status_code } = await call("GET", `${IG_GRAPH}/${id}`, { fields: "status_code", access_token: token });
       if (status_code === "FINISHED") {
@@ -665,7 +710,9 @@ async function backfillDay(env, day) {
     const { text } = await call("GET", `/v1.0/${done.postId}`, { fields: "text", access_token: auth.token })
       .catch(() => ({}));
     if (!text) throw new Error("Threads 上找不到那篇（可能刪掉了）");
-    done.ig = await publishInstagram(env, await loadPick(env, day), stripTags(text));
+    // 里程碑那種引用貼文，IG 上沒有引用，拿掉「當時的介紹」那行
+    const caption = stripTags(text).replace(QUOTE_LINE, "").trimEnd();
+    done.ig = await publishInstagram(env, await loadPick(env, day), caption);
     await env.KV.put(`post:${day}`, JSON.stringify(done));
     return true;
   } finally {

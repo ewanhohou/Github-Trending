@@ -9,7 +9,8 @@ on:
       kind:
         description: 報告類型
         type: choice
-        options: [daily, weekly, pick, repost, translate]
+        # top5 / model / stars：只產生那一種貼文（extras.py），用來手動補發或測試
+        options: [daily, weekly, pick, repost, translate, top5, model, stars]
         default: daily
       notify:
         description: 是否發送 Telegram 通知
@@ -54,7 +55,7 @@ jobs:
           echo "kind=$kind" >> "$GITHUB_OUTPUT"
 
       - name: Build report
-        if: steps.mode.outputs.kind != 'pick' && steps.mode.outputs.kind != 'repost'
+        if: contains(fromJSON('["daily", "weekly", "translate"]'), steps.mode.outputs.kind)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -67,7 +68,7 @@ jobs:
 
       # 說明圖用 runner 內建的 Google Chrome 截圖，只需要補中文與 emoji 字型
       - name: Install card fonts
-        if: steps.mode.outputs.kind == 'daily' || steps.mode.outputs.kind == 'pick' || steps.mode.outputs.kind == 'repost'
+        if: steps.mode.outputs.kind != 'translate'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk fonts-noto-color-emoji
@@ -87,6 +88,25 @@ jobs:
           if [ "$KIND" = "pick" ]; then python -m trending pick --redo --no-notify
           elif [ "$KIND" = "repost" ]; then python -m trending pick --repost --no-notify
           else python -m trending pick --no-notify; fi
+
+      # 每日精選以外的貼文：週日每週 Top 5 輪播，週三、六 AI 模型，其他天星數里程碑（有的話）
+      - name: Extra post
+        id: extra
+        if: steps.mode.outputs.kind != 'translate' && steps.mode.outputs.kind != 'pick' && steps.mode.outputs.kind != 'repost'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VOICE_PROMPT: ${{ secrets.VOICE_PROMPT }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          KIND: ${{ steps.mode.outputs.kind }}
+        run: |
+          case "$KIND" in
+            daily) python -m trending extra auto --no-notify ;;
+            weekly|top5) python -m trending extra weekly --no-notify ;;
+            *) python -m trending extra "$KIND" --no-notify ;;
+          esac
 
       - name: Commit report data
         run: |
@@ -127,3 +147,13 @@ jobs:
         run: |
           if [ "$KIND" = "pick" ] || [ "$KIND" = "repost" ]; then python -m trending notify pick --summary
           else python -m trending notify pick; fi
+
+      - name: Notify Telegram (extra post)
+        if: steps.extra.outputs.id != '' && (github.event_name == 'schedule' || inputs.notify)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAGES_URL: ${{ steps.deploy.outputs.page_url }}
+          THREADS_PUBLISH: ${{ vars.THREADS_PUBLISH }}
+          POST_ID: ${{ steps.extra.outputs.id }}
+        run: python -m trending notify extra "$POST_ID"

@@ -8,16 +8,21 @@
                             [--repost]      同一個 repo，重寫貼文與標籤並重畫說明圖
   python -m trending render                 只依 data/ 重建網頁
   python -m trending translate              替既有報告補上中文翻譯並重建網頁
+  python -m trending extra  auto|weekly|model|stars [--no-notify]
+                                            其他貼文（extras.py）：每週 Top 5 輪播、AI 模型、星數里程碑；auto 照星期幾決定
   python -m trending notify daily|weekly|pick  傳送最新一份報告或精選的通知（日報會附上當天的精選說明）
                             [--summary]     pick 時另外先送精選說明（沒有同時發日報時用）
+  python -m trending notify extra <id>      傳送 extra 產生的那篇
 """
 from __future__ import annotations
 
 import argparse
+import json
 import logging
+import os
 import sys
 
-from . import notify, pick, render, report, translate
+from . import extras, notify, pick, render, report, translate
 
 
 def main() -> int:
@@ -32,10 +37,14 @@ def main() -> int:
     p.add_argument("--redo", action="store_true")
     p.add_argument("--render-only", action="store_true")
     p.add_argument("--repost", action="store_true")
+    p = sub.add_parser("extra")
+    p.add_argument("kind", choices=["auto", "weekly", "model", "stars"])
+    p.add_argument("--no-notify", action="store_true")
     sub.add_parser("render")
     sub.add_parser("translate")
     p = sub.add_parser("notify")
-    p.add_argument("kind", choices=["daily", "weekly", "pick"])
+    p.add_argument("kind", choices=["daily", "weekly", "pick", "extra"])
+    p.add_argument("id", nargs="?")
     p.add_argument("--summary", action="store_true")
     args = parser.parse_args()
 
@@ -53,6 +62,22 @@ def main() -> int:
         logging.info("daily pick %s: %s", result["date"], result["full_name"])
         if not args.no_notify:
             notify.send_pick(result, summary=True)
+    elif args.cmd == "extra":
+        result = extras.build(args.kind)
+        if result:
+            logging.info("%s post %s", result["kind"], result["date"])
+            # 給 Actions 後面的通知步驟用
+            if os.environ.get("GITHUB_OUTPUT"):
+                with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                    f.write(f"id={result['date']}\n")
+            if not args.no_notify:
+                notify.send_extra(result)
+    elif args.cmd == "notify" and args.kind == "extra":
+        path = pick.pick_file(args.id or "")
+        if not (args.id and path.exists()):
+            logging.error("no post %s", args.id)
+            return 1
+        notify.send_extra(json.loads(path.read_text()))
     elif args.cmd == "render":
         render.render_all()
     elif args.cmd == "translate":

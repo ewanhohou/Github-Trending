@@ -71,8 +71,9 @@ def build_pick_message(pick: dict) -> str:
 
 
 def build_comment_message(pick: dict) -> str:
-    """留言區要貼的那句，另外一則訊息，一樣按「複製」就好。"""
-    return f"<pre>🔗 留言區連結：{html.escape(pick['repo']['url'], quote=False)}</pre>"
+    """留言區要貼的那句，另外一則訊息，一樣按「複製」就好。要跟 worker 發的留言一致。"""
+    reply = pick.get("reply") or f"🔗 留言區連結：{pick['repo']['url']}"
+    return f"<pre>{html.escape(reply, quote=False)}</pre>"
 
 
 def _telegram(method: str, *, files=None, **data) -> None:
@@ -118,6 +119,49 @@ def send(report: dict) -> bool:
     return True
 
 
+def send_extra(post: dict) -> bool:
+    """每週 Top 5、AI 模型、里程碑（extras.py）：先送標題與摘要，再送圖與貼文、留言那句。
+    輪播先送全部的圖給你看，貼文和按鈕另外一則。"""
+    head = "\n".join([f"<b>{html.escape(post['title'])}</b>", *post.get("summary", [])])
+    message = build_pick_message(post)
+    comment = build_comment_message(post)
+    if not _configured("\n\n".join((head, message, comment))):
+        return False
+    _send_text(head)
+    images = [config.DOCS_DIR / p for p in post.get("images", [])]
+    if len(images) > 1 and all(p.exists() for p in images):
+        files = {f"p{i}": (p.name, p.open("rb"), "image/jpeg") for i, p in enumerate(images[:10])}
+        media = [{"type": "photo", "media": f"attach://p{i}"} for i in range(len(files))]
+        try:
+            _telegram("sendMediaGroup", files=files, chat_id=config.TELEGRAM_CHAT_ID, media=json.dumps(media))
+        finally:
+            for _, f, _ in files.values():
+                f.close()
+        _send_text(message, _publish_button(post))
+    else:
+        _send_post(post, message)
+    _send_text(comment)
+    return True
+
+
+def _send_post(pick: dict, message: str) -> None:
+    """說明圖加貼文（圖說放得下的話）與發文按鈕；沒有圖就只送文字。"""
+    button = _publish_button(pick)
+    image = config.DOCS_DIR / pick["image"] if pick.get("image") else None
+    if not (image and image.exists()):
+        _send_text(message, button)
+        return
+    fits = len(message) <= CAPTION_LIMIT
+    caption = {"caption": message, "parse_mode": "HTML"} if fits else {}
+    if fits and button:
+        caption["reply_markup"] = json.dumps(button)
+    with image.open("rb") as f:
+        _telegram("sendPhoto", files={"photo": (image.name, f, "image/jpeg")},
+                  chat_id=config.TELEGRAM_CHAT_ID, **caption)
+    if not fits:
+        _send_text(message, button)
+
+
 def send_pick(pick: dict, *, summary: bool = False) -> bool:
     """送出說明圖與貼文，再送一則留言區要貼的連結。summary=True 時先送精選說明，給沒有同時發日報的時候用。
     貼文超過 Telegram 圖說的長度上限時，圖和貼文分開送。"""
@@ -128,19 +172,6 @@ def send_pick(pick: dict, *, summary: bool = False) -> bool:
         return False
     if head:
         _send_text(head)
-    button = _publish_button(pick)
-    image = config.DOCS_DIR / pick["image"] if pick.get("image") else None
-    if not (image and image.exists()):
-        _send_text(message, button)
-    else:
-        fits = len(message) <= CAPTION_LIMIT
-        caption = {"caption": message, "parse_mode": "HTML"} if fits else {}
-        if fits and button:
-            caption["reply_markup"] = json.dumps(button)
-        with image.open("rb") as f:
-            _telegram("sendPhoto", files={"photo": (image.name, f, "image/jpeg")},
-                      chat_id=config.TELEGRAM_CHAT_ID, **caption)
-        if not fits:
-            _send_text(message, button)
+    _send_post(pick, message)
     _send_text(comment)
     return True

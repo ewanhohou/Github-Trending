@@ -27,6 +27,11 @@
   - 設定好 [發到 Threads](#發到-threads選用) 之後，說明圖下面會有發文按鈕：看過貼文，按「⏰ 排到最佳時段」或「🚀 現在發」，發完會把連結貼在第一則回覆。發文時段會依你自己的成效數據調整，每週一送週報
   - 口吻依序用 `VOICE_PROMPT` Secret、本機的 `voice.local.md`、通用範本 `templates/voice.md`（見[設定自己的口吻](#設定自己的口吻)）
   - 當天日報最上方與首頁都會顯示，說明圖可以直接下載
+- 其他類型的貼文（`trending/extras.py`），一樣送到 Telegram、用按鈕發，一天最多多一篇：
+  - 每週日：這週 Top 5 的輪播（封面加每個 repo 一張），Threads 和 IG 都發成多張圖，留言放 5 個連結和完整週報
+  - 每週三、六：Hugging Face 這週最熱門的開源 AI 模型（略過別人轉檔重傳的版本，60 天內不重複），說明圖和貼文跟每日精選同一套
+  - 其他平日：之前介紹過的 repo 星數破 1,000、5,000、1 萬…而且比介紹那天多 30% 以上時，發一篇里程碑，引用當天那篇精選；記錄在 `data/milestones.json`，同一個門檻不會再發
+  - 同一天兩篇用「⏰ 排到最佳時段」時，會自動錯開至少 3 小時；`/stats` 可以比較各類型的成效
 - 摘要用規則從 README 擷取，再用 Cloudflare Workers AI 翻成繁體中文。AI 產生的文字都會再檢查一次，混進來的簡體字會轉成繁體與台灣用語：
   - **是什麼**：README 的第一段介紹（會略過 badge、貢獻說明、公告等段落）
   - **用在哪**：依 topics、描述、README 的關鍵字判斷分類（AI Agent、Web 前端、DevOps…）與專案類型
@@ -172,9 +177,11 @@ GITHUB_TOKEN=$(gh auth token) .venv/bin/python -m trending daily --no-notify
 | `python -m trending daily [--no-notify]` | 產生今日報告、重建網頁、發通知 |
 | `python -m trending weekly [--no-notify]` | 產生本週精選 |
 | `python -m trending pick [--no-notify] [--redo] [--render-only] [--repost]` | 挑今天的每日精選並產生說明圖與貼文。`--redo` 重新挑選，`--render-only` 只重畫說明圖，`--repost` 沿用同一個 repo，重寫貼文與標籤並重畫說明圖（Actions 手動跑 `repost` 會重送到 Telegram） |
+| `python -m trending extra auto\|weekly\|model\|stars [--no-notify]` | 產生其他類型的貼文；`auto` 照星期幾決定（Actions 手動跑 `top5`、`model`、`stars` 也可以） |
 | `python -m trending render` | 只依 `data/` 重建網頁（改模板後用） |
 | `python -m trending translate` | 替既有報告補上中文翻譯並重建網頁 |
 | `python -m trending notify daily\|weekly\|pick` | 傳送最新一份報告或每日精選的通知 |
+| `python -m trending notify extra <id>` | 傳送 `extra` 產生的那篇 |
 
 ## 結構
 
@@ -186,12 +193,13 @@ trending/
   zh.py         # 把混進來的簡體字轉成繁體
   report.py     # 產生報告 JSON、維護上榜歷史
   pick.py       # 每日精選：挑選、說明圖文案、Threads 貼文、AI 背景圖、說明圖
+  extras.py     # 其他貼文：每週 Top 5 輪播、Hugging Face 熱門模型、星數里程碑
   i18n.py       # 網頁介面文字與分類名稱的中英對照
   render.py     # 輸出 docs/ 網頁（中文在根目錄，英文在 docs/en/）
   notify.py     # Telegram 通知
 worker/         # Cloudflare Worker：按下 Telegram 按鈕後發到 Threads
 templates/      # Jinja2 模板、CSS、service worker（sw.js）、App 圖示（static/）、
-                #   說明圖版面（card.html）與貼文口吻（voice.md）
+                #   說明圖版面（card.html、輪播 carousel.html）與貼文口吻（voice.md）
 data/           # 報告 JSON、每日精選（picks/）與歷史（由 Actions 自動 commit）
 docs/           # 產生的網頁
 ```

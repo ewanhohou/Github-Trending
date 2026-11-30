@@ -27,6 +27,11 @@ Every day this scans [GitHub Trending](https://github.com/trending) and sums up 
   - Once [posting to Threads](#posting-to-threads-optional) is set up, the card gets posting buttons: read the post, then tap "⏰ 排到最佳時段" (schedule for the best time) or "🚀 現在發" (post now), and the link is added as the first reply. The time slot adapts to your own engagement data, and a weekly report arrives every Monday
   - The voice comes from the `VOICE_PROMPT` secret, then a local `voice.local.md`, then the generic `templates/voice.md` (see [Your own voice](#your-own-voice))
   - Shown at the top of that day's report and on the home page, with the card ready to download
+- Other kinds of posts (`trending/extras.py`), sent to Telegram and posted with the same buttons, at most one extra a day:
+  - Sundays: a carousel of the week's Top 5 (a cover plus one card per repo), posted as multiple images on Threads and Instagram, with the 5 links and the weekly report in the reply
+  - Wednesdays and Saturdays: the week's most popular open AI model on Hugging Face (skipping re-uploads of other people's models, no repeats within 60 days), using the same card and post style as the daily pick
+  - Other weekdays: when a repo featured earlier crosses 1,000, 5,000, 10,000… stars and has grown at least 30% since, a milestone post that quotes that day's pick; recorded in `data/milestones.json` so a milestone is only posted once
+  - Two posts on the same day scheduled with "⏰ best time" are kept at least 3 hours apart; `/stats` compares how each kind performs
 - Summaries are extracted from each README by rules (no paid AI):
   - **What**: the first introductory paragraph of the README (skipping badges, contribution notes and announcements)
   - **Used for**: categories (AI agents, web frontend, DevOps…) and project type, from topics, the description and README keywords
@@ -172,9 +177,11 @@ GITHUB_TOKEN=$(gh auth token) .venv/bin/python -m trending daily --no-notify
 | `python -m trending daily [--no-notify]` | Builds today's report, rebuilds the site and sends the notification |
 | `python -m trending weekly [--no-notify]` | Builds this week's picks |
 | `python -m trending pick [--no-notify] [--redo] [--render-only] [--repost]` | Picks today's standout repo and makes its card and post. `--redo` picks again, `--render-only` only redraws the card, `--repost` keeps the repo, rewrites the post and tags and redraws the card (running `repost` from Actions sends it to Telegram again) |
+| `python -m trending extra auto\|weekly\|model\|stars [--no-notify]` | Builds one of the other kinds of posts; `auto` picks by weekday (in Actions, run `top5`, `model` or `stars` manually) |
 | `python -m trending render` | Rebuilds the site from `data/` only (after changing templates) |
 | `python -m trending translate` | Translates existing reports and rebuilds the site |
 | `python -m trending notify daily\|weekly\|pick` | Sends the notification for the latest report or pick |
+| `python -m trending notify extra <id>` | Sends the post built by `extra` |
 
 ## Project layout
 
@@ -186,12 +193,13 @@ trending/
   zh.py         # converts stray Simplified Chinese to Traditional
   report.py     # builds report JSON and keeps the listing history
   pick.py       # daily pick: choosing, card text, Threads post, AI background, card image
+  extras.py     # other posts: weekly Top 5 carousel, trending Hugging Face model, star milestones
   i18n.py       # UI strings and category names for each language
   render.py     # writes the site to docs/ (Chinese at the root, English in docs/en/)
   notify.py     # Telegram notifications
 worker/         # Cloudflare Worker: posts to Threads when the Telegram button is tapped
 templates/      # Jinja2 templates, CSS, the service worker (sw.js), app icons (static/),
-                #   the card layout (card.html) and the post voice (voice.md)
+                #   the card layouts (card.html, carousel.html) and the post voice (voice.md)
 data/           # report JSON, daily picks (picks/) and history (committed by Actions)
 docs/           # the generated site
 ```

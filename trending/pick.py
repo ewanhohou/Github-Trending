@@ -143,7 +143,7 @@ def recent_picks(day: date) -> dict[str, str]:
     """day 之前 PICK_DEDUPE_DAYS 天內選過的 repo → 日期。"""
     since = (day - timedelta(days=config.PICK_DEDUPE_DAYS)).isoformat()
     picks = {}
-    for path in config.PICKS_DIR.glob("*.json"):
+    for path in daily_files():
         if since <= path.stem < day.isoformat():
             picks[json.loads(path.read_text())["full_name"]] = path.stem
     return picks
@@ -268,11 +268,12 @@ def _card_issues(card: dict) -> list[str]:
     return issues
 
 
-def card_content(r: dict, reason: str) -> dict:
-    """請 AI 寫說明圖文案；有欄位太長就附上哪裡太長請它重寫，最後仍太長的在斷句處截短。"""
+def card_content(r: dict, reason: str, brief: str | None = None) -> dict:
+    """請 AI 寫說明圖文案；有欄位太長就附上哪裡太長請它重寫，最後仍太長的在斷句處截短。
+    brief 是給 AI 的介紹，預設用 repo 的資料（AI 模型那種貼文另外寫）。"""
     best, best_issues = None, None
     if translate.enabled():
-        brief = _repo_brief(r, reason)
+        brief = brief or _repo_brief(r, reason)
         user = brief
         for _ in range(CARD_ATTEMPTS):
             data = _parse_json(translate.chat(CARD_PROMPT, user, temperature=0.5, max_tokens=800))
@@ -310,10 +311,10 @@ def voice_prompt() -> str:
     return path.read_text()
 
 
-def write_post(r: dict, reason: str, card: dict) -> str:
+def write_post(r: dict, reason: str, card: dict, brief: str | None = None) -> str:
     if not translate.enabled():
         return ""
-    brief = _repo_brief(r, reason)
+    brief = brief or _repo_brief(r, reason)
     if card.get("points"):
         brief += "\n說明圖上的重點：" + "；".join(f"{p['title']} {p['text']}" for p in card["points"])
     post = translate.chat(voice_prompt(), brief, temperature=0.8, max_tokens=900) or ""
@@ -322,11 +323,11 @@ def write_post(r: dict, reason: str, card: dict) -> str:
     return post[:480]
 
 
-def write_tags(r: dict, reason: str, post: str) -> list[str]:
+def write_tags(r: dict, reason: str, post: str, brief: str | None = None) -> list[str]:
     """跟這個專案有關的標籤，同步發到 IG 時接在圖說最後。貼文裡已經有的不重複列。"""
     if not translate.enabled():
         return []
-    data = _parse_json(translate.chat(TAGS_PROMPT, _repo_brief(r, reason), temperature=0.5, max_tokens=300))
+    data = _parse_json(translate.chat(TAGS_PROMPT, brief or _repo_brief(r, reason), temperature=0.5, max_tokens=300))
     used = set(re.findall(r"#\S+", post))
     tags = []
     for tag in (data or {}).get("tags") or []:
@@ -378,22 +379,29 @@ def _fetch_image(url: str, max_bytes: int = 5_000_000) -> str | None:
     return _data_uri(resp.content, mime)
 
 
-def render_card(pick: dict, out_path) -> bool:
-    """把精選資料排成 1080×1350 的說明圖。沒裝 Playwright 或找不到瀏覽器時回傳 False。"""
+def render_card(pick: dict, out_path, **extra) -> bool:
+    """把精選資料排成 1080×1350 的說明圖。沒裝 Playwright 或找不到瀏覽器時回傳 False。
+    extra 會傳給 card.html：label_icon、label（左上角）、brand（右上角）、stats（數據標籤）、footer、avatar_url。"""
+    from .render import _env
+
+    bg_path = PICKS_DOCS / f"{pick['date']}-bg.jpg"
+    r = pick["repo"]
+    avatar_url = extra.pop("avatar_url", None) or (r["owner_avatar"] + "&s=160" if r.get("owner_avatar") else None)
+    html = _env().get_template("card.html").render(
+        pick=pick, r=r, card=pick["card"], width=CARD_SIZE[0], height=CARD_SIZE[1],
+        background=_data_uri(bg_path.read_bytes(), "image/jpeg") if bg_path.exists() else None,
+        avatar=_fetch_image(avatar_url) if avatar_url else None, **extra,
+    )
+    return screenshot([html], [out_path])
+
+
+def screenshot(pages: list[str], out_paths: list) -> bool:
+    """把 1080×1350 的 HTML 截成 JPEG。沒裝 Playwright 或找不到瀏覽器時回傳 False。"""
     try:
         from playwright.sync_api import Error, sync_playwright
     except ImportError:
         log.warning("playwright not installed, skipping the card image")
         return False
-    from .render import _env
-
-    bg_path = PICKS_DOCS / f"{pick['date']}-bg.jpg"
-    r = pick["repo"]
-    html = _env().get_template("card.html").render(
-        pick=pick, r=r, card=pick["card"], width=CARD_SIZE[0], height=CARD_SIZE[1],
-        background=_data_uri(bg_path.read_bytes(), "image/jpeg") if bg_path.exists() else None,
-        avatar=_fetch_image(r["owner_avatar"] + "&s=160") if r.get("owner_avatar") else None,
-    )
     with sync_playwright() as p:
         browser = None
         for kwargs in ({"channel": "chrome"}, {}):  # 優先用系統的 Chrome，省得另外下載瀏覽器
@@ -406,10 +414,11 @@ def render_card(pick: dict, out_path) -> bool:
             log.warning("no browser available, skipping the card image")
             return False
         page = browser.new_page(viewport={"width": CARD_SIZE[0], "height": CARD_SIZE[1]})
-        page.set_content(html, wait_until="load")
-        page.evaluate("document.fonts.ready")
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        page.screenshot(path=str(out_path), type="jpeg", quality=90)
+        for html, out_path in zip(pages, out_paths):
+            page.set_content(html, wait_until="load")
+            page.evaluate("document.fonts.ready")
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=str(out_path), type="jpeg", quality=90)
         browser.close()
     return True
 
@@ -442,13 +451,21 @@ def full_post(pick: dict) -> str:
     return strip_tags(load_post(pick["date"]))
 
 
+DAILY_ID = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def daily_files() -> list:
+    """每日精選的資料檔。data/picks/ 裡也有其他貼文（每週 Top 5、AI 模型、里程碑，見 extras.py），檔名不是單純的日期。"""
+    return sorted(f for f in config.PICKS_DIR.glob("*.json") if DAILY_ID.fullmatch(f.stem))
+
+
 def latest_pick() -> dict | None:
-    files = sorted(config.PICKS_DIR.glob("*.json"))
+    files = daily_files()
     return json.loads(files[-1].read_text()) if files else None
 
 
 def list_picks() -> dict[str, dict]:
-    return {f.stem: json.loads(f.read_text()) for f in config.PICKS_DIR.glob("*.json")}
+    return {f.stem: json.loads(f.read_text()) for f in daily_files()}
 
 
 REPO_KEYS = ("full_name", "url", "description", "description_zh", "language", "stars", "stars_period", "forks",

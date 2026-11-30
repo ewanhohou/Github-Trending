@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+{# 每週 Top 5 輪播：mode 是 cover（封面）或 item（一個 repo 一張），樣式跟 card.html 一致 #}
+<style>
+:root {
+  --bg: #0b0f17; --panel: rgba(255,255,255,.045); --line: rgba(255,255,255,.09);
+  --text: #f0f6fc; --muted: #9da7b3; --green: #3fb950; --cyan: #39c5cf; --blue: #58a6ff; --purple: #bc8cff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: {{ width }}px; height: {{ height }}px; overflow: hidden; }
+body {
+  background: var(--bg); color: var(--text); position: relative;
+  font-family: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Heiti TC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.emoji { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; }
+.glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(560px 460px at {{ 82 - (index or 0) * 12 }}% 14%, rgba(57,197,207,.34), transparent 70%),
+    radial-gradient(600px 480px at {{ 10 + (index or 0) * 9 }}% 46%, rgba(63,185,80,.28), transparent 70%),
+    radial-gradient(460px 380px at 64% 82%, rgba(188,140,255,.24), transparent 70%);
+}
+.grid {
+  position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 40%, transparent 100%);
+}
+.top { position: absolute; top: 52px; left: 60px; right: 60px; display: flex; justify-content: space-between; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border-radius: 999px;
+  background: rgba(11,15,23,.72); border: 1px solid rgba(63,185,80,.55);
+  font-size: 28px; font-weight: 700; letter-spacing: .04em; color: #7ee787;
+}
+.brand { font-size: 26px; font-weight: 700; color: rgba(240,246,252,.85); background: rgba(11,15,23,.6); padding: 12px 22px; border-radius: 999px; }
+.main { position: absolute; left: 60px; right: 60px; top: 170px; bottom: 48px; display: flex; flex-direction: column; }
+.footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 22px; border-top: 1px solid var(--line); font-size: 25px; color: var(--muted); }
+.footer .url { font-family: ui-monospace, "SF Mono", Menlo, monospace; color: #c9d1d9; }
+.footer .next { color: #7ee787; font-weight: 700; }
+.gradient-text { background: linear-gradient(90deg, #7ee787, var(--cyan) 55%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* 封面 */
+.range { margin-top: auto; font-size: 32px; color: var(--muted); font-weight: 700; letter-spacing: .04em; }
+.cover h1 { font-size: 96px; line-height: 1.08; font-weight: 900; letter-spacing: -.02em; margin-top: 14px; }
+.cover .hook { font-size: 40px; font-weight: 800; line-height: 1.3; margin-top: 18px; }
+.list { display: flex; flex-direction: column; gap: 14px; margin-top: 40px; }
+.row { display: flex; align-items: center; gap: 22px; padding: 22px 26px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); }
+.row .rank { flex: none; width: 58px; font-size: 40px; font-weight: 900; color: #7ee787; text-align: center; }
+.row img, .row .noimg { flex: none; width: 60px; height: 60px; border-radius: 14px; border: 2px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); }
+.row .name { flex: 1; min-width: 0; font-size: 36px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .up { flex: none; font-size: 27px; color: #7ee787; font-weight: 700; }
+
+/* 一個 repo 一張 */
+.big-rank { margin-top: auto; font-size: 230px; line-height: .9; font-weight: 900; letter-spacing: -.04em; opacity: .95; }
+.owner { display: flex; align-items: center; gap: 16px; font-size: 32px; color: var(--muted); margin-top: 30px; }
+.owner img { width: 72px; height: 72px; border-radius: 18px; border: 2px solid rgba(255,255,255,.18); }
+.item h1 { font-size: 84px; line-height: 1.05; font-weight: 900; letter-spacing: -.02em; margin-top: 12px; word-break: break-all; }
+.item h1.long { font-size: 62px; }
+.item .line { font-size: 46px; font-weight: 800; line-height: 1.3; margin-top: 22px; }
+.item .desc { font-size: 32px; line-height: 1.55; color: #d0d7de; margin-top: 18px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.stats { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+.stat { font-size: 27px; padding: 10px 20px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: #c9d1d9; display: inline-flex; align-items: center; gap: 10px; }
+.stat.up { color: #7ee787; border-color: rgba(63,185,80,.45); background: rgba(63,185,80,.1); }
+.stat .dot { width: 16px; height: 16px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="grid"></div>
+<div class="top">
+  <span class="pill"><span class="emoji">🗓</span>{% if mode == "cover" %}本週 Top {{ items|length }}{% else %}本週第 {{ index }} 名{% endif %}</span>
+  <span class="brand">📈 GitHub Trending</span>
+</div>
+
+{% if mode == "cover" %}
+<div class="main cover">
+  <p class="range">{{ range }}</p>
+  <h1>這週 GitHub<br><span class="gradient-text">爆紅 Top {{ items|length }}</span></h1>
+  {% if hook %}<p class="hook">{{ hook }}</p>{% endif %}
+  <div class="list">
+    {% for it in items %}
+    <div class="row">
+      <span class="rank">{{ loop.index }}</span>
+      {% if it.avatar %}<img src="{{ it.avatar }}" alt="">{% else %}<span class="noimg"></span>{% endif %}
+      <span class="name">{{ it.repo.full_name.split('/')[1] }}</span>
+      {% if it.repo.stars_period %}<span class="up">▲ {{ it.repo.stars_period|num }}</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="footer"><span>每週日整理一次</span><span class="next">往左滑看每一個 👉</span></div>
+</div>
+{% else %}
+{% set r = item.repo %}
+{% set name = r.full_name.split('/')[1] %}
+<div class="main item">
+  <div class="big-rank gradient-text">#{{ index }}</div>
+  <div class="owner">{% if item.avatar %}<img src="{{ item.avatar }}" alt="">{% endif %}{{ r.full_name.split('/')[0] }} /</div>
+  <h1{% if name|length > 16 %} class="long"{% endif %}>{{ name }}</h1>
+  {% if item.line %}<p class="line gradient-text">{{ item.line }}</p>{% endif %}
+  {% if item.desc %}<p class="desc">{{ item.desc }}</p>{% endif %}
+  <div class="stats">
+    <span class="stat"><span class="emoji">⭐</span>{{ r.stars|num }}</span>
+    {% if r.stars_period %}<span class="stat up">▲ 本週 +{{ r.stars_period|num }}</span>{% endif %}
+    {% if r.language %}<span class="stat"><i class="dot" style="background:{{ r.language|lang_color }}"></i>{{ r.language }}</span>{% endif %}
+    {% for c in (r.categories or [])[:2] %}<span class="stat">{{ c }}</span>{% endfor %}
+  </div>
+  <div class="footer"><span class="url">github.com/{{ r.full_name }}</span>{% if index < total %}<span class="next">下一個 👉</span>{% endif %}</div>
+</div>
+{% endif %}
+</body>
+</html>
