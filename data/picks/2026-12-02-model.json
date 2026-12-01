@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02-model",
+  "day": "2026-12-02",
+  "kind": "model",
+  "model_id": "thinkingmachines/Inkling-2-Mini",
+  "repo": {
+    "full_name": "thinkingmachines/Inkling-2-Mini",
+    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+    "categories": [
+      "大型語言模型 / LLM"
+    ]
+  },
+  "card": {
+    "hook": "這款 AI 模型會看圖聊天！",
+    "tagline": "Inkling-2-Mini 是能理解圖片與文字的 26B 多模態開源模型。",
+    "points": [
+      {
+        "icon": "👁️",
+        "title": "看圖說故事",
+        "text": "輸入圖片與文字，就能進行對話與視覺任務。"
+      },
+      {
+        "icon": "⚡",
+        "title": "高效 MoE 架構",
+        "text": "採用 Sparse Mixture-of-Experts，反應超快。"
+      },
+      {
+        "icon": "💻",
+        "title": "在地端也能跑",
+        "text": "20GB 檔案大小，Mac 或 NVIDIA GPU 都能用。"
+      }
+    ],
+    "audience": "AI 開發者與想跑在地模型的人",
+    "image_prompt": "A high-tech magnifying glass hovering over a vibrant, swirling nebula of colorful ink droplets. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "title": "🤗 本週 AI 模型",
+  "summary": [
+    "<a href=\"https://huggingface.co/thinkingmachines/Inkling-2-Mini\">thinkingmachines/Inkling-2-Mini</a>｜看圖聊天"
+  ],
+  "image": "picks/2026-12-02-model.jpg",
+  "reply": "🔗 模型頁面：https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+  "ig_link": "🔗 Hugging Face：huggingface.co/thinkingmachines/Inkling-2-Mini",
+  "tags": [
+    "#Multimodal模型",
+    "#看圖聊天",
+    "#MoE架構",
+    "#AI開發者",
+    "#HuggingFace"
+  ]
+}

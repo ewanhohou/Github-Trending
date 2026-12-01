@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-02",
+  "full_name": "XiaoYouChR/Ghost-Downloader-3",
+  "reason": "全能型下載器，支援多平台協定與插件生態，極具實用價值。",
+  "repo": {
+    "full_name": "XiaoYouChR/Ghost-Downloader-3",
+    "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+    "description": "The only downloader you need. 下载器的集大成者。",
+    "description_zh": "你唯一需要的下載器。下載器的集大成者。",
+    "language": "Python",
+    "stars": 22542,
+    "stars_period": 826,
+    "forks": 1578,
+    "license": "GPL-3.0",
+    "categories": [
+      "實用工具",
+      "Web 前端",
+      "多媒體"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/87308195?v=4",
+    "homepage": "https://gd.xychr.com/",
+    "image": "https://raw.githubusercontent.com/XiaoYouChR/Ghost-Downloader-3/HEAD/.github/assets/ad/Swiftproxy.webp",
+    "rank": 15
+  },
+  "card": {
+    "hook": "別再裝五個下載器了，這台一台就夠",
+    "tagline": "支援多種協定的全能下載神器，連網路差都能跑得快",
+    "points": [
+      {
+        "icon": "🚀",
+        "title": "極速下載技術",
+        "text": "智慧分塊技術，連線不穩也能維持高速"
+      },
+      {
+        "icon": "🔌",
+        "title": "全平台協定",
+        "text": "支援 HTTP、Magnet、M3U8 等各種格式"
+      },
+      {
+        "icon": "🛠️",
+        "title": "高度自定義",
+        "text": "支援插件生態系，還能透過 RPC API 操控"
+      }
+    ],
+    "audience": "影音創作者與資源下載愛好者",
+    "image_prompt": "A Swiss Army knife made of translucent flowing liquid metal, absorbing various colorful geometric data streams. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#影片下載器",
+    "#多媒體下載",
+    "#Python工具",
+    "#aria2",
+    "#影音創作者"
+  ],
+  "image": "picks/2026-12-02.jpg"
+}
