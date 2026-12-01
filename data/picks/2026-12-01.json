@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-01",
+  "full_name": "openvinotoolkit/openvino",
+  "reason": "強大的開源 AI 推論優化工具包，大幅加速模型部署！",
+  "repo": {
+    "full_name": "openvinotoolkit/openvino",
+    "url": "https://github.com/openvinotoolkit/openvino",
+    "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+    "description_zh": "OpenVINO™ 是一個用於優化與部署 AI 推論的開源工具包",
+    "language": "C++",
+    "stars": 13307,
+    "stars_period": 143,
+    "forks": 3972,
+    "license": "Apache-2.0",
+    "categories": [
+      "機器學習 / 深度學習",
+      "大型語言模型 / LLM",
+      "學習資源 / 清單"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/55443902?v=4",
+    "homepage": "https://docs.openvino.ai",
+    "image": "https://camo.githubusercontent.com/43b6bf8b94b7299c0ac178456caf71f0fa701f17009cfdd18f8672b3c68c656e/68747470733a2f2f73746f726167652e6f70656e76696e6f746f6f6c6b69742e6f72672f6173736574732f6272616e64696e672f6f70656e76696e6f2d6c6f676f2d7472616e73706172656e742d77686974652d6f75746c696e652e737667",
+    "rank": 8
+  },
+  "card": {
+    "hook": "AI 模型跑太慢？用這個加速",
+    "tagline": "把各種框架訓練好的 AI 模型優化，讓它在電腦或邊緣裝置上飛快跑完推論。",
+    "points": [
+      {
+        "icon": "⚡",
+        "title": "模型加速",
+        "text": "提升電腦視覺與生成式 AI 執行效能"
+      },
+      {
+        "icon": "🔌",
+        "title": "跨框架支援",
+        "text": "支援 PyTorch、TensorFlow 等主流框架"
+      },
+      {
+        "icon": "💻",
+        "title": "全平台部署",
+        "text": "從邊緣裝置到雲端都能高效運行"
+      }
+    ],
+    "audience": "AI 工程師與模型部署開發者",
+    "image_prompt": "A glowing turbine engine made of interconnected light beams spinning in a vacuum. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#模型加速",
+    "#AI推論優化",
+    "#PyTorch部署",
+    "#邊緣AI",
+    "#深度學習工程師"
+  ],
+  "image": "picks/2026-12-01.jpg"
+}
