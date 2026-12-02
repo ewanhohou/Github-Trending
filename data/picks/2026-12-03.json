@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-03",
+  "full_name": "toeverything/AFFiNE",
+  "reason": "結合 Notion 與 Miro 的開源超融合知識庫，隱私優先且極具潛力。",
+  "repo": {
+    "full_name": "toeverything/AFFiNE",
+    "url": "https://github.com/toeverything/AFFiNE",
+    "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+    "description_zh": "除了 Notion 和 Miro 之外，還有更多選擇。AFFiNE（發音為 [ə‘fain]）是一款次世代知識庫，將規劃、整理與創作融為一體。隱私優先、開源、可自定義且開箱即用。",
+    "language": "TypeScript",
+    "stars": 81708,
+    "stars_period": 466,
+    "forks": 6129,
+    "license": "NOASSERTION",
+    "categories": [
+      "資訊安全"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/78728988?v=4",
+    "homepage": "https://affine.pro",
+    "image": "https://camo.githubusercontent.com/964170bdf4330a5112c443f1a7eed4f17618fdc7ba53ef393aa51cb0e2f6474d/68747470733a2f2f63646e2e616666696e652e70726f2f4769746875625f6865726f5f696d616765322e706e67",
+    "rank": 14
+  },
+  "card": {
+    "hook": "Notion 跟 Miro 的最強開源版",
+    "tagline": "把筆記與白板合而為一，打造你的超融合知識庫",
+    "points": [
+      {
+        "icon": "🎨",
+        "title": "文檔與畫布切換",
+        "text": "在結構化筆記與自由白板間秒切"
+      },
+      {
+        "icon": "🔐",
+        "title": "隱私與本地優先",
+        "text": "資料存在自己手邊，開源更安心"
+      },
+      {
+        "icon": "🧱",
+        "title": "模組化構建",
+        "text": "用 Building Block 自由組合內容"
+      }
+    ],
+    "audience": "創意工作者與筆記愛好者",
+    "image_prompt": "A seamless fusion of a structured marble block and a fluid liquid canvas. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AFFiNE",
+    "#知識管理",
+    "#LocalFirst",
+    "#TypeScript",
+    "#生產力工具"
+  ],
+  "image": "picks/2026-12-03.jpg"
+}

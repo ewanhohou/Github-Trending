@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-03-stars",
+  "day": "2026-12-03",
+  "kind": "stars",
+  "quote": "2026-11-20",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/elementalsouls/Claude-BugHunter\">elementalsouls/Claude-BugHunter</a> 破 3萬 星（11/20 介紹）"
+  ],
+  "image": "picks/2026-12-03-stars.jpg",
+  "repo": {
+    "full_name": "elementalsouls/Claude-BugHunter",
+    "url": "https://github.com/elementalsouls/Claude-BugHunter",
+    "description": "A Claude Code skill bundle for bug hunting and external red-team work - 82 skills, 15 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+    "description_zh": "一個用於漏洞獵殺與外部紅隊作業的 Claude Code skill bundle — 包含 82 個 skills、15 個 slash commands、涵蓋 24 個核心漏洞類別的 681 個已公開報告模式，以及企業身分 + 基礎設施攻擊矩陣。",
+    "language": "Python",
+    "stars": 33049,
+    "stars_period": 1349,
+    "forks": 1621,
+    "license": "MIT",
+    "categories": [
+      "資訊安全",
+      "AI Agent",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/49252733?v=4",
+    "homepage": "https://elementalsouls.github.io/Claude-BugHunter",
+    "image": "https://raw.githubusercontent.com/elementalsouls/Claude-BugHunter/HEAD/assets/banner-v2.svg",
+    "rank": 1
+  },
+  "tags": [
+    "#BugHunting",
+    "#RedTeaming",
+    "#ClaudeCode",
+    "#VulnerabilityResearch",
+    "#CyberSecurity",
+    "#AIAgent"
+  ],
+  "milestone": 30000
+}
