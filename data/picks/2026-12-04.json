@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-04",
+  "full_name": "nginx/nginx",
+  "reason": "經典 Web Server 基礎設施，雖非 AI 專案但屬開發必備。",
+  "repo": {
+    "full_name": "nginx/nginx",
+    "url": "https://github.com/nginx/nginx",
+    "description": "The official NGINX Open Source repository.",
+    "description_zh": "NGINX Open Source 官方儲存庫。",
+    "language": "C",
+    "stars": 34351,
+    "stars_period": 119,
+    "forks": 8696,
+    "license": "BSD-2-Clause",
+    "categories": [
+      "資訊安全"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/1412239?v=4",
+    "homepage": "https://nginx.org/",
+    "image": "",
+    "rank": 7
+  },
+  "card": {
+    "hook": "網路世界的交通指揮官",
+    "tagline": "超強效能的 Web Server 與 Load Balancer，處理流量全靠它。",
+    "points": [
+      {
+        "icon": "🚀",
+        "title": "高效能處理",
+        "text": "極低記憶體佔用，輕鬆應對高併發流量。"
+      },
+      {
+        "icon": "⚖️",
+        "title": "負載平衡",
+        "text": "完美分配流量到後端，確保系統不當機。"
+      },
+      {
+        "icon": "🛡️",
+        "title": "反向代理",
+        "text": "當好 API Gateway 與緩存，提升安全性。"
+      }
+    ],
+    "audience": "後端工程師與 DevOps",
+    "image_prompt": "A high-speed futuristic railway switch directing glowing energy streams. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#WebServer",
+    "#ReverseProxy",
+    "#LoadBalancer",
+    "#C語言",
+    "#系統架構"
+  ],
+  "image": "picks/2026-12-04.jpg"
+}

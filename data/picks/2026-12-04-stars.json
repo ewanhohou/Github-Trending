@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-04-stars",
+  "day": "2026-12-04",
+  "kind": "stars",
+  "quote": "2026-11-08",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/milind-soni/OpenMausBot\">milind-soni/OpenMausBot</a> 破 3萬 星（11/8 介紹）"
+  ],
+  "image": "picks/2026-12-04-stars.jpg",
+  "repo": {
+    "full_name": "milind-soni/OpenMausBot",
+    "url": "https://github.com/milind-soni/OpenMausBot",
+    "description": "Open-source Grok Bot alternative with a virtual machine that bots can use",
+    "description_zh": "開源的 Grok Bot 替代方案，附帶機器人可使用的虛擬機器",
+    "language": "TypeScript",
+    "stars": 30325,
+    "stars_period": 1955,
+    "forks": 2439,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "DevOps / 雲端"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/46266943?v=4",
+    "homepage": "https://www.openmausbot.com/",
+    "image": "https://raw.githubusercontent.com/milind-soni/OpenMausBot/HEAD/docs/screenshots/hero.png",
+    "rank": 9
+  },
+  "tags": [
+    "#AIAgent",
+    "#Grok替代方案",
+    "#TypeScript",
+    "#虛擬機器",
+    "#LLM應用",
+    "#自動化機器人"
+  ],
+  "milestone": 30000
+}
