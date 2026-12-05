@@ -940,20 +940,18 @@
     },
     "TauricResearch/TradingAgents": {
       "first_seen": "2026-10-28",
-      "dates": [],
+      "dates": [
+        "2026-12-05"
+      ],
       "summary": {
-        "intro": "TradingAgents is a multi-agent trading framework that mirrors the dynamics of real-world trading firms. By deploying specialized LLM-powered agents: from fundamental analysts, sentiment experts, and technical analysts, to trader, risk management team, the platform collaboratively evaluates market conditions and informs…",
-        "features": [
-          "[2026-10] TradingAgents v0.7.1 released with decisions scored only on final closes and settled across long market holidays, a fix for model…",
-          "[2026-10] TradingAgents v0.7.0 released with runs on your own ChatGPT Plus or Pro plan, backtests scored from the first close after each dec…",
-          "[2026-10] TradingAgents v0.6.0 released with reports saved as one HTML page, a provider per model tier so the managers and analysts can run…"
-        ],
+        "intro": "With another provider, /login adds a Tauric API key for filings, statements and news. See docs/models.md .",
+        "features": [],
         "categories": [
           "AI Agent",
           "金融 / 量化",
           "大型語言模型 / LLM"
         ],
-        "kind": "框架",
+        "kind": "",
         "topics": [
           "agent",
           "finance",
@@ -961,30 +959,26 @@
           "multiagent",
           "trading"
         ],
-        "image": "https://raw.githubusercontent.com/TauricResearch/TradingAgents/HEAD/assets/schema.png",
+        "image": "https://raw.githubusercontent.com/TauricResearch/TradingAgents/HEAD/assets/demo.gif",
         "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/TauricResearch/TradingAgents",
-        "homepage": "https://arxiv.org/pdf/2412.20138",
+        "homepage": "https://tauric.ai",
         "license": "Apache-2.0",
         "created_at": "2024-12-28T03:31:08Z",
-        "open_issues": 87,
+        "open_issues": 159,
         "owner_avatar": "https://avatars.githubusercontent.com/u/192884433?v=4",
-        "description_zh": "TradingAgents：多 Agent LLM 金融交易框架",
-        "intro_zh": "TradingAgents 是一個模擬真實交易公司動態的多 Agent 交易框架。透過部署專業的 LLM 驅動 Agent：從基本面分析師、情緒專家、技術分析師，到交易員、風險管理團隊，該平台能協作評估市場狀況並提供資訊……",
-        "features_zh": [
-          "[2026-10] TradingAgents v0.7.1 已發佈，決策僅根據最終收盤價進行評分，並解決了跨長假市場的結算問題，這是針對模型……的修復……",
-          "[2026-10] TradingAgents v0.7.0 已發佈，支援使用您自己的 ChatGPT Plus 或 Pro 方案進行執行，回測評分從每次決策後的首次收盤開始計算……",
-          "[2026-10] TradingAgents v0.6.0 已發佈，報告將儲存為單一 HTML 頁面，並為每個模型層級提供一個供應商，以便經理與分析師可以執行……"
-        ],
+        "description_zh": "TradingAgents：邁向代理式金融研究",
+        "intro_zh": "使用另一個供應商時，/login 會新增用於申報文件、報表與新聞的 Tauric API key。請參閱 docs/models.md 。",
+        "features_zh": [],
         "translated": true,
         "translation_version": 2,
-        "description_src": "TradingAgents: Multi-Agents LLM Financial Trading Framework"
+        "description_src": "TradingAgents: Towards Agentic Finance Research"
       },
-      "summary_date": "2026-10-28",
+      "summary_date": "2026-12-05",
       "last": {
-        "description": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
-        "language": "Python",
-        "stars": 119148,
+        "description": "TradingAgents: Towards Agentic Finance Research",
+        "language": "TypeScript",
+        "stars": 125096,
         "url": "https://github.com/TauricResearch/TradingAgents"
       }
     },
@@ -1466,7 +1460,8 @@
         "2026-11-06",
         "2026-11-07",
         "2026-11-08",
-        "2026-11-11"
+        "2026-11-11",
+        "2026-12-05"
       ],
       "summary": {
         "intro": "My agent skills that I use every day to do real engineering - not vibe coding.",
@@ -1476,26 +1471,26 @@
         ],
         "kind": "Agent Skills / 提示詞",
         "topics": [],
-        "image": "https://camo.githubusercontent.com/f1dfca7a2d5f6ac1363e06d2d9ddf9504c1afc2b88f8e53483004ebd432de6e0/68747470733a2f2f7265732e636c6f7564696e6172792e636f6d2f746f74616c2d747970657363726970742f696d6167652f75706c6f61642f76313737373338323237372f736b696c6c2d7265706f2d6c696768745f32782e706e67",
+        "image": "https://camo.githubusercontent.com/15f6932811cc4e2d54fe716ade2cd99b945f77804cfe72c9e2e1bab7c55f12a0/68747470733a2f2f7265732e636c6f7564696e6172792e636f6d2f746f74616c2d747970657363726970742f696d6167652f75706c6f61642f76313737373338323237372f736b696c6c2d7265706f2d6c696768745f32782e706e67",
         "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/mattpocock/skills",
         "homepage": "https://aihero.dev/skills",
         "license": "MIT",
         "created_at": "2026-02-03T11:15:53Z",
-        "open_issues": 217,
+        "open_issues": 248,
         "owner_avatar": "https://avatars.githubusercontent.com/u/28293365?v=4",
-        "description_zh": "真實工程師所需的技能。直接取自我的 .agents 目錄。",
-        "intro_zh": "我每天用於進行真實工程（而非 vibe coding）的 agent 技能。",
+        "description_zh": "專業工程師的技能。直接取自我的 .agents 目錄。",
+        "intro_zh": "我每天用來進行真實工程（而非 vibe coding）的 agent 技能。",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "Skills for Real Engineers. Straight from my .agents directory."
       },
-      "summary_date": "2026-11-07",
+      "summary_date": "2026-12-05",
       "last": {
         "description": "Skills for Real Engineers. Straight from my .agents directory.",
         "language": "Shell",
-        "stars": 321224,
+        "stars": 339523,
         "url": "https://github.com/mattpocock/skills"
       }
     },
@@ -5851,7 +5846,8 @@
         "2026-11-14",
         "2026-11-15",
         "2026-11-16",
-        "2026-11-17"
+        "2026-11-17",
+        "2026-12-05"
       ],
       "summary": {
         "intro": "Chrome DevTools for agents ( chrome-devtools-mcp ) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot) control and inspect a live Chrome browser. It is available as a Model-Context-Protocol (MCP) server and as a CLI .",
@@ -5899,7 +5895,7 @@
       "last": {
         "description": "Chrome DevTools for coding agents",
         "language": "TypeScript",
-        "stars": 59756,
+        "stars": 60597,
         "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
       }
     },
@@ -6772,7 +6768,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-03",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-05"
       ],
       "summary": {
         "intro": "Official Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own .cursor-plugin/plugin.json manifest.",
@@ -6801,7 +6798,7 @@
       "last": {
         "description": "Cursor plugin specification and official plugins",
         "language": "TypeScript",
-        "stars": 21370,
+        "stars": 21648,
         "url": "https://github.com/cursor/plugins"
       }
     },
@@ -7995,6 +7992,312 @@
         "language": "TypeScript",
         "stars": 4990,
         "url": "https://github.com/n8n-io/nod"
+      }
+    },
+    "bitcoin/bitcoin": {
+      "first_seen": "2026-12-05",
+      "dates": [
+        "2026-12-05"
+      ],
+      "summary": {
+        "intro": "For an immediately usable, binary version of the Bitcoin Core software, see https://bitcoincore.org/en/download/ .",
+        "features": [],
+        "categories": [
+          "區塊鏈 / Web3"
+        ],
+        "kind": "",
+        "topics": [
+          "bitcoin",
+          "c-plus-plus",
+          "cryptocurrency",
+          "cryptography",
+          "p2p"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/bitcoin/bitcoin",
+        "homepage": "https://bitcoincore.org/en/download",
+        "license": "MIT",
+        "created_at": "2010-12-19T15:16:43Z",
+        "open_issues": 878,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/528860?v=4",
+        "description_zh": "Bitcoin Core 整合/分階段 (integration/staging) tree",
+        "intro_zh": "若需要立即使用的 Bitcoin Core 軟體二進位版本，請參閱 https://bitcoincore.org/en/download/ 。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Bitcoin Core integration/staging tree"
+      },
+      "summary_date": "2026-12-05",
+      "last": {
+        "description": "Bitcoin Core integration/staging tree",
+        "language": "C++",
+        "stars": 91026,
+        "url": "https://github.com/bitcoin/bitcoin"
+      }
+    },
+    "thesysdev/openui": {
+      "first_seen": "2026-12-05",
+      "dates": [
+        "2026-12-05"
+      ],
+      "summary": {
+        "intro": "OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, and Angular, and React additionally ships built-in component libraries and ready-to-use chat interfaces.",
+        "features": [
+          "Streaming output - Emit UI incrementally as tokens arrive.",
+          "Token efficiency - Up to 67% fewer tokens than equivalent JSON (see benchmarks ).",
+          "Controlled rendering - Restrict output to the components you define and register.",
+          "Typed component contracts - Define component props and structure up front with Zod schemas."
+        ],
+        "categories": [
+          "Web 前端",
+          "AI Agent",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "框架",
+        "topics": [
+          "ag-ui",
+          "agent",
+          "agents",
+          "ai",
+          "generative-ui",
+          "javascript",
+          "langchain",
+          "llm"
+        ],
+        "image": "https://raw.githubusercontent.com/thesysdev/openui/HEAD/assets/banner.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/thesysdev/openui",
+        "homepage": "https://www.openui.com",
+        "license": "MIT",
+        "created_at": "2024-12-02T10:40:06Z",
+        "open_issues": 225,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/155424887?v=4",
+        "description_zh": "Generative UI 的開放標準",
+        "intro_zh": "OpenUI 是一個全端、與框架無關（framework-agnostic）的 Generative UI 框架，圍繞著一種精簡且串流優先（streaming-first）的語言所建構。其與框架無關的核心為 React、Vue、Svelte 與 Angular 的第一方執行階段（runtimes）提供動力，此外 React 還附帶了內建的組件庫與即開即用的聊天介面。",
+        "features_zh": [
+          "串流輸出 - 隨著 token 到達，增量地發送 UI。",
+          "Token 效率 - 比起等效的 JSON，可減少高達 67% 的 token（參閱 benchmarks ）。",
+          "受控渲染 - 將輸出限制在您定義並註冊的組件中。",
+          "型別化的組件合約 - 使用 Zod schemas 事先定義組件的 props 與結構。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "The Open Standard for Generative UI"
+      },
+      "summary_date": "2026-12-05",
+      "last": {
+        "description": "The Open Standard for Generative UI",
+        "language": "TypeScript",
+        "stars": 17180,
+        "url": "https://github.com/thesysdev/openui"
+      }
+    },
+    "andrewyng/openworker": {
+      "first_seen": "2026-12-05",
+      "dates": [
+        "2026-12-05"
+      ],
+      "summary": {
+        "intro": "A Desktop App for everyday work. A Harness SDK to power your AI ideas.",
+        "features": [],
+        "categories": [],
+        "kind": "函式庫 / SDK",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/andrewyng/openworker/HEAD/docs/assets/how-it-works.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/andrewyng/openworker",
+        "homepage": "http://openworker.com",
+        "license": "MIT",
+        "created_at": "2026-07-20T01:52:32Z",
+        "open_issues": 459,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/3710007?v=4",
+        "description_zh": "",
+        "intro_zh": "用於日常工作的桌面應用程式。一個用來實現您 AI 構想的 Harness SDK。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": ""
+      },
+      "summary_date": "2026-12-05",
+      "last": {
+        "description": "",
+        "language": "Python",
+        "stars": 20408,
+        "url": "https://github.com/andrewyng/openworker"
+      }
+    },
+    "Universidade-Livre/ciencia-da-computacao": {
+      "first_seen": "2026-12-05",
+      "dates": [
+        "2026-12-05"
+      ],
+      "summary": {
+        "intro": "Um caminho para a educação autodidata em Ciência da Computação!",
+        "features": [
+          "Ser gratuitos ou de conteúdo que possa ser assistido de forma aberta",
+          "Possuir método pedagógico",
+          "Ter reconhecimento de qualidade da Comunidade sobre o tema",
+          "Estar de acordo com o que se espera do Currículo de Ciências da Computação"
+        ],
+        "categories": [
+          "學習資源 / 清單",
+          "DevOps / 雲端"
+        ],
+        "kind": "資源清單",
+        "topics": [
+          "awesome-list",
+          "brasil",
+          "ciencia-da-computacao",
+          "computer-science",
+          "curriculo",
+          "cursos",
+          "hacktoberfest"
+        ],
+        "image": "https://raw.githubusercontent.com/Universidade-Livre/imagens/refs/heads/main/outras/placeholder.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/Universidade-Livre/ciencia-da-computacao",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2021-06-27T19:16:24Z",
+        "open_issues": 10,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/86568132?v=4",
+        "description_zh": "🎓 通往電腦科學自學教育之路！",
+        "intro_zh": "通往電腦科學自學教育之路！",
+        "features_zh": [
+          "免費或可以公開觀看的內容",
+          "具備教學方法",
+          "獲得社群對該主題品質的認可",
+          "符合電腦科學課程的預期內容"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "🎓 Um caminho para a educação autodidata em Ciência da Computação!"
+      },
+      "summary_date": "2026-12-05",
+      "last": {
+        "description": "🎓 Um caminho para a educação autodidata em Ciência da Computação!",
+        "language": "",
+        "stars": 21309,
+        "url": "https://github.com/Universidade-Livre/ciencia-da-computacao"
+      }
+    },
+    "ravindu644/Droidspaces-OSS": {
+      "first_seen": "2026-12-05",
+      "dates": [
+        "2026-12-05"
+      ],
+      "summary": {
+        "intro": "Droidspaces runs full Linux distributions as containers on a rooted Android phone or a Linux PC. Each container boots its own init system, whether systemd, OpenRC or any other, on the host's kernel.",
+        "features": [
+          "A real Linux system, not a chroot, not PRoot, not a virtual machine. Ubuntu, Debian, Fedora, Arch, Alpine, NixOS, OpenWrt and more boot with…",
+          "Networking that works out of the box. NAT mode gives every container its own address and internet, with no setup.",
+          "A desktop on your phone. Anland or Termux:X11 for the display, VirGL or Qualcomm's Turnip for the GPU, and PulseAudio for sound.",
+          "Containers inside containers. Docker and Podman run inside a container, and Allow Sandboxing lets rootless Docker and Podman, Flatpak and bw…",
+          "Hardware when you want it. One toggle gives a container the real /dev : GPU, USB and block devices.",
+          "Containers that stay up. On Android a container can start at boot, before you unlock the phone, and keeps running whether the app is open, c…"
+        ],
+        "categories": [
+          "DevOps / 雲端",
+          "系統 / 底層",
+          "行動開發"
+        ],
+        "kind": "",
+        "topics": [
+          "android",
+          "containerization",
+          "docker",
+          "droidspaces",
+          "kernelsu",
+          "lxc",
+          "namespaces",
+          "rooting"
+        ],
+        "image": "https://raw.githubusercontent.com/ravindu644/Droidspaces-OSS/HEAD/Documentation/resources/readme/hero.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/ravindu644/Droidspaces-OSS",
+        "homepage": "https://www.droidspaces.org",
+        "license": "GPL-3.0",
+        "created_at": "2026-02-18T13:42:14Z",
+        "open_issues": 5,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/126038496?v=4",
+        "description_zh": "一款適用於 Android 與 Linux 的輕量化、類 LXC container runtime。以零效能損耗原生執行完整的 Linux 發行版。",
+        "intro_zh": "Droidspaces 可在已取得 root 權限的 Android 手機或 Linux PC 上，將完整的 Linux 發行版作為 container 執行。每個 container 都會在主機的 kernel 上啟動自己的 init system，無論是 systemd、OpenRC 或其他任何系統。",
+        "features_zh": [
+          "真正的 Linux 系統，不是 chroot，不是 PRoot，也不是虛擬機。Ubuntu、Debian、Fedora、Arch、Alpine、NixOS、OpenWrt 等皆可啟動，並搭配…",
+          "開箱即用的網路功能。NAT 模式讓每個 container 在無需設定的情況下，都能擁有自己的位址與網路連線。",
+          "手機上的桌面環境。使用 Anland 或 Termux:X11 作為顯示介面，使用 VirGL 或 Qualcomm 的 Turnip 作為 GPU，並使用 PulseAudio 作為音訊。",
+          "Container 中的 container。Docker 與 Podman 可在 container 內執行，而 Allow Sandboxing 功能則讓 rootless Docker 與 Podman、Flatpak 與 bw…",
+          "隨心所欲使用硬體。只需一個切換開關，即可讓 container 獲得真實的 /dev：包括 GPU、USB 與 block devices。",
+          "持續運行的 container。在 Android 上，container 可以在開機時啟動（甚至在解鎖手機前），且無論 App 是否開啟、是否在背景執行，都能持續運行…"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty"
+      },
+      "summary_date": "2026-12-05",
+      "last": {
+        "description": "A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty",
+        "language": "Kotlin",
+        "stars": 3072,
+        "url": "https://github.com/ravindu644/Droidspaces-OSS"
+      }
+    },
+    "Infisical/infisical": {
+      "first_seen": "2026-12-05",
+      "dates": [
+        "2026-12-05"
+      ],
+      "summary": {
+        "intro": "The open-source security infrastructure platform : Manage secrets, certificates, keys, privileged access, and AI agent access in one platform.",
+        "features": [
+          "Cryptographic Keys : Create keys in the Infisical UI or through the API, then rotate , import, and export them.",
+          "Cryptographic Operations : Encrypt and decrypt data, sign data and verify signatures , and generate and verify MACs .",
+          "KMIP : Let storage arrays, databases, and other KMIP clients manage their keys in Infisical.",
+          "Integrations : Use your keys for Kubernetes encryption at rest and Sigstore Cosign signing."
+        ],
+        "categories": [
+          "AI Agent",
+          "DevOps / 雲端",
+          "資料庫 / 資料工程"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "acme",
+          "agents",
+          "ai-agents",
+          "certificate-management",
+          "devsecops",
+          "environment-variables",
+          "kubernetes",
+          "open-source"
+        ],
+        "image": "https://raw.githubusercontent.com/Infisical/infisical/HEAD/img/infisical_github_repo4.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/Infisical/infisical",
+        "homepage": "https://infisical.com",
+        "license": "NOASSERTION",
+        "created_at": "2022-08-05T13:50:00Z",
+        "open_issues": 887,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/107880645?v=4",
+        "description_zh": "Infisical 是一個用於保護 secrets、certificates、access 與 AI Agents 的開源平台。",
+        "intro_zh": "開源安全基礎設施平台：在單一平台中管理 secrets、certificates、keys、privileged access 以及 AI agent access。",
+        "features_zh": [
+          "Cryptographic Keys：透過 Infisical UI 或 API 建立 keys，接著進行輪替 (rotate)、匯入與匯出。",
+          "Cryptographic Operations：加密與解密資料、對資料進行簽署 (sign) 並驗證簽章 (verify signatures)，以及產生與驗證 MACs。",
+          "KMIP：讓 storage arrays、databases 與其他 KMIP clients 在 Infisical 中管理其 keys。",
+          "Integrations：將您的 keys 用於 Kubernetes encryption at rest 以及 Sigstore Cosign signing。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents."
+      },
+      "summary_date": "2026-12-05",
+      "last": {
+        "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+        "language": "TypeScript",
+        "stars": 31347,
+        "url": "https://github.com/Infisical/infisical"
       }
     }
   }

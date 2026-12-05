@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-05",
+  "full_name": "thesysdev/openui",
+  "reason": "透過語言直接生成跨框架的 UI，開啟生成式介面的新標準。",
+  "repo": {
+    "full_name": "thesysdev/openui",
+    "url": "https://github.com/thesysdev/openui",
+    "description": "The Open Standard for Generative UI",
+    "description_zh": "Generative UI 的開放標準",
+    "language": "TypeScript",
+    "stars": 17180,
+    "stars_period": 231,
+    "forks": 1196,
+    "license": "MIT",
+    "categories": [
+      "Web 前端",
+      "AI Agent",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/155424887?v=4",
+    "homepage": "https://www.openui.com",
+    "image": "https://raw.githubusercontent.com/thesysdev/openui/HEAD/assets/banner.png",
+    "rank": 3
+  },
+  "card": {
+    "hook": "別再手寫 UI，直接用對話生成！",
+    "tagline": "OpenUI 是讓 AI 直接產出跨框架介面的開放標準，支援 React、Vue 等主流技術。",
+    "points": [
+      {
+        "icon": "⚡",
+        "title": "串流即時渲染",
+        "text": "Token 一到就直接顯示 UI，不用等整段跑完。"
+      },
+      {
+        "icon": "📉",
+        "title": "省下 67% Token",
+        "text": "比傳 JSON 更精簡，大幅降低 LLM 成本。"
+      },
+      {
+        "icon": "🛡️",
+        "title": "受控組件渲染",
+        "text": "用 Zod 定義結構，確保 AI 只會用你給的組件。"
+      }
+    ],
+    "audience": "前端工程師、AI Agent 開發者",
+    "image_prompt": "A glowing stream of colorful liquid light forming geometric shapes in mid-air. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#GenerativeUI",
+    "#LLM應用",
+    "#TypeScript",
+    "#前端開發",
+    "#AI智能體"
+  ],
+  "image": "picks/2026-12-05.jpg"
+}

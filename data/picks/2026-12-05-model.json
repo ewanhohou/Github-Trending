@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-05-model",
+  "day": "2026-12-05",
+  "kind": "model",
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "repo": {
+    "full_name": "Qwen/Qwen4-35B-A3B",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "categories": [
+      "大型語言模型 / LLM"
+    ]
+  },
+  "card": {
+    "hook": "這款 AI 模型能直接看圖聊天！",
+    "tagline": "Qwen4-35B-A3B 是能理解圖片、高效且強大的開源視覺語言模型。",
+    "points": [
+      {
+        "icon": "👁️",
+        "title": "視覺理解力強",
+        "text": "能看懂圖片內容並進行對話。"
+      },
+      {
+        "icon": "⚡",
+        "title": "推理效率極高",
+        "text": "採用混合注意力機制，跑起來超快。"
+      },
+      {
+        "icon": "📏",
+        "title": "超長上下文",
+        "text": "支援 100 萬 token，處理長文本沒問題。"
+      }
+    ],
+    "audience": "想在本地跑 AI 的開發者",
+    "image_prompt": "A hyper-realistic eye made of swirling cosmic nebulae and digital circuits. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "title": "🤗 本週 AI 模型",
+  "summary": [
+    "<a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B\">Qwen/Qwen4-35B-A3B</a>｜看圖聊天"
+  ],
+  "image": "picks/2026-12-05-model.jpg",
+  "reply": "🔗 模型頁面：https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "ig_link": "🔗 Hugging Face：huggingface.co/Qwen/Qwen4-35B-A3B",
+  "tags": [
+    "#Qwen4",
+    "#多模態模型",
+    "#看圖聊天",
+    "#Transformers",
+    "#AI開發者"
+  ]
+}
