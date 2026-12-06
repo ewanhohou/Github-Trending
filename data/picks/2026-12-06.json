@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "full_name": "VoltAgent/awesome-design-md",
+  "reason": "透過設計規範文件，讓 AI Agent 也能精準生成高品質 UI。",
+  "repo": {
+    "full_name": "VoltAgent/awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+    "description_zh": "一個由知名品牌設計系統所分析的 DESIGN.md 檔案集合。將其中一個放入你的專案中，讓 coding agents 生成相匹配的 UI。",
+    "language": "",
+    "stars": 134796,
+    "stars_period": 1600,
+    "forks": 14830,
+    "license": "MIT",
+    "categories": [
+      "學習資源 / 清單",
+      "AI Agent",
+      "Web 前端"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/201282378?v=4",
+    "homepage": "https://getdesign.md/design-md-pro",
+    "image": "https://camo.githubusercontent.com/2c5d6077658a480681440759465a2e91c6a4271d78b0f5e8e7c955fb1f16f398/68747470733a2f2f63646e2e766f6c746167656e742e6465762f617765736f6d652d7265706f2f776562736974652d737461727465722d6b69742d62616e6e65722d6461726b2d303331356535663963312e706e67",
+    "rank": 13
+  },
+  "card": {
+    "hook": "別再讓 AI 亂畫 UI 了！",
+    "tagline": "收集知名品牌設計規範，讓 AI Agent 直接照著設計語言寫前端。",
+    "points": [
+      {
+        "icon": "📋",
+        "title": "設計規範集合",
+        "text": "整理 Anthropic、Claude 等大廠的 DESIGN.md。"
+      },
+      {
+        "icon": "🤖",
+        "title": "AI 完美對齊",
+        "text": "餵給 Agent 後，生成的 UI 視覺風格超一致。"
+      },
+      {
+        "icon": "🚀",
+        "title": "複製即用",
+        "text": "直接把檔案丟進專案，省下對齊設計的時間。"
+      }
+    ],
+    "audience": "前端工程師與 AI Agent 使用者",
+    "image_prompt": "A collection of colorful, glowing architectural blueprints floating in a cosmic void. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#DesignSystem",
+    "#AIAgent",
+    "#UI設計",
+    "#FrontendDev",
+    "#PromptEngineering"
+  ],
+  "image": "picks/2026-12-06.jpg"
+}
