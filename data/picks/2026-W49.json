@@ -1,0 +1,31 @@
+{
+  "date": "2026-W49",
+  "day": "2026-12-06",
+  "kind": "weekly",
+  "title": "🗓 每週 Top 5 輪播（11/30～12/6）",
+  "summary": [
+    "1. anthropics/formal-math",
+    "2. p-e-w/heretic",
+    "3. VoltAgent/awesome-design-md",
+    "4. mvanhorn/last30days-skill",
+    "5. zhouxiaoka/autoclip"
+  ],
+  "image": "picks/2026-W49-0.jpg",
+  "images": [
+    "picks/2026-W49-0.jpg",
+    "picks/2026-W49-1.jpg",
+    "picks/2026-W49-2.jpg",
+    "picks/2026-W49-3.jpg",
+    "picks/2026-W49-4.jpg",
+    "picks/2026-W49-5.jpg"
+  ],
+  "reply": "🔗 這週的 5 個專案：\n1. github.com/anthropics/formal-math\n2. github.com/p-e-w/heretic\n3. github.com/VoltAgent/awesome-design-md\n4. github.com/mvanhorn/last30days-skill\n5. github.com/zhouxiaoka/autoclip\n\n📊 完整週報：https://ewanhohou.github.io/Github-Trending/weekly/2026-W49.html",
+  "ig_link": "🔗 GitHub：\n1. github.com/anthropics/formal-math\n2. github.com/p-e-w/heretic\n3. github.com/VoltAgent/awesome-design-md\n4. github.com/mvanhorn/last30days-skill\n5. github.com/zhouxiaoka/autoclip",
+  "tags": [
+    "#GitHub",
+    "#開源",
+    "#AI工具",
+    "#開發者",
+    "#科技新知"
+  ]
+}

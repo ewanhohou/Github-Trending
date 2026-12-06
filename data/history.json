@@ -164,7 +164,7 @@
       "last": {
         "description": "An agentic skills framework & software development methodology that works.",
         "language": "Shell",
-        "stars": 332254,
+        "stars": 333337,
         "url": "https://github.com/obra/superpowers"
       }
     },
@@ -2709,7 +2709,8 @@
           "Reduce slop ( config.noslop.toml )",
           "Reduce humor ( config.nohumor.toml )",
           "Reduce sycophancy ( config.nosyco.toml )",
-          "Alter emotional alignment ( config.emotions.toml )"
+          "Alter emotional alignment ( config.emotions.toml )",
+          "Shorten response length ( config.terse.toml )"
         ],
         "categories": [
           "大型語言模型 / LLM"
@@ -2730,26 +2731,27 @@
         "homepage": "https://heretic-project.org",
         "license": "AGPL-3.0",
         "created_at": "2025-09-21T05:46:16Z",
-        "open_issues": 62,
+        "open_issues": 72,
         "owner_avatar": "https://avatars.githubusercontent.com/u/2702526?v=4",
         "description_zh": "無需訓練的語言模型修改：移除審查、抑制 slop、減少諂媚等",
         "intro_zh": "移除審查、抑制 slop、減少諂媚等。只需一個下午，在您的電競 PC 上即可完成。",
         "features_zh": [
-          "抑制拒絕/移除審查（這是預設動作）",
+          "抑制拒絕回答/移除審查（這是預設動作）",
           "減少 slop ( config.noslop.toml )",
           "減少幽默感 ( config.nohumor.toml )",
           "減少諂媚 ( config.nosyco.toml )",
-          "改變情緒對齊 ( config.emotions.toml )"
+          "改變情感對齊 ( config.emotions.toml )",
+          "縮短回答長度 ( config.terse.toml )"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more"
       },
-      "summary_date": "2026-11-03",
+      "summary_date": "2026-12-06",
       "last": {
         "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
         "language": "Python",
-        "stars": 38999,
+        "stars": 45720,
         "url": "https://github.com/p-e-w/heretic"
       }
     },
@@ -6255,7 +6257,7 @@
       "last": {
         "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
         "language": "TypeScript",
-        "stars": 16119,
+        "stars": 16717,
         "url": "https://github.com/google-labs-code/stitch-skills"
       }
     },
@@ -6596,7 +6598,7 @@
       "last": {
         "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
         "language": "Python",
-        "stars": 80220,
+        "stars": 81070,
         "url": "https://github.com/mvanhorn/last30days-skill"
       }
     },
@@ -7597,7 +7599,7 @@
       "last": {
         "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
         "language": "HTML",
-        "stars": 78570,
+        "stars": 79564,
         "url": "https://github.com/cathrynlavery/diagram-design"
       }
     },
@@ -7938,7 +7940,7 @@
       "last": {
         "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
         "language": "Python",
-        "stars": 21567,
+        "stars": 22355,
         "url": "https://github.com/zhouxiaoka/autoclip"
       }
     },
@@ -8558,7 +8560,7 @@
       "last": {
         "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
         "language": "",
-        "stars": 134796,
+        "stars": 134823,
         "url": "https://github.com/VoltAgent/awesome-design-md"
       }
     },
@@ -8617,6 +8619,150 @@
         "language": "TypeScript",
         "stars": 3267,
         "url": "https://github.com/ArnasDon/wacrm"
+      }
+    },
+    "anthropics/formal-math": {
+      "first_seen": "2026-12-06",
+      "dates": [],
+      "summary": {
+        "intro": "Machine-checked Lean 4 formalizations published by Anthropic. Each subdirectory is a self-contained Lake project with its own toolchain pin, README and build instructions; build from inside the subdirectory.",
+        "features": [],
+        "categories": [],
+        "kind": "",
+        "topics": [],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/anthropics/formal-math",
+        "homepage": "",
+        "license": "Apache-2.0",
+        "created_at": "2026-08-06T23:56:11Z",
+        "open_issues": 38,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/76263028?v=4",
+        "description_zh": "",
+        "intro_zh": "由 Anthropic 發佈的經機器驗證之 Lean 4 formalizations。每個子目錄都是一個獨立的 Lake project，擁有各自的 toolchain pin、README 與 build instructions；請從子目錄內部進行 build。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": ""
+      },
+      "summary_date": "2026-12-06",
+      "last": {
+        "description": "",
+        "language": "Lean",
+        "stars": 2030,
+        "url": "https://github.com/anthropics/formal-math"
+      }
+    },
+    "stablyai/orca": {
+      "first_seen": "2026-12-06",
+      "dates": [],
+      "summary": {
+        "intro": "Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Slack or your phone. When it needs you, it's one tab away.",
+        "features": [
+          "Bot Schedules & Triggers : run a bot every weekday at 9, or when a pull request opens, a check fails, or a webhook fires.",
+          "Bot Memory in Markdown : a bot's soul and memory are plain Markdown files ( SOUL.md , MEMORY.md ) you can read and edit.",
+          "Drag Files to Agents : drag files from the explorer, or images from your desktop, straight into an agent's prompt.",
+          "Jump Anywhere : one shortcut jumps to any workspace or tab across every repo and host.",
+          "Rich Previews : open images, PDFs, and Markdown right in the workspace, next to the agent that made them.",
+          "Mobile Emulator : run an iOS Simulator or Android emulator beside your agent, and let it tap, type, and check its own work."
+        ],
+        "categories": [
+          "AI Agent",
+          "開發者工具",
+          "自動化 / 爬蟲"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "agent-ide",
+          "ai-agents",
+          "automation",
+          "bot",
+          "claude-code",
+          "codex",
+          "ghostty",
+          "grok-bot"
+        ],
+        "image": "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/stablyai/orca",
+        "homepage": "https://orca.dev",
+        "license": "MIT",
+        "created_at": "2026-03-17T03:28:57Z",
+        "open_issues": 11105,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/127256420?v=4",
+        "description_zh": "Orca 讓您可以使用自己的訂閱（例如 Claude Code、Grok、Agy、Codex）來運行一組機器人團隊。支援桌面版、行動版與遠端執行環境（remote runtime）。",
+        "intro_zh": "開源。Bring your own everything：使用您的 Claude Code 或 Codex、您的本地或遠端機器、您的工具。可以透過 Slack 或手機進行詢問。當它需要您時，只需切換一個分頁即可。",
+        "features_zh": [
+          "Bot Schedules & Triggers：在每個工作日的 9 點運行機器人，或者在 pull request 開啟、check 失敗或 webhook 觸發時運行。",
+          "Markdown 格式的 Bot Memory：機器人的靈魂與記憶是您可以讀取並編輯的純 Markdown 檔案（SOUL.md、MEMORY.md）。",
+          "將檔案拖曳至 Agents：從 explorer 拖曳檔案，或從桌面拖曳圖片，直接放入 agent 的 prompt 中。",
+          "Jump Anywhere：一個快捷鍵即可跳轉到任何 repo 與 host 上的任何 workspace 或分頁。",
+          "Rich Previews：直接在 workspace 中開啟圖片、PDF 與 Markdown，並緊鄰產生這些內容的 agent。",
+          "Mobile Emulator：在 agent 旁邊運行 iOS Simulator 或 Android emulator，讓它能自行點擊、輸入並檢查自己的工作成果。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
+      },
+      "summary_date": "2026-12-06",
+      "last": {
+        "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+        "language": "TypeScript",
+        "stars": 158283,
+        "url": "https://github.com/stablyai/orca"
+      }
+    },
+    "yc-software/qm": {
+      "first_seen": "2026-12-06",
+      "dates": [],
+      "summary": {
+        "intro": "A multiplayer agent harness for teams. In Slack and on the web. Run it in your own cloud, with your own models and keys.",
+        "features": [
+          "Personal and shared scopes. People customize the agent to be theirs , and still work with it collaboratively in Slack channels and projects.",
+          "Slack and web. The same identity and configuration carries between Slack and the web app.",
+          "Admin control. Set org-level configuration, security and sharing postures. Choose which models are available.",
+          "Web apps. Spin up custom internal apps and publish them to the right people.",
+          "Shared skills. Skills are scope-owned and shareable by grant, with admin-gated promotion to the whole org and skill packs imported from git…",
+          "Background work. Crons, watches, and inbound webhooks work while you're away."
+        ],
+        "categories": [
+          "AI Agent"
+        ],
+        "kind": "",
+        "topics": [
+          "ai",
+          "assistant",
+          "harness",
+          "qm"
+        ],
+        "image": "https://raw.githubusercontent.com/yc-software/qm/HEAD/docs/images/qm-logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/yc-software/qm",
+        "homepage": "https://labs.ycombinator.com/qm",
+        "license": "MIT",
+        "created_at": "2026-07-29T20:03:08Z",
+        "open_issues": 1190,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/153323858?v=4",
+        "description_zh": "適用於團隊的多人代理架構 (Multiplayer agent harness)",
+        "intro_zh": "適用於團隊的多人代理架構。支援 Slack 與網頁版。可在您自己的雲端環境中執行，並使用您自己的模型與 API key。",
+        "features_zh": [
+          "個人與共享範圍。使用者可以將代理進行個人化設定，同時仍能在 Slack 頻道與專案中進行協作。",
+          "Slack 與網頁版。相同的身分與配置可在 Slack 與網頁應用程式之間同步。",
+          "管理員控制。設定組織層級的配置、安全性與共享策略。選擇可使用的模型。",
+          "Web apps。快速建立自定義的內部應用程式，並將其發佈給合適的使用者。",
+          "共享技能。技能由範圍所有 (scope-owned) 並可透過授權進行共享，並可由管理員控管是否推廣至整個組織，且支援從 git 匯入技能包 (skill packs)……",
+          "背景作業。當您不在線上時，Crons、watches 與 inbound webhooks 仍會持續運作。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Multiplayer agent harness for teams"
+      },
+      "summary_date": "2026-12-06",
+      "last": {
+        "description": "Multiplayer agent harness for teams",
+        "language": "TypeScript",
+        "stars": 16360,
+        "url": "https://github.com/yc-software/qm"
       }
     }
   }
