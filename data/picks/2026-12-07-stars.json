@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-07-stars",
+  "day": "2026-12-07",
+  "kind": "stars",
+  "quote": "2026-11-13",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/meta/astryx\">meta/astryx</a> 破 3萬 星（11/13 介紹）"
+  ],
+  "image": "picks/2026-12-07-stars.jpg",
+  "repo": {
+    "full_name": "meta/astryx",
+    "url": "https://github.com/meta/astryx",
+    "description": "An open source design system that's fully customizable and agent ready",
+    "description_zh": "一個完全可自訂且已為 Agent 就緒的開源設計系統",
+    "language": "TypeScript",
+    "stars": 35228,
+    "stars_period": 1830,
+    "forks": 2084,
+    "license": "MIT",
+    "categories": [
+      "AI Agent"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/69631?v=4",
+    "homepage": "http://astryx.atmeta.com",
+    "image": "https://camo.githubusercontent.com/9dc79338b0defc103a79269ffbcec0de6669016a4c882a63ae11c0843b63507b/68747470733a2f2f6c6f6f6b61736964652e66616365626f6f6b2e636f6d2f6173736574732f6173747279782f4173747279782d42616e6e65722e706e67",
+    "rank": 10
+  },
+  "tags": [
+    "#DesignSystem",
+    "#AIAgent",
+    "#StyleX",
+    "#TypeScript",
+    "#前端開發",
+    "#UI組件"
+  ],
+  "milestone": 30000
+}

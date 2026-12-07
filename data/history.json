@@ -5853,7 +5853,8 @@
         "2026-11-16",
         "2026-11-17",
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "summary": {
         "intro": "Chrome DevTools for agents ( chrome-devtools-mcp ) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot) control and inspect a live Chrome browser. It is available as a Model-Context-Protocol (MCP) server and as a CLI .",
@@ -5901,7 +5902,7 @@
       "last": {
         "description": "Chrome DevTools for coding agents",
         "language": "TypeScript",
-        "stars": 60978,
+        "stars": 61337,
         "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
       }
     },
@@ -8005,7 +8006,8 @@
       "first_seen": "2026-12-05",
       "dates": [
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "summary": {
         "intro": "For an immediately usable, binary version of the Bitcoin Core software, see https://bitcoincore.org/en/download/ .",
@@ -8040,7 +8042,7 @@
       "last": {
         "description": "Bitcoin Core integration/staging tree",
         "language": "C++",
-        "stars": 91307,
+        "stars": 91686,
         "url": "https://github.com/bitcoin/bitcoin"
       }
     },
@@ -8048,7 +8050,8 @@
       "first_seen": "2026-12-05",
       "dates": [
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "summary": {
         "intro": "OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, and Angular, and React additionally ships built-in component libraries and ready-to-use chat interfaces.",
@@ -8098,14 +8101,15 @@
       "last": {
         "description": "The Open Standard for Generative UI",
         "language": "TypeScript",
-        "stars": 18207,
+        "stars": 19283,
         "url": "https://github.com/thesysdev/openui"
       }
     },
     "andrewyng/openworker": {
       "first_seen": "2026-12-05",
       "dates": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ],
       "summary": {
         "intro": "A Desktop App for everyday work. A Harness SDK to power your AI ideas.",
@@ -8132,7 +8136,7 @@
       "last": {
         "description": "",
         "language": "Python",
-        "stars": 20408,
+        "stars": 21358,
         "url": "https://github.com/andrewyng/openworker"
       }
     },
@@ -8256,7 +8260,8 @@
       "first_seen": "2026-12-05",
       "dates": [
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "summary": {
         "intro": "The open-source security infrastructure platform : Manage secrets, certificates, keys, privileged access, and AI agent access in one platform.",
@@ -8306,14 +8311,15 @@
       "last": {
         "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
         "language": "TypeScript",
-        "stars": 31969,
+        "stars": 32579,
         "url": "https://github.com/Infisical/infisical"
       }
     },
     "jundot/omlx": {
       "first_seen": "2026-12-06",
       "dates": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "summary": {
         "intro": "LLM inference, optimized for your Mac Continuous batching and tiered KV caching, managed directly from your menu bar.",
@@ -8350,14 +8356,15 @@
       "last": {
         "description": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
         "language": "Python",
-        "stars": 24481,
+        "stars": 24756,
         "url": "https://github.com/jundot/omlx"
       }
     },
     "unslothai/unsloth": {
       "first_seen": "2026-12-06",
       "dates": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "summary": {
         "intro": "Download the native Unsloth Desktop app for your operating system:",
@@ -8411,14 +8418,15 @@
       "last": {
         "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
         "language": "Python",
-        "stars": 81209,
+        "stars": 81657,
         "url": "https://github.com/unslothai/unsloth"
       }
     },
     "Niko1221/Strata": {
       "first_seen": "2026-12-06",
       "dates": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "summary": {
         "intro": "Free, open source, and yours to run. Use Strata on your desktop or with your favorite coding tools. No account needed.",
@@ -8448,7 +8456,7 @@
       "last": {
         "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
         "language": "C++",
-        "stars": 51993,
+        "stars": 53810,
         "url": "https://github.com/Niko1221/Strata"
       }
     },
@@ -8567,7 +8575,8 @@
     "ArnasDon/wacrm": {
       "first_seen": "2026-12-06",
       "dates": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "summary": {
         "intro": "This repo is the product — clone or fork it to run your own CRM. The website, self-host docs and comparison guides are at wacrm.tech .",
@@ -8617,7 +8626,7 @@
       "last": {
         "description": "Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",
         "language": "TypeScript",
-        "stars": 3267,
+        "stars": 3576,
         "url": "https://github.com/ArnasDon/wacrm"
       }
     },
@@ -8763,6 +8772,145 @@
         "language": "TypeScript",
         "stars": 16360,
         "url": "https://github.com/yc-software/qm"
+      }
+    },
+    "jesdga95/basalt": {
+      "first_seen": "2026-12-07",
+      "dates": [
+        "2026-12-07"
+      ],
+      "summary": {
+        "intro": "Basalt is a local inference engine for large language models: Qwen3.8-Flash-Next , DeepSeek-V4.1-Flash , Qwen3.8-27B , Qwen4-35B-A3B , Qwen3.6-35B-A3B , Hy4-flash , Inkling 2 Mini , ERNIE-5.5-Flash , Gemma 4 and GLM-5.3-Flash .",
+        "features": [
+          "Linux x86-64 with AVX2, or Windows 10 1903+ x64, with an NVIDIA Blackwell GPU (compute capability 12.0) ( platforms ).",
+          "Or a DGX Spark or another GB10 machine: Linux Arm64 with its integrated Blackwell GPU (12.1) ( Arm64 ).",
+          "Or an RTX Spark laptop: Windows on Arm with the N1X's integrated Blackwell GPU (12.1), built from source ( Arm64 ).",
+          "CUDA 13.",
+          "CMake 3.24+, GCC 13+ (Linux), Python 3.12+, and enough system RAM for the experts that do not fit in VRAM.",
+          "The prebuilt Linux archives need glibc 2.38 and a libstdc++ with GLIBCXX_3.4.32 (GCC 13's), so they do not run on Ubuntu 22.04 (glibc 2.35).…"
+        ],
+        "categories": [
+          "大型語言模型 / LLM"
+        ],
+        "kind": "",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/jesdga95/basalt/HEAD/assets/basalt-lockup-light.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/jesdga95/basalt",
+        "homepage": "https://basalt.jgulfo.com",
+        "license": "MIT",
+        "created_at": "2026-10-06T22:17:02Z",
+        "open_issues": 309,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/778141?v=4",
+        "description_zh": "為 NVIDIA Blackwell 優化的本地推論引擎",
+        "intro_zh": "Basalt 是一個用於大型語言模型的本地推論引擎：Qwen3.8-Flash-Next , DeepSeek-V4.1-Flash , Qwen3.8-27B , Qwen4-35B-A3B , Qwen3.6-35B-A3B , Hy4-flash , Inkling 2 Mini , ERNIE-5.5-Flash , Gemma 4 以及 GLM-5.3-Flash 。",
+        "features_zh": [
+          "具備 AVX2 的 Linux x86-64，或 Windows 10 1903+ x64，並搭配 NVIDIA Blackwell GPU (compute capability 12.0) ( platforms )。",
+          "或使用 DGX Spark 或其他 GB10 機器：搭配內建 Blackwell GPU (12.1) 的 Linux Arm64 ( Arm64 )。",
+          "或使用 RTX Spark 筆記型電腦：搭配 N1X 內建 Blackwell GPU (12.1) 的 Windows on Arm，需從原始碼編譯 ( Arm64 )。",
+          "CUDA 13。",
+          "CMake 3.24+、GCC 13+ (Linux)、Python 3.12+，以及足以容納無法放入 VRAM 的 experts 的系統 RAM。",
+          "預編譯的 Linux 壓縮檔需要 glibc 2.38 以及具備 GLIBCXX_3.4.32 (GCC 13 的) libstdc++，因此它們無法在 Ubuntu 22.04 (glibc 2.35) 上執行。…"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Local inference engine optimized for NVIDIA Blackwell"
+      },
+      "summary_date": "2026-12-07",
+      "last": {
+        "description": "Local inference engine optimized for NVIDIA Blackwell",
+        "language": "C++",
+        "stars": 3404,
+        "url": "https://github.com/jesdga95/basalt"
+      }
+    },
+    "RinDig/icm-architect": {
+      "first_seen": "2026-12-07",
+      "dates": [
+        "2026-12-07"
+      ],
+      "summary": {
+        "intro": "An agent skill that designs any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructures an existing folder, repo, or vault into one.",
+        "features": [
+          "Build : extracts the structure already present in how you describe your work (the stages, the checks, what's stable vs.",
+          "Restructure : audits an existing folder, classifies every file (catalog / contract / factory / product / dead), finds what points at each on…"
+        ],
+        "categories": [
+          "AI Agent"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/RinDig/icm-architect",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-07-18T14:11:04Z",
+        "open_issues": 16,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/173111614?v=4",
+        "description_zh": "Agent skill：將任何流程、想法或問題設計成一個 ICM workspace（以資料夾結構作為 agent 架構），或是將現有的資料夾重新建構為其中之一",
+        "intro_zh": "一種 agent skill，能將任何流程、想法或問題設計成一個 ICM workspace（以資料夾結構作為 agent 架構），或是將現有的資料夾、repo 或 vault 重新建構為其中之一。",
+        "features_zh": [
+          "Build：從你描述工作的方式中提取已存在的結構（階段、檢查點、穩定與不穩定的部分）",
+          "Restructure：稽核現有的資料夾，對每個檔案進行分類（catalog / contract / factory / product / dead），並找出指向各個部分的點..."
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one"
+      },
+      "summary_date": "2026-12-07",
+      "last": {
+        "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+        "language": "Python",
+        "stars": 7289,
+        "url": "https://github.com/RinDig/icm-architect"
+      }
+    },
+    "BitterSecurity/Decepticon": {
+      "first_seen": "2026-12-07",
+      "dates": [
+        "2026-12-07"
+      ],
+      "summary": {
+        "intro": "Project status: Decepticon is being fully ported to Rust. A desktop app for Windows, Linux, and macOS is in preparation. The current OSS CLI/TUI remains available for local use with Docker Compose.",
+        "features": [],
+        "categories": [
+          "資訊安全",
+          "AI Agent",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "命令列工具",
+        "topics": [
+          "agent",
+          "ai",
+          "ai-penetration-testing",
+          "autonomous-exploit-testing",
+          "cybersecurity",
+          "generative-ai",
+          "hacking",
+          "langchain"
+        ],
+        "image": "https://raw.githubusercontent.com/BitterSecurity/Decepticon/HEAD/assets/logo_banner.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+        "homepage": "https://decepticon.red",
+        "license": "Apache-2.0",
+        "created_at": "2025-06-06T12:55:02Z",
+        "open_issues": 13,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/211282590?v=4",
+        "description_zh": "用於 Red Team 的自主駭客代理 (Autonomous Hacking Agent)",
+        "intro_zh": "專案狀態：Decepticon 正在全面移植至 Rust。適用於 Windows、Linux 與 macOS 的桌面應用程式正在籌備中。目前的 OSS CLI/TUI 仍可透過 Docker Compose 進行本地使用。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Autonomous Hacking Agent for Red Team"
+      },
+      "summary_date": "2026-12-07",
+      "last": {
+        "description": "Autonomous Hacking Agent for Red Team",
+        "language": "Python",
+        "stars": 7803,
+        "url": "https://github.com/BitterSecurity/Decepticon"
       }
     }
   }

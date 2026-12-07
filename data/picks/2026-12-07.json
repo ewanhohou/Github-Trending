@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-07",
+  "full_name": "RinDig/icm-architect",
+  "reason": "將資料夾結構轉化為 Agent 架構，重新定義流程設計的新穎工具。",
+  "repo": {
+    "full_name": "RinDig/icm-architect",
+    "url": "https://github.com/RinDig/icm-architect",
+    "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+    "description_zh": "Agent skill：將任何流程、想法或問題設計成一個 ICM workspace（以資料夾結構作為 agent 架構），或是將現有的資料夾重新建構為其中之一",
+    "language": "Python",
+    "stars": 7289,
+    "stars_period": 2723,
+    "forks": 635,
+    "license": "MIT",
+    "categories": [
+      "AI Agent"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/173111614?v=4",
+    "homepage": "",
+    "image": "",
+    "rank": 8
+  },
+  "card": {
+    "hook": "別再亂丟檔案了，把資料夾變 Agent",
+    "tagline": "把你的工作流程或資料夾，直接轉化成結構化的 ICM workspace 架構。",
+    "points": [
+      {
+        "icon": "🏗️",
+        "title": "自動建構架構",
+        "text": "把想法或流程，直接轉成資料夾結構。"
+      },
+      {
+        "icon": "🧹",
+        "title": "檔案自動分類",
+        "text": "把現有 Repo 重新整理成標準化模組。"
+      },
+      {
+        "icon": "🔍",
+        "title": "結構稽核功能",
+        "text": "找出檔案間的關聯，優化 Agent 邏輯。"
+      }
+    ],
+    "audience": "AI Agent 開發者與知識管理愛好者",
+    "image_prompt": "A complex architectural blueprint made of glowing neon threads connecting floating geometric cubes. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AIAgent",
+    "#Python",
+    "#WorkflowDesign",
+    "#ICMworkspace",
+    "#架構設計"
+  ],
+  "image": "picks/2026-12-07.jpg"
+}
