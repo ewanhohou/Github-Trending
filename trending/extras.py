@@ -48,6 +48,25 @@ def _save_text(post_id: str, text: str) -> None:
     post_file(post_id).write_text(text.strip() + "\n")
 
 
+def restore_text(post: dict) -> bool:
+    """貼文不進 repo，只在產生它的那次執行裡。那次沒送出通知的話（例如部署失敗），重送時用存下來的資料重組：
+    里程碑與每週 Top 5 照原樣組回來，AI 模型用同一份資料重寫一次。舊資料缺欄位時回傳 False。"""
+    kind, post_id = post.get("kind"), post["date"]
+    if kind == "stars" and post.get("milestone") and post.get("quote") and pick_file(post["quote"]).exists():
+        pick = json.loads(pick_file(post["quote"]).read_text())
+        text = _stars_text(pick, post["milestone"], post["repo"]["stars"], date.fromisoformat(post["day"]))
+    elif kind == "weekly" and post.get("repos"):
+        text = _weekly_text(post["repos"], post.get("hook") or "", post.get("lines") or [None] * len(post["repos"]))
+    elif kind == "model" and post.get("brief"):
+        text = write_post(post["repo"], "", post.get("card") or {}, brief=post["brief"])
+    else:
+        return False
+    if not text:
+        return False
+    _save_text(post_id, text)
+    return True
+
+
 # ---------- 每週 Top 5 ----------
 
 TOP = 5
@@ -84,6 +103,16 @@ def _weekly_lines(repos: list[dict]) -> tuple[str, list[str | None]]:
     return _fit(str(data.get("hook") or ""), 24), lines
 
 
+def _weekly_text(repos: list[dict], hook: str, lines: list[str | None]) -> str:
+    name = lambda r: r["full_name"].split("/")[1]
+    short_desc = lambda r: _fit(r.get("description_zh") or r.get("description") or "", WEEKLY_LINE)
+    return "\n".join([
+        hook or "這週 GitHub 上最多人按星的 5 個開源專案 👇", "",
+        *(f"{NUMBERS[i]} {name(r)}：{line or short_desc(r)}" for i, (r, line) in enumerate(zip(repos, lines))), "",
+        "往左滑看每一個，連結放在留言 👇",
+    ])
+
+
 def build_weekly(day: date) -> dict | None:
     report = latest_report("weekly")
     if not report or not report["repos"]:
@@ -92,14 +121,7 @@ def build_weekly(day: date) -> dict | None:
     post_id = report["id"]
     repos = report["repos"][:TOP]
     hook, lines = _weekly_lines(repos)
-    name = lambda r: r["full_name"].split("/")[1]
-    short_desc = lambda r: _fit(r.get("description_zh") or r.get("description") or "", WEEKLY_LINE)
-    text = "\n".join([
-        hook or "這週 GitHub 上最多人按星的 5 個開源專案 👇", "",
-        *(f"{NUMBERS[i]} {name(r)}：{line or short_desc(r)}" for i, (r, line) in enumerate(zip(repos, lines))), "",
-        "往左滑看每一個，連結放在留言 👇",
-    ])
-    _save_text(post_id, text)
+    _save_text(post_id, _weekly_text(repos, hook, lines))
 
     start, end = report["range"].split(" ~ ")
     short = lambda d: f"{int(d[5:7])}/{int(d[8:10])}"
@@ -124,6 +146,8 @@ def build_weekly(day: date) -> dict | None:
         "reply": f"🔗 這週的 {len(repos)} 個專案：\n{links}\n\n📊 完整週報：{config.PAGES_URL}weekly/{post_id}.html",
         "ig_link": f"🔗 GitHub：\n{links}",
         "tags": WEEKLY_TAGS,
+        # 圖上本來就有這些字；存下來，貼文不見時（見 restore_text）才能照原樣重組
+        "hook": hook, "lines": lines, "repos": repos,
     }
 
 
@@ -250,6 +274,7 @@ def build_model(day: date) -> dict | None:
         "reply": f"🔗 模型頁面：{HF}/{model_id}",
         "ig_link": f"🔗 Hugging Face：huggingface.co/{model_id}",
         "tags": tags,
+        "brief": brief,
     }
 
 
@@ -300,6 +325,22 @@ def find_milestone(day: date) -> tuple[dict, int, int] | None:
     return best[1], best[0][0], best[2]
 
 
+def _growth(old: int, now: int) -> str:
+    ratio = now / old
+    return f"翻了 {ratio:.1f} 倍" if ratio >= 2 else f"多了 {round((ratio - 1) * 100)}%"
+
+
+def _stars_text(pick: dict, threshold: int, now: int, day: date) -> str:
+    old, full_name = pick["repo"]["stars"], pick["full_name"]
+    tagline = (pick.get("card") or {}).get("tagline") or pick["repo"].get("description_zh") or ""
+    picked = date.fromisoformat(pick["date"])
+    lines = [f"🎉 {_ago((day - picked).days)}介紹的 {full_name.split('/')[1]} 已經破 {_stars_label(threshold)}{'' if threshold >= 10000 else ' '}顆星了", "",
+             f"介紹那天 ⭐ {_stars_label(old)}，現在 ⭐ {_stars_label(now)}，{_growth(old, now)}。"]
+    if tagline:
+        lines += ["", tagline]
+    return "\n".join(lines)
+
+
 def build_stars(day: date) -> dict | None:
     found = find_milestone(day)
     if not found:
@@ -308,16 +349,9 @@ def build_stars(day: date) -> dict | None:
     pick, threshold, now = found
     old, full_name = pick["repo"]["stars"], pick["full_name"]
     post_id = f"{day.isoformat()}-stars"
-    ratio = now / old
-    growth = f"翻了 {ratio:.1f} 倍" if ratio >= 2 else f"多了 {round((ratio - 1) * 100)}%"
-    tagline = (pick.get("card") or {}).get("tagline") or pick["repo"].get("description_zh") or ""
+    growth = _growth(old, now)
     picked = date.fromisoformat(pick["date"])
-    lines = [f"🎉 {_ago((day - picked).days)}介紹的 {full_name.split('/')[1]} 已經破 {_stars_label(threshold)}{"" if threshold >= 10000 else " "}顆星了", "",
-             f"介紹那天 ⭐ {_stars_label(old)}，現在 ⭐ {_stars_label(now)}，{growth}。"]
-    if tagline:
-        lines += ["", tagline]
-    text = "\n".join(lines)
-    _save_text(post_id, text)
+    _save_text(post_id, _stars_text(pick, threshold, now, day))
 
     # 重畫一張說明圖：當天那張的星數是介紹那天的，改成「之前 → 現在」。背景沿用當天的
     image = PICKS_DOCS / f"{post_id}.jpg"

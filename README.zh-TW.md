@@ -90,7 +90,7 @@ Public repo 使用 GitHub Actions 不計費，每次執行約 1～2 分鐘。
 
 發文失敗會在 Telegram 說原因，修好可以再按一次，不會重複發文；貼文被你刪掉的話，再按就會重新發。要重送今天的精選，Actions 手動跑 `repost`（同一個 repo，貼文重寫、說明圖重畫）。
 
-網站部署偶爾會因為 GitHub 那邊的問題失敗，workflow 會自動重試一次，還是失敗就在 Telegram 提醒；這時圖片還沒上線，發文會抓不到圖，先到 Actions 手動跑 `deploy` 重新部署再發。因為部署失敗而漏掉的 Telegram 通知，可以手動跑 `resend` 重送今天的日報、精選和其他貼文（不會重新產生內容）。
+網站部署偶爾會因為 GitHub 那邊的問題失敗，workflow 會自動重試一次，還是失敗就在 Telegram 提醒；這時圖片還沒上線，發文會抓不到圖，先到 Actions 手動跑 `deploy` 重新部署再發。因為部署失敗而漏掉的 Telegram 通知，可以手動跑 `resend` 重送今天的日報、精選和其他貼文。貼文不進 repo，所以重送時精選會用同一個 repo 重寫一次，里程碑和每週 Top 5 用存下來的資料照原樣組回，AI 模型則重寫。
 
 1. 到 [Meta for Developers](https://developers.facebook.com/apps/) 建立 app，用途選 **Access the Threads API**
 2. 用途的設定裡：

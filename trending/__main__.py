@@ -12,7 +12,7 @@
                                             其他貼文（extras.py）：每週 Top 5 輪播、AI 模型、星數里程碑；auto 照星期幾決定
   python -m trending notify daily|weekly|pick  傳送最新一份報告或精選的通知（日報會附上當天的精選說明）
                             [--summary]     pick 時另外先送精選說明（沒有同時發日報時用）
-  python -m trending notify extra <id>      傳送 extra 產生的那篇
+  python -m trending notify extra <id>      傳送 extra 產生的那篇（貼文不在的話先用存下來的資料重組）
 """
 from __future__ import annotations
 
@@ -77,7 +77,10 @@ def main() -> int:
         if not (args.id and path.exists()):
             logging.error("no post %s", args.id)
             return 1
-        notify.send_extra(json.loads(path.read_text()))
+        post = json.loads(path.read_text())
+        if not pick.load_post(args.id) and not extras.restore_text(post):
+            logging.warning("post text for %s is gone, sending without the publish button", args.id)
+        notify.send_extra(post)
     elif args.cmd == "render":
         render.render_all()
     elif args.cmd == "translate":
