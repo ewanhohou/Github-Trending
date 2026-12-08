@@ -5854,7 +5854,8 @@
         "2026-11-17",
         "2026-12-05",
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "Chrome DevTools for agents ( chrome-devtools-mcp ) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot) control and inspect a live Chrome browser. It is available as a Model-Context-Protocol (MCP) server and as a CLI .",
@@ -5902,7 +5903,7 @@
       "last": {
         "description": "Chrome DevTools for coding agents",
         "language": "TypeScript",
-        "stars": 61337,
+        "stars": 61758,
         "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
       }
     },
@@ -8007,7 +8008,8 @@
       "dates": [
         "2026-12-05",
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "For an immediately usable, binary version of the Bitcoin Core software, see https://bitcoincore.org/en/download/ .",
@@ -8042,7 +8044,7 @@
       "last": {
         "description": "Bitcoin Core integration/staging tree",
         "language": "C++",
-        "stars": 91686,
+        "stars": 92058,
         "url": "https://github.com/bitcoin/bitcoin"
       }
     },
@@ -8051,7 +8053,8 @@
       "dates": [
         "2026-12-05",
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, and Angular, and React additionally ships built-in component libraries and ready-to-use chat interfaces.",
@@ -8101,7 +8104,7 @@
       "last": {
         "description": "The Open Standard for Generative UI",
         "language": "TypeScript",
-        "stars": 19283,
+        "stars": 20574,
         "url": "https://github.com/thesysdev/openui"
       }
     },
@@ -8261,7 +8264,8 @@
       "dates": [
         "2026-12-05",
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "The open-source security infrastructure platform : Manage secrets, certificates, keys, privileged access, and AI agent access in one platform.",
@@ -8311,7 +8315,7 @@
       "last": {
         "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
         "language": "TypeScript",
-        "stars": 32579,
+        "stars": 33071,
         "url": "https://github.com/Infisical/infisical"
       }
     },
@@ -8319,7 +8323,8 @@
       "first_seen": "2026-12-06",
       "dates": [
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "LLM inference, optimized for your Mac Continuous batching and tiered KV caching, managed directly from your menu bar.",
@@ -8356,7 +8361,7 @@
       "last": {
         "description": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
         "language": "Python",
-        "stars": 24756,
+        "stars": 25012,
         "url": "https://github.com/jundot/omlx"
       }
     },
@@ -8364,7 +8369,8 @@
       "first_seen": "2026-12-06",
       "dates": [
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "Download the native Unsloth Desktop app for your operating system:",
@@ -8418,7 +8424,7 @@
       "last": {
         "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
         "language": "Python",
-        "stars": 81657,
+        "stars": 82117,
         "url": "https://github.com/unslothai/unsloth"
       }
     },
@@ -8426,7 +8432,8 @@
       "first_seen": "2026-12-06",
       "dates": [
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "Free, open source, and yours to run. Use Strata on your desktop or with your favorite coding tools. No account needed.",
@@ -8456,7 +8463,7 @@
       "last": {
         "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
         "language": "C++",
-        "stars": 53810,
+        "stars": 56188,
         "url": "https://github.com/Niko1221/Strata"
       }
     },
@@ -8777,7 +8784,8 @@
     "jesdga95/basalt": {
       "first_seen": "2026-12-07",
       "dates": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "Basalt is a local inference engine for large language models: Qwen3.8-Flash-Next , DeepSeek-V4.1-Flash , Qwen3.8-27B , Qwen4-35B-A3B , Qwen3.6-35B-A3B , Hy4-flash , Inkling 2 Mini , ERNIE-5.5-Flash , Gemma 4 and GLM-5.3-Flash .",
@@ -8820,14 +8828,15 @@
       "last": {
         "description": "Local inference engine optimized for NVIDIA Blackwell",
         "language": "C++",
-        "stars": 3404,
+        "stars": 4011,
         "url": "https://github.com/jesdga95/basalt"
       }
     },
     "RinDig/icm-architect": {
       "first_seen": "2026-12-07",
       "dates": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "An agent skill that designs any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructures an existing folder, repo, or vault into one.",
@@ -8862,14 +8871,15 @@
       "last": {
         "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
         "language": "Python",
-        "stars": 7289,
+        "stars": 8779,
         "url": "https://github.com/RinDig/icm-architect"
       }
     },
     "BitterSecurity/Decepticon": {
       "first_seen": "2026-12-07",
       "dates": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "summary": {
         "intro": "Project status: Decepticon is being fully ported to Rust. A desktop app for Windows, Linux, and macOS is in preparation. The current OSS CLI/TUI remains available for local use with Docker Compose.",
@@ -8909,8 +8919,314 @@
       "last": {
         "description": "Autonomous Hacking Agent for Red Team",
         "language": "Python",
-        "stars": 7803,
+        "stars": 8517,
         "url": "https://github.com/BitterSecurity/Decepticon"
+      }
+    },
+    "magnitudedev/magnitude": {
+      "first_seen": "2026-12-08",
+      "dates": [
+        "2026-12-08"
+      ],
+      "summary": {
+        "intro": "Run powerful open models on the hardware you already own",
+        "features": [
+          "Use your whole machine: streams experts from RAM and SSD, not just your GPU",
+          "Tuned to your chip: compiles and optimizes kernels per model on your exact hardware",
+          "Works out of the box: configures itself for your machine, no flags or manual tuning",
+          "Built for concurrent agents: flexing KV memory and shared prefix caches",
+          "Works with your agent: one click connects Pi, OpenCode, Hermes, Codex, and more",
+          "Free, private, open source: no token costs, nothing leaves your machine, Apache 2.0"
+        ],
+        "categories": [
+          "大型語言模型 / LLM"
+        ],
+        "kind": "",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/magnitudedev/magnitude/HEAD/assets/brand/icon-light.svg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/magnitudedev/magnitude",
+        "homepage": "https://magnitude.dev",
+        "license": "Apache-2.0",
+        "created_at": "2026-06-12T09:06:26Z",
+        "open_issues": 69,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/199500616?v=4",
+        "description_zh": "開源推論引擎，可將模型分散到您的 GPU、RAM 與 SSD，讓它們能在一般的 Mac 與 PC 上執行。支援 Apple Silicon、NVIDIA、AMD、Intel 或僅使用 CPU。",
+        "intro_zh": "在您現有的硬體上執行強大的開源模型",
+        "features_zh": [
+          "利用您的整台機器：從 RAM 與 SSD 串流專家模型，而不僅僅是您的 GPU",
+          "針對您的晶片進行調優：根據您的確切硬體，針對每個模型編譯並優化 kernel",
+          "開箱即用：自動為您的機器進行配置，無需 flag 或手動調優",
+          "為並行 agents 而生：靈活運用 KV memory 與 shared prefix caches",
+          "與您的 agent 協作：一鍵連接 Pi、OpenCode、Hermes、Codex 等模型",
+          "免費、隱私、開源：無需 token 費用，任何資料都不會離開您的機器，採用 Apache 2.0 授權"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU."
+      },
+      "summary_date": "2026-12-08",
+      "last": {
+        "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+        "language": "Rust",
+        "stars": 11741,
+        "url": "https://github.com/magnitudedev/magnitude"
+      }
+    },
+    "lukasz-madon/awesome-remote-job": {
+      "first_seen": "2026-12-08",
+      "dates": [
+        "2026-12-08"
+      ],
+      "summary": {
+        "intro": "A curated list of awesome remote working resources.",
+        "features": [],
+        "categories": [
+          "學習資源 / 清單"
+        ],
+        "kind": "資源清單",
+        "topics": [
+          "awesome",
+          "awesome-list",
+          "list"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/lukasz-madon/awesome-remote-job",
+        "homepage": "",
+        "license": "",
+        "created_at": "2015-01-02T00:31:34Z",
+        "open_issues": 241,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1547923?v=4",
+        "description_zh": "一份精選的優秀遠端工作與資源清單。靈感來自 https://github.com/vinta/awesome-python",
+        "intro_zh": "一份精選的優秀遠端工作資源清單。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "A curated list of awesome remote jobs and resources. Inspired by https://github.com/vinta/awesome-python"
+      },
+      "summary_date": "2026-12-08",
+      "last": {
+        "description": "A curated list of awesome remote jobs and resources. Inspired by https://github.com/vinta/awesome-python",
+        "language": "",
+        "stars": 54241,
+        "url": "https://github.com/lukasz-madon/awesome-remote-job"
+      }
+    },
+    "flectar/mail": {
+      "first_seen": "2026-12-08",
+      "dates": [
+        "2026-12-08"
+      ],
+      "summary": {
+        "intro": "Flectar Mail is a lightweight, native home for your email, calendars, and contacts. It is engineered to open instantly, stay responsive, and use a fraction of the memory of a typical web-based mail client.",
+        "features": [],
+        "categories": [
+          "行動開發",
+          "系統 / 底層"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "android",
+          "caldav",
+          "calendar",
+          "contacts",
+          "cross-platform",
+          "desktop-app",
+          "email",
+          "email-client"
+        ],
+        "image": "https://raw.githubusercontent.com/flectar/mail/HEAD/resources/app-icon/flectar-mail-masked.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/flectar/mail",
+        "homepage": "http://flectar.com/mail/",
+        "license": "AGPL-3.0",
+        "created_at": "2026-09-03T00:12:32Z",
+        "open_issues": 51,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/92962995?v=4",
+        "description_zh": "從底層開始為速度而打造。Flectar Mail 提供原生效能、即時啟動，且在閒置時僅佔用約 20 MB 的私有記憶體。",
+        "intro_zh": "Flectar Mail 是您電子郵件、行事曆與聯絡人的輕量化原生家園。其設計旨在即時開啟、保持回應能力，且僅使用傳統網頁版郵件用戶端極小部分的記憶體。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle."
+      },
+      "summary_date": "2026-12-08",
+      "last": {
+        "description": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
+        "language": "Rust",
+        "stars": 2989,
+        "url": "https://github.com/flectar/mail"
+      }
+    },
+    "jackwener/OpenCLI": {
+      "first_seen": "2026-12-08",
+      "dates": [
+        "2026-12-08"
+      ],
+      "summary": {
+        "intro": "Convert any website into a CLI & run Browser Use on your logged-in Chrome. Turn websites and browser sessions into deterministic interfaces for humans and AI agents. Or run Browser Use against any page — navigate, fill forms, click, extract, automate.",
+        "features": [
+          "Use built-in adapters for sites like Bilibili, Zhihu, Xiaohongshu, Reddit, HackerNews, Twitter/X, and many more .",
+          "Let AI Agents operate any website — install the opencli-browser skill in your AI agent (Claude Code, Cursor, etc.), and it can navigate, cli…",
+          "Write new adapters end-to-end with opencli browser + the opencli-adapter-author skill, which guides from first recon through field decoding,…"
+        ],
+        "categories": [
+          "AI Agent",
+          "自動化 / 爬蟲",
+          "開發者工具"
+        ],
+        "kind": "命令列工具",
+        "topics": [
+          "ai-agent",
+          "ai-agents",
+          "ai-tools",
+          "browser-automation",
+          "browser-use",
+          "cli",
+          "playwright"
+        ],
+        "image": "https://raw.githubusercontent.com/jackwener/OpenCLI/HEAD/assets/niuproxy-logo-light.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/jackwener/OpenCLI",
+        "homepage": "https://opencli.info/",
+        "license": "Apache-2.0",
+        "created_at": "2026-03-14T22:10:23Z",
+        "open_issues": 362,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/30525741?v=4",
+        "description_zh": "將任何網站轉換為 CLI，並透過 AI agent 使用您已登入的瀏覽器。",
+        "intro_zh": "將任何網站轉換為 CLI，並在您已登入的 Chrome 上執行 Browser Use。將網站與瀏覽器工作階段（sessions）轉換為人類與 AI agent 可使用的確定性介面。或者針對任何頁面執行 Browser Use —— 進行導覽、填寫表單、點擊、擷取與自動化。",
+        "features_zh": [
+          "使用針對 Bilibili、Zhihu、Xiaohongshu、Reddit、HackerNews、Twitter/X 等眾多網站內建的 adapters。",
+          "讓 AI Agents 操作任何網站 —— 在您的 AI agent（Claude Code、Cursor 等）中安裝 opencli-browser skill，它就能進行導覽、cli…",
+          "使用 opencli browser 搭配 opencli-adapter-author skill 從端到端（end-to-end）撰寫新的 adapters，該 skill 會引導您從初步偵查到欄位解碼（field decoding）……"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Make Any Website into CLI & Use your logged-in browser by AI agent."
+      },
+      "summary_date": "2026-12-08",
+      "last": {
+        "description": "Make Any Website into CLI & Use your logged-in browser by AI agent.",
+        "language": "JavaScript",
+        "stars": 32187,
+        "url": "https://github.com/jackwener/OpenCLI"
+      }
+    },
+    "avelino/awesome-go": {
+      "first_seen": "2026-12-08",
+      "dates": [
+        "2026-12-08"
+      ],
+      "summary": {
+        "intro": "We use the Golang Bridge community Slack for instant communication, follow the form here to join .",
+        "features": [
+          "asyncmachine-go/pkg/machine - Graph control flow library (AOP, actor, state-machine).",
+          "Ergo - An actor-based Framework with network transparency for creating event-driven architecture in Golang. Inspired by Erlang.",
+          "Goakt - Fast and Distributed Actor framework using protocol buffers as message for Golang.",
+          "Hollywood - Blazingly fast and light-weight Actor engine written in Golang.",
+          "ProtoActor - Distributed actors for Go, C#, and Java/Kotlin."
+        ],
+        "categories": [
+          "學習資源 / 清單"
+        ],
+        "kind": "資源清單",
+        "topics": [
+          "awesome",
+          "awesome-list",
+          "go",
+          "golang",
+          "golang-library",
+          "hacktoberfest"
+        ],
+        "image": "https://github.com/avelino/awesome-go/raw/main/tmpl/assets/logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/avelino/awesome-go",
+        "homepage": "https://awesome-go.com",
+        "license": "MIT",
+        "created_at": "2014-07-06T13:42:15Z",
+        "open_issues": 100,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/31996?v=4",
+        "description_zh": "一份精選的優秀 Go framework、library 與軟體清單",
+        "intro_zh": "我們使用 Golang Bridge 社群 Slack 進行即時溝通，請填寫此處的表單以加入。",
+        "features_zh": [
+          "asyncmachine-go/pkg/machine - 圖形控制流 library (AOP, actor, state-machine)。",
+          "Ergo - 一個具備網路透明性的 actor-based framework，用於在 Golang 中建立事件驅動架構。靈感來自 Erlang。",
+          "Goakt - 使用 protocol buffers 作為訊息傳遞，用於 Golang 的快速且分散式 Actor framework。",
+          "Hollywood - 使用 Golang 編寫、極速且輕量級的 Actor engine。",
+          "ProtoActor - 用於 Go、C# 與 Java/Kotlin 的分散式 actors。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "A curated list of awesome Go frameworks, libraries and software"
+      },
+      "summary_date": "2026-12-08",
+      "last": {
+        "description": "A curated list of awesome Go frameworks, libraries and software",
+        "language": "Go",
+        "stars": 198197,
+        "url": "https://github.com/avelino/awesome-go"
+      }
+    },
+    "tt-a1i/archify": {
+      "first_seen": "2026-12-08",
+      "dates": [
+        "2026-12-08"
+      ],
+      "summary": {
+        "intro": "Official channels： archify.si · GitHub Archify is free and open source. Third-party online services and paid plans are operated by their respective providers and do not represent Archify. Service details →",
+        "features": [
+          "Layout judgment, with automatic placement when you want it — the agent chooses hierarchy, spacing, routes, and emphasis.",
+          "Typed JSON IR — every renderer-backed mode has a schema and reproducible source.",
+          "Atomic validation before delivery — schema, layout, HTML/SVG, route, and label-to-route clearance checks must all pass before a showcase art…",
+          "Failures come with a repair receipt — validate --json and deliver --json return stable rule codes, the exact subject, measured evidence, and…",
+          "Last-good live preview — an optional desktop loop watches one JSON file, refreshes only after the latest candidate passes every gate, and ke…",
+          "Truthful interaction — focus, upstream/downstream reach, exact routes, role comparison, and stories reuse authored nodes and relationships i…"
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "開發者工具"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "architecture-diagram",
+          "claude-code",
+          "claude-skills",
+          "code-analysis",
+          "codex",
+          "coding-agents"
+        ],
+        "image": "https://raw.githubusercontent.com/tt-a1i/archify/HEAD/docs/assets/archify-readme-hero.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/tt-a1i/archify",
+        "homepage": "https://archify.si",
+        "license": "Apache-2.0",
+        "created_at": "2026-04-15T05:27:37Z",
+        "open_issues": 371,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/53142663?v=4",
+        "description_zh": "將任何想法、計畫或程式碼庫轉換為互動式圖表或單頁回答：包含 10 種圖表類型、架構診斷、故事影片與 PR walkthroughs。適用於 Claude Code、Codex、Cursor 等工具的 Agent Skill。",
+        "intro_zh": "官方管道：archify.si · GitHub。Archify 是免費且開源的。第三方線上服務與付費方案由其各自的供應商營運，並不代表 Archify。服務詳情 →",
+        "features_zh": [
+          "版面配置判斷，並在您需要時進行自動佈局 — agent 會選擇層級、間距、路徑與重點。",
+          "強型別 JSON IR — 每個由 renderer 支援的模式都具有 schema 與可重現的來源。",
+          "交付前的原子化驗證 — 在展示藝術品之前，必須通過 schema、layout、HTML/SVG、route 以及 label-to-route clearance checks 等所有檢查……",
+          "失敗時會附帶修復收據 — validate --json 與 deliver --json 會回傳穩定的 rule codes、確切的主體、測量證據以及……",
+          "最後一次良好的即時預覽 — 一個選用的桌面迴圈會監控一個 JSON 檔案，僅在最新的候選版本通過所有閘道後才進行重新整理，並持續……",
+          "真實的互動 — 焦點、上游/下游影響範圍、確切路徑、角色比較，以及故事會重複使用已建立的節點與關係……"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more."
+      },
+      "summary_date": "2026-12-08",
+      "last": {
+        "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+        "language": "JavaScript",
+        "stars": 105415,
+        "url": "https://github.com/tt-a1i/archify"
       }
     }
   }

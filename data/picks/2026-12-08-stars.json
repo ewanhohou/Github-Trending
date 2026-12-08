@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-08-stars",
+  "day": "2026-12-08",
+  "kind": "stars",
+  "quote": "2026-11-03",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/vercel-labs/agent-desktop\">vercel-labs/agent-desktop</a> 破 2萬 星（11/3 介紹）"
+  ],
+  "image": "picks/2026-12-08-stars.jpg",
+  "repo": {
+    "full_name": "vercel-labs/agent-desktop",
+    "url": "https://github.com/vercel-labs/agent-desktop",
+    "description": "Computer use CLI for AI agents",
+    "description_zh": "用於 AI agents 的 Computer use CLI",
+    "language": "Rust",
+    "stars": 28410,
+    "stars_period": 2275,
+    "forks": 724,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent",
+      "後端 / API",
+      "開發者工具"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/108547162?v=4",
+    "homepage": "https://agent-browser.dev/desktop",
+    "image": "",
+    "rank": 1
+  },
+  "tags": [
+    "#AIAgent",
+    "#ComputerUse",
+    "#Rust",
+    "#CLI工具",
+    "#桌面自動化",
+    "#開發者工具"
+  ],
+  "milestone": 20000
+}

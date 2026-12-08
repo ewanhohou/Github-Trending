@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-08",
+  "full_name": "tt-a1i/archify",
+  "reason": "將程式碼與想法秒變互動圖表，是開發者必備的視覺化 Agent。",
+  "repo": {
+    "full_name": "tt-a1i/archify",
+    "url": "https://github.com/tt-a1i/archify",
+    "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+    "description_zh": "將任何想法、計畫或程式碼庫轉換為互動式圖表或單頁回答：包含 10 種圖表類型、架構診斷、故事影片與 PR walkthroughs。適用於 Claude Code、Codex、Cursor 等工具的 Agent Skill。",
+    "language": "JavaScript",
+    "stars": 105415,
+    "stars_period": 712,
+    "forks": 7257,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "開發者工具"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/53142663?v=4",
+    "homepage": "https://archify.si",
+    "image": "https://raw.githubusercontent.com/tt-a1i/archify/HEAD/docs/assets/archify-readme-hero.png",
+    "rank": 15
+  },
+  "card": {
+    "hook": "別再用文字解釋架構了！",
+    "tagline": "把程式碼或想法，秒變互動式圖表與架構圖的 AI Agent 工具。",
+    "points": [
+      {
+        "icon": "🎨",
+        "title": "自動化佈局",
+        "text": "AI 自動決定層級與間距，不用手動排版。"
+      },
+      {
+        "icon": "🛡️",
+        "title": "嚴謹驗證",
+        "text": "通過 Schema 與佈局檢查，出錯直接給修復建議。"
+      },
+      {
+        "icon": "🖱️",
+        "title": "深度互動",
+        "text": "支援點擊探索路徑、影響範圍與角色比較。"
+      }
+    ],
+    "audience": "使用 Cursor 或 Claude Code 的開發者",
+    "image_prompt": "A magical kaleidoscope transforming messy tangled wires into a perfectly organized glowing geometric constellation. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#架構視覺化",
+    "#AIAgent",
+    "#互動式圖表",
+    "#開發者工具",
+    "#JavaScript"
+  ],
+  "image": "picks/2026-12-08.jpg"
+}
