@@ -90,6 +90,8 @@ Public repo 使用 GitHub Actions 不計費，每次執行約 1～2 分鐘。
 
 發文失敗會在 Telegram 說原因，修好可以再按一次，不會重複發文；貼文被你刪掉的話，再按就會重新發。要重送今天的精選，Actions 手動跑 `repost`（同一個 repo，貼文重寫、說明圖重畫）。
 
+網站部署偶爾會因為 GitHub 那邊的問題失敗，workflow 會自動重試一次，還是失敗就在 Telegram 提醒；這時圖片還沒上線，發文會抓不到圖，先到 Actions 手動跑 `deploy` 重新部署再發。
+
 1. 到 [Meta for Developers](https://developers.facebook.com/apps/) 建立 app，用途選 **Access the Threads API**
 2. 用途的設定裡：
    - 權限加上 `threads_basic`、`threads_content_publish`、`threads_manage_replies`（回覆）、`threads_read_replies`（讀留言）和 `threads_manage_insights`（讀成效）

@@ -90,6 +90,8 @@ For 48 hours after a post goes up (including posts you made by hand), the Worker
 
 If posting fails, Telegram tells you why; fix it and tap again, and nothing is posted twice. If you deleted the post, tapping again posts it anew. To send today's pick to Telegram again, run `repost` from Actions (same repo, rewritten post, redrawn card).
 
+The site deploy sometimes fails on GitHub's side. The workflow retries once and, if it still fails, warns you on Telegram. Until then the images aren't live and posting can't fetch them, so run `deploy` from Actions to redeploy before posting.
+
 1. Create an app at [Meta for Developers](https://developers.facebook.com/apps/) with the **Access the Threads API** use case
 2. In the use case settings:
    - Add the `threads_basic`, `threads_content_publish`, `threads_manage_replies` (replying), `threads_read_replies` (reading comments) and `threads_manage_insights` (for the numbers) permissions
