@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-09",
+  "full_name": "jackwener/OpenCLI",
+  "reason": "將網站轉為 CLI 並自動化 Chrome，是 AI Agent 的神級工具。",
+  "repo": {
+    "full_name": "jackwener/OpenCLI",
+    "url": "https://github.com/jackwener/OpenCLI",
+    "description": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+    "description_zh": "將任何網站變成你的 CLI，並為 AI agent（Claude Code、Cursor、MCP）自動化你已登入的 Chrome。內建 170 個以上的網站 adapter + 通用瀏覽器 primitives。",
+    "language": "JavaScript",
+    "stars": 32764,
+    "stars_period": 575,
+    "forks": 3295,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent",
+      "自動化 / 爬蟲",
+      "開發者工具"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/30525741?v=4",
+    "homepage": "https://opencli.info/",
+    "image": "https://raw.githubusercontent.com/jackwener/OpenCLI/HEAD/assets/niuproxy-logo-light.png",
+    "rank": 20
+  },
+  "card": {
+    "hook": "把所有網站直接變成 CLI 指令",
+    "tagline": "讓 AI Agent 直接操控你登入過的 Chrome，自動化任何網頁操作。",
+    "points": [
+      {
+        "icon": "🔌",
+        "title": "內建百種 Adapter",
+        "text": "支援 Bilibili、X 等 170+ 網站，直接轉成指令。"
+      },
+      {
+        "icon": "🤖",
+        "title": "AI Agent 神隊友",
+        "text": "讓 Claude Code 或 Cursor 能幫你填表單、點選。"
+      },
+      {
+        "icon": "🛠️",
+        "title": "自定義開發超快",
+        "text": "用 AI 輔助撰寫新的 Adapter，快速擴充功能。"
+      }
+    ],
+    "audience": "AI 開發者與自動化愛好者",
+    "image_prompt": "A glowing mechanical key connected to a swirling vortex of web browser icons. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#OpenCLI",
+    "#AIAgent",
+    "#BrowserAutomation",
+    "#WebToCLI",
+    "#JavaScript"
+  ],
+  "image": "picks/2026-12-09.jpg"
+}

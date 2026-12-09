@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-09-model",
+  "day": "2026-12-09",
+  "kind": "model",
+  "model_id": "Amazon-FMR/Ergo",
+  "repo": {
+    "full_name": "Amazon-FMR/Ergo",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo",
+    "categories": [
+      "大型語言模型 / LLM"
+    ]
+  },
+  "card": {
+    "hook": "Amazon 出手！最強開發 AI 模型來了",
+    "tagline": "1.1 兆參數的 MoE 模型，專為軟體工程與 Agent 工作流設計",
+    "points": [
+      {
+        "icon": "💻",
+        "title": "寫程式超強",
+        "text": "專精軟體工程，處理複雜開發任務"
+      },
+      {
+        "icon": "⚡",
+        "title": "速度極快",
+        "text": "每秒輸出 400+ tokens，效率爆表"
+      },
+      {
+        "icon": "🧠",
+        "title": "超大記憶",
+        "text": "1M context window，長文本也沒問題"
+      }
+    ],
+    "audience": "軟體工程師、AI Agent 開發者",
+    "image_prompt": "A massive, glowing architectural blueprint of a futuristic city being constructed by golden light streams. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "title": "🤗 本週 AI 模型",
+  "summary": [
+    "<a href=\"https://huggingface.co/Amazon-FMR/Ergo\">Amazon-FMR/Ergo</a>｜文字生成／聊天"
+  ],
+  "image": "picks/2026-12-09-model.jpg",
+  "reply": "🔗 模型頁面：https://huggingface.co/Amazon-FMR/Ergo",
+  "ig_link": "🔗 Hugging Face：huggingface.co/Amazon-FMR/Ergo",
+  "tags": [
+    "#AmazonErgo",
+    "#軟體工程AI",
+    "#MoE模型",
+    "#vLLM",
+    "#AI開發者"
+  ],
+  "brief": "這次介紹的是 Hugging Face 上這週最熱門的開源 AI 模型（不是 GitHub 專案），可以下載到自己的電腦或伺服器上跑。\n模型：Amazon-FMR/Ergo\n作者：FMR at Amazon\n用途：文字生成／聊天\n參數量：1106B\n授權：other\n讚數：2730，最近 30 天下載 31798 次\n建立日期：2026-11-23\n模型說明（英文，節錄）：Amazon Ergo Launch Blog | Try on Amazon Bedrock | MXFP4 | MXFP8 | BF16 | License Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows. Ergo is designed to tackle complex, long-running tasks while being fast and cost efficient. Ergo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window. ## Highlights - **Software engineering:** 74.2% on DeepSWE, 31.5% on FrontierSWE v2, 46.2% on Terminal-Bench 4.0, and 65.4% on FMR-Bench AI SWE, our internal benchmark of real engineering tasks. - **Speed:** Over 400 output tokens per second on Amazon Bedrock. Turbo mode reaches 2,200 and is available in limited preview, with pricing to be announced later. - **Safety:** Evaluated for release under Amazon's Frontier Model Safety Framework. For more information, refer to the forthcoming Ergo Frontier Model Safety Report. ## Get started **Amazon Bedrock.** Ergo is available on [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) at $1 per million input tokens, $0.03 per million cached input tokens, and $3 per million output tokens, at over 400 output tokens per second. Zero data retention: Amazon does not store your prompts or outputs, and never uses them to train models. Ergo runs on the AWS Nitro System with zero operator access. **Your own hardware.** [SGLang](https://docs.sglang.io/cookbook/autoregressive/Amazon/Ergo) and [vLLM](https://recipes.vllm.ai/Amazon-FMR/Ergo) support Ergo from day one. For inference or fine-tuning with Hugging Face Transformers, please use the BF16 checkpoint (`Amazon-FMR/Ergo-bf16`). | Precision | Repository | Download size | |---|---|---| | MXFP4 | [Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) | 626 GB | | MXFP8 | [Amazon-FMR/Ergo-mxfp8](https://huggingface.co/Amazon-FMR/Ergo-mxfp8) | 1.17 TB | | BF16 | [Amazon-FMR/Ergo-bf16](https://huggingface.co/Amazon-FMR/Ergo-bf16) | 2.22 TB | ## Recommended sampling parameters | Parameter | Value | |---|---| | `temperature` | 1.0 | | `top_p` | 0.99 | | `max_tokens` | Up to 131,072 (128K) | | Context window | 1,048,576 tokens (1M) | ## Evaluations Benchmark Ergo Kimi K3.1 Pro GLM 5.3 Mistral Large 4 Muse Spark Open Beam Inkling 2 Small Nemotron 3 Ultra FMR-Bench (internal) AI SWE pass@1 65.4 58.6 44.3 39.4 28.1 26.4 51.3 4.1 Ultra Long Horizon pass@1 20.5 13.1 9.7 7.5 1.2 0.8 6.0 0.0 Code Quality Rubric score 32.1 28.1 19.7 20.4 8.3 5.4 26.6 1.4 Agentic coding (public) DeepSWE pass@1 74.2 77.9 69.5 59.1 56.6 42.0 67.3 3.7 FrontierSWE v2 Score 31.5 29.3 30.2† 15.8 11.1 9.0 25.9† 3.6 Terminal-Bench 4.0 pass@1 46.2 63.3 36.9 30.1 5.1 4.5 12.9 0.0 ProgramBench Almost resolved 23.5 24.1 14.8 12.7 2.0 2.5 12.2 0.0 Science and ML (public) Terminal-Bench Science 0.1 pass@1 21.3 35.7 5.7† 3.1 1.0 1.0 2.9 0.2 FrontierML Score 24.5 29.6 † 19.6† 12.7 2.3 4.1 8.8 0.0 Professional work (public) AutomationBench-AA AA score 70.0† 73.3 † 62.2† 57.8† 49.7† 48.5† 45.6† 3.0† GDPval-AA 1.0 Weighted score 86.2 89.0 87.4 86.7 86.3 81.9 88.4 78.7 Briefcase-AA 1.1 Elo 1615† 1672 † 1498† 1347† 1281† 976† 1527† 879† Ergo compared with leading open-weights models. Higher scores are better. The metric is under each benchmark name. Bold: best open-weights score in each row. † Result from an independently run public leaderboard. Unmarked cells: our runs. Full results and methodology are in the [announcement](https://www.aboutamazon.com/amazon-ergo). ## Mod…"
+}

@@ -1037,46 +1037,48 @@
     },
     "ruvnet/ruflo": {
       "first_seen": "2026-10-28",
-      "dates": [],
+      "dates": [
+        "2026-12-09"
+      ],
       "summary": {
-        "intro": "Start in Claude Code with core tools, the visual console and runtime mods. Requires Claude Code 2.1.287 or later . Run inside Claude Code:",
+        "intro": "Get ruOS free → · Connect it to ChatGPT or Claude via MCP: https://ruos.cognitum.one/mcp",
         "features": [],
         "categories": [
           "AI Agent",
           "大型語言模型 / LLM",
           "自動化 / 爬蟲"
         ],
-        "kind": "Agent Skills / 提示詞",
+        "kind": "",
         "topics": [
+          "agent-memory",
+          "agent-orchestration",
           "agentic-ai",
-          "agentic-framework",
           "agentic-workflow",
-          "agents",
           "ai-agents",
-          "ai-assistant",
-          "ai-skills",
-          "autonomous-agents"
+          "autonomous-agents",
+          "claude",
+          "claude-code"
         ],
         "image": "https://raw.githubusercontent.com/ruvnet/ruflo/HEAD/ruflo/assets/ruflo-neon-flicker.gif",
         "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/ruvnet/ruflo",
-        "homepage": "https://Cognitum.One",
+        "homepage": "https://cognitum.one/ruPro",
         "license": "MIT",
         "created_at": "2025-06-02T21:24:20Z",
-        "open_issues": 986,
+        "open_issues": 595,
         "owner_avatar": "https://avatars.githubusercontent.com/u/2934394?v=4",
-        "description_zh": "🌊 原生 Agent harness。部署智慧型多人集群、協調自主工作流，並建構對話式 AI 系統。具備適應性記憶、自我學習智能、聯邦化、向量 RAG 整合，並原生整合 Claude Code / Codex / Hermes 等多種工具。",
-        "intro_zh": "從具備核心工具、視覺化主控台與 runtime mods 的 Claude Code 開始。需要 Claude Code 2.1.287 或更高版本。在 Claude Code 內執行：",
+        "description_zh": "🌊 原生 Agent harness。部署智慧型多人集群、協調自主工作流，並建構對話式 AI 系統。具備適應性記憶、自我學習智慧、聯邦化、vector RAG 整合，以及原生整合 Claude Code / Codex / Hermes 等多種功能。",
+        "intro_zh": "免費取得 ruOS → · 透過 MCP 將其連接至 ChatGPT 或 Claude：https://ruos.cognitum.one/mcp",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated"
       },
-      "summary_date": "2026-10-28",
+      "summary_date": "2026-12-09",
       "last": {
         "description": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
         "language": "TypeScript",
-        "stars": 79877,
+        "stars": 83397,
         "url": "https://github.com/ruvnet/ruflo"
       }
     },
@@ -3988,7 +3990,8 @@
       "first_seen": "2026-11-07",
       "dates": [
         "2026-11-07",
-        "2026-11-08"
+        "2026-11-08",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "Visit prometheus.io for the full documentation, examples and guides.",
@@ -4014,13 +4017,13 @@
           "prometheus",
           "time-series"
         ],
-        "image": "https://camo.githubusercontent.com/706eae19b74a0a6b28495fbd9cddedadfe8038485234e2befa2e58403a2b155f/68747470733a2f2f717561792e696f2f7265706f7369746f72792f70726f6d6574686575732f70726f6d6574686575732f737461747573",
+        "image": "https://camo.githubusercontent.com/db55aec2575435cb6019a3046d787c12901c753dc271bbf366131fa5b255962c/68747470733a2f2f717561792e696f2f7265706f7369746f72792f70726f6d6574686575732f70726f6d6574686575732f737461747573",
         "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/prometheus/prometheus",
         "homepage": "https://prometheus.io/",
         "license": "Apache-2.0",
         "created_at": "2012-11-24T11:14:12Z",
-        "open_issues": 1080,
+        "open_issues": 1207,
         "owner_avatar": "https://avatars.githubusercontent.com/u/3380462?v=4",
         "description_zh": "Prometheus 監控系統與時序資料庫（time series database）。",
         "intro_zh": "請造訪 prometheus.io 以取得完整的說明文件、範例與指南。",
@@ -4036,11 +4039,11 @@
         "translation_version": 2,
         "description_src": "The Prometheus monitoring system and time series database."
       },
-      "summary_date": "2026-11-07",
+      "summary_date": "2026-12-09",
       "last": {
         "description": "The Prometheus monitoring system and time series database.",
         "language": "Go",
-        "stars": 67489,
+        "stars": 68399,
         "url": "https://github.com/prometheus/prometheus"
       }
     },
@@ -5343,7 +5346,8 @@
     "nodejs/node": {
       "first_seen": "2026-11-13",
       "dates": [
-        "2026-11-13"
+        "2026-11-13",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "Node.js is an open-source, cross-platform JavaScript runtime environment.",
@@ -5375,7 +5379,7 @@
         "homepage": "https://nodejs.org",
         "license": "NOASSERTION",
         "created_at": "2014-11-26T19:57:11Z",
-        "open_issues": 1338,
+        "open_issues": 1308,
         "owner_avatar": "https://avatars.githubusercontent.com/u/9950313?v=4",
         "description_zh": "Node.js JavaScript runtime ✨🐢🚀✨",
         "intro_zh": "Node.js 是一個開源、跨平台的 JavaScript runtime 環境。",
@@ -5391,11 +5395,11 @@
         "translation_version": 2,
         "description_src": "Node.js JavaScript runtime ✨🐢🚀✨"
       },
-      "summary_date": "2026-11-13",
+      "summary_date": "2026-12-09",
       "last": {
         "description": "Node.js JavaScript runtime ✨🐢🚀✨",
         "language": "JavaScript",
-        "stars": 123656,
+        "stars": 123742,
         "url": "https://github.com/nodejs/node"
       }
     },
@@ -5855,7 +5859,8 @@
         "2026-12-05",
         "2026-12-06",
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "Chrome DevTools for agents ( chrome-devtools-mcp ) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot) control and inspect a live Chrome browser. It is available as a Model-Context-Protocol (MCP) server and as a CLI .",
@@ -5903,7 +5908,7 @@
       "last": {
         "description": "Chrome DevTools for coding agents",
         "language": "TypeScript",
-        "stars": 61758,
+        "stars": 62232,
         "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
       }
     },
@@ -8054,7 +8059,8 @@
         "2026-12-05",
         "2026-12-06",
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, and Angular, and React additionally ships built-in component libraries and ready-to-use chat interfaces.",
@@ -8104,7 +8110,7 @@
       "last": {
         "description": "The Open Standard for Generative UI",
         "language": "TypeScript",
-        "stars": 20574,
+        "stars": 21535,
         "url": "https://github.com/thesysdev/openui"
       }
     },
@@ -8112,7 +8118,8 @@
       "first_seen": "2026-12-05",
       "dates": [
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "A Desktop App for everyday work. A Harness SDK to power your AI ideas.",
@@ -8139,7 +8146,7 @@
       "last": {
         "description": "",
         "language": "Python",
-        "stars": 21358,
+        "stars": 22174,
         "url": "https://github.com/andrewyng/openworker"
       }
     },
@@ -8370,7 +8377,8 @@
       "dates": [
         "2026-12-06",
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "Download the native Unsloth Desktop app for your operating system:",
@@ -8424,7 +8432,7 @@
       "last": {
         "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
         "language": "Python",
-        "stars": 82117,
+        "stars": 82536,
         "url": "https://github.com/unslothai/unsloth"
       }
     },
@@ -8785,7 +8793,8 @@
       "first_seen": "2026-12-07",
       "dates": [
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "Basalt is a local inference engine for large language models: Qwen3.8-Flash-Next , DeepSeek-V4.1-Flash , Qwen3.8-27B , Qwen4-35B-A3B , Qwen3.6-35B-A3B , Hy4-flash , Inkling 2 Mini , ERNIE-5.5-Flash , Gemma 4 and GLM-5.3-Flash .",
@@ -8828,7 +8837,7 @@
       "last": {
         "description": "Local inference engine optimized for NVIDIA Blackwell",
         "language": "C++",
-        "stars": 4011,
+        "stars": 4589,
         "url": "https://github.com/jesdga95/basalt"
       }
     },
@@ -8836,7 +8845,8 @@
       "first_seen": "2026-12-07",
       "dates": [
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "An agent skill that designs any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructures an existing folder, repo, or vault into one.",
@@ -8871,7 +8881,7 @@
       "last": {
         "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
         "language": "Python",
-        "stars": 8779,
+        "stars": 10027,
         "url": "https://github.com/RinDig/icm-architect"
       }
     },
@@ -8879,7 +8889,8 @@
       "first_seen": "2026-12-07",
       "dates": [
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "Project status: Decepticon is being fully ported to Rust. A desktop app for Windows, Linux, and macOS is in preparation. The current OSS CLI/TUI remains available for local use with Docker Compose.",
@@ -8919,14 +8930,15 @@
       "last": {
         "description": "Autonomous Hacking Agent for Red Team",
         "language": "Python",
-        "stars": 8517,
+        "stars": 9202,
         "url": "https://github.com/BitterSecurity/Decepticon"
       }
     },
     "magnitudedev/magnitude": {
       "first_seen": "2026-12-08",
       "dates": [
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "Run powerful open models on the hardware you already own",
@@ -8969,7 +8981,7 @@
       "last": {
         "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
         "language": "Rust",
-        "stars": 11741,
+        "stars": 13053,
         "url": "https://github.com/magnitudedev/magnitude"
       }
     },
@@ -9062,7 +9074,8 @@
     "jackwener/OpenCLI": {
       "first_seen": "2026-12-08",
       "dates": [
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ],
       "summary": {
         "intro": "Convert any website into a CLI & run Browser Use on your logged-in Chrome. Turn websites and browser sessions into deterministic interfaces for humans and AI agents. Or run Browser Use against any page — navigate, fill forms, click, extract, automate.",
@@ -9094,22 +9107,22 @@
         "created_at": "2026-03-14T22:10:23Z",
         "open_issues": 362,
         "owner_avatar": "https://avatars.githubusercontent.com/u/30525741?v=4",
-        "description_zh": "將任何網站轉換為 CLI，並透過 AI agent 使用您已登入的瀏覽器。",
-        "intro_zh": "將任何網站轉換為 CLI，並在您已登入的 Chrome 上執行 Browser Use。將網站與瀏覽器工作階段（sessions）轉換為人類與 AI agent 可使用的確定性介面。或者針對任何頁面執行 Browser Use —— 進行導覽、填寫表單、點擊、擷取與自動化。",
+        "description_zh": "將任何網站變成你的 CLI，並為 AI agent（Claude Code、Cursor、MCP）自動化你已登入的 Chrome。內建 170 個以上的網站 adapter + 通用瀏覽器 primitives。",
+        "intro_zh": "將任何網站轉換為 CLI，並在你已登入的 Chrome 上執行 Browser Use。將網站與瀏覽器 session 轉換為人類與 AI agent 可用的確定性介面。或者針對任何頁面執行 Browser Use — 進行導覽、填寫表單、點擊、擷取與自動化。",
         "features_zh": [
-          "使用針對 Bilibili、Zhihu、Xiaohongshu、Reddit、HackerNews、Twitter/X 等眾多網站內建的 adapters。",
-          "讓 AI Agents 操作任何網站 —— 在您的 AI agent（Claude Code、Cursor 等）中安裝 opencli-browser skill，它就能進行導覽、cli…",
-          "使用 opencli browser 搭配 opencli-adapter-author skill 從端到端（end-to-end）撰寫新的 adapters，該 skill 會引導您從初步偵查到欄位解碼（field decoding）……"
+          "使用針對 Bilibili、Zhihu、Xiaohongshu、Reddit、HackerNews、Twitter/X 等眾多網站的內建 adapter。",
+          "讓 AI Agent 操作任何網站 — 在你的 AI agent（Claude Code、Cursor 等）中安裝 opencli-browser skill，它就能進行導覽、CLI...",
+          "使用 opencli browser + opencli-adapter-author skill 端到端地撰寫新的 adapter，該 skill 會引導你從初步偵查到欄位解碼..."
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "Make Any Website into CLI & Use your logged-in browser by AI agent."
+        "description_src": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives."
       },
       "summary_date": "2026-12-08",
       "last": {
-        "description": "Make Any Website into CLI & Use your logged-in browser by AI agent.",
+        "description": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
         "language": "JavaScript",
-        "stars": 32187,
+        "stars": 32764,
         "url": "https://github.com/jackwener/OpenCLI"
       }
     },
@@ -9227,6 +9240,449 @@
         "language": "JavaScript",
         "stars": 105415,
         "url": "https://github.com/tt-a1i/archify"
+      }
+    },
+    "helm/helm": {
+      "first_seen": "2026-12-09",
+      "dates": [
+        "2026-12-09"
+      ],
+      "summary": {
+        "intro": "Helm is a tool for managing Charts. Charts are packages of pre-configured Kubernetes resources.",
+        "features": [
+          "Find and use popular software packaged as Helm Charts to run in Kubernetes",
+          "Share your own applications as Helm Charts",
+          "Create reproducible builds of your Kubernetes applications",
+          "Intelligently manage your Kubernetes manifest files",
+          "Manage releases of Helm packages"
+        ],
+        "categories": [
+          "DevOps / 雲端"
+        ],
+        "kind": "函式庫 / SDK",
+        "topics": [
+          "chart",
+          "charts",
+          "cncf",
+          "helm",
+          "kubernetes"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/helm/helm",
+        "homepage": "https://helm.sh",
+        "license": "Apache-2.0",
+        "created_at": "2015-10-06T01:07:32Z",
+        "open_issues": 541,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/15859888?v=4",
+        "description_zh": "Kubernetes 套件管理員",
+        "intro_zh": "Helm 是用於管理 Charts 的工具。Charts 是預先配置好的 Kubernetes 資源套件。",
+        "features_zh": [
+          "尋找並使用封裝為 Helm Charts 的熱門軟體，在 Kubernetes 中執行",
+          "將您自己的應用程式以 Helm Charts 的形式分享",
+          "為您的 Kubernetes 應用程式建立可重複建置的版本",
+          "智慧化管理您的 Kubernetes manifest 檔案",
+          "管理 Helm 套件的 release"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "The Kubernetes Package Manager"
+      },
+      "summary_date": "2026-12-09",
+      "last": {
+        "description": "The Kubernetes Package Manager",
+        "language": "Go",
+        "stars": 30726,
+        "url": "https://github.com/helm/helm"
+      }
+    },
+    "prettier/prettier": {
+      "first_seen": "2026-12-09",
+      "dates": [
+        "2026-12-09"
+      ],
+      "summary": {
+        "intro": "JavaScript · TypeScript · Flow · JSX · JSON CSS · SCSS · Less HTML · Vue · Angular GraphQL · Markdown · YAML Your favorite language?",
+        "features": [],
+        "categories": [
+          "Web 前端",
+          "後端 / API"
+        ],
+        "kind": "",
+        "topics": [
+          "angular",
+          "ast",
+          "css",
+          "flow",
+          "formatter",
+          "graphql",
+          "html",
+          "javascript"
+        ],
+        "image": "https://camo.githubusercontent.com/98e69c75aa421e4701ffb63900d57fdd05e64af14f35320e9d91020437d33a94/68747470733a2f2f756e706b672e636f6d2f70726574746965722d6c6f676f40312e302e332f696d616765732f70726574746965722d62616e6e65722d6c696768742e737667",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/prettier/prettier",
+        "homepage": "https://prettier.io",
+        "license": "MIT",
+        "created_at": "2016-11-29T17:13:37Z",
+        "open_issues": 1519,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/25822731?v=4",
+        "description_zh": "Prettier 是一個具備高度主見的程式碼格式化工具。",
+        "intro_zh": "JavaScript · TypeScript · Flow · JSX · JSON CSS · SCSS · Less HTML · Vue · Angular GraphQL · Markdown · YAML 你的最愛語言？",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Prettier is an opinionated code formatter."
+      },
+      "summary_date": "2026-12-09",
+      "last": {
+        "description": "Prettier is an opinionated code formatter.",
+        "language": "JavaScript",
+        "stars": 52661,
+        "url": "https://github.com/prettier/prettier"
+      }
+    },
+    "fluxcd/flux2": {
+      "first_seen": "2026-12-09",
+      "dates": [
+        "2026-12-09"
+      ],
+      "summary": {
+        "intro": "Flux is a tool for keeping Kubernetes clusters in sync with sources of configuration (like Git repositories and OCI artifacts), and automating updates to configuration when there is new code to deploy.",
+        "features": [],
+        "categories": [
+          "DevOps / 雲端"
+        ],
+        "kind": "函式庫 / SDK",
+        "topics": [
+          "continuous-delivery",
+          "gitops",
+          "gitops-toolkit",
+          "helm",
+          "kubernetes",
+          "kustomize"
+        ],
+        "image": "https://raw.githubusercontent.com/fluxcd/flux2/main/docs/diagrams/fluxcd-controllers.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/fluxcd/flux2",
+        "homepage": "https://fluxcd.io",
+        "license": "Apache-2.0",
+        "created_at": "2020-04-24T09:38:21Z",
+        "open_issues": 252,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/52158677?v=4",
+        "description_zh": "開放且具擴充性的 Kubernetes 持續交付解決方案。由 GitOps Toolkit 提供驅動力。",
+        "intro_zh": "Flux 是一個用於讓 Kubernetes 叢集與配置來源（例如 Git repositories 與 OCI artifacts）保持同步，並在有新程式碼需要部署時自動化配置更新的工具。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit."
+      },
+      "summary_date": "2026-12-09",
+      "last": {
+        "description": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+        "language": "Go",
+        "stars": 8693,
+        "url": "https://github.com/fluxcd/flux2"
+      }
+    },
+    "rohitg00/ai-engineering-from-scratch": {
+      "first_seen": "2026-12-09",
+      "dates": [
+        "2026-12-09"
+      ],
+      "summary": {
+        "intro": "Implement model internals, retrieval pipelines, and agent runtimes. Test them, inspect failures, and keep the code and evaluation results.",
+        "features": [
+          "01 · THE PROBLEM : An LLM returns text. It cannot act.",
+          "02 · BUILD IT : A ReAct loop in stdlib Python.",
+          "03 · USE IT : Where agent SDKs run the same loop.",
+          "04 · SHIP IT : skill-agent-loop.md, ready for your agent."
+        ],
+        "categories": [
+          "機器學習 / 深度學習",
+          "學習資源 / 清單",
+          "AI Agent"
+        ],
+        "kind": "教學 / 課程",
+        "topics": [
+          "agents",
+          "ai",
+          "ai-agents",
+          "ai-engineering",
+          "computer-vision",
+          "course",
+          "deep-learning",
+          "dsh"
+        ],
+        "image": "https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/HEAD/assets/readme/101-gradient-light.gif",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
+        "homepage": "https://aiengineeringfromscratch.com",
+        "license": "MIT",
+        "created_at": "2026-03-18T18:38:02Z",
+        "open_issues": 76,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/48523873?v=4",
+        "description_zh": "學習 AI Engineering！學習它、建構它，並將它交付給他人使用。",
+        "intro_zh": "實作模型內部機制、檢索管線（retrieval pipelines）以及 agent runtimes。測試它們、檢查失敗原因，並保留程式碼與評估結果。",
+        "features_zh": [
+          "01 · 問題所在：LLM 會回傳文字，但它無法採取行動。",
+          "02 · 建構它：使用 Python 標準函式庫（stdlib）實作 ReAct loop。",
+          "03 · 使用它：在 agent SDKs 執行相同 loop 的地方。",
+          "04 · 交付它：skill-agent-loop.md，已為你的 agent 準備就緒。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Learn AI Engineering! Learn it. Build it. Ship it for others."
+      },
+      "summary_date": "2026-12-09",
+      "last": {
+        "description": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+        "language": "Python",
+        "stars": 82375,
+        "url": "https://github.com/rohitg00/ai-engineering-from-scratch"
+      }
+    },
+    "elastic/elasticsearch": {
+      "first_seen": "2026-12-09",
+      "dates": [
+        "2026-12-09"
+      ],
+      "summary": {
+        "intro": "Elasticsearch is a distributed search and analytics engine, scalable data store and vector database optimized for speed and relevance on production-scale workloads. Elasticsearch is the foundation of Elastic’s open Stack platform.",
+        "features": [
+          "Elasticsearch endpoint : http://localhost:9200",
+          "Username : elastic",
+          "Password : $ES_LOCAL_PASSWORD (Value you set in the environment variable)"
+        ],
+        "categories": [
+          "資料庫 / 資料工程"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "elasticsearch",
+          "java",
+          "search-engine"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/elastic/elasticsearch",
+        "homepage": "https://www.elastic.co/products/elasticsearch",
+        "license": "NOASSERTION",
+        "created_at": "2010-02-08T13:20:56Z",
+        "open_issues": 6806,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/6764390?v=4",
+        "description_zh": "免費且開源、分散式、RESTful 搜尋引擎",
+        "intro_zh": "Elasticsearch 是一個分散式搜尋與分析引擎、可擴展的資料儲存裝置以及向量資料庫，針對生產規模工作負載的處理速度與相關性進行了優化。Elasticsearch 是 Elastic 開源 Stack 平台的基礎。",
+        "features_zh": [
+          "Elasticsearch endpoint : http://localhost:9200",
+          "使用者名稱 : elastic",
+          "密碼 : $ES_LOCAL_PASSWORD (您在環境變數中設定的值)"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Free and Open Source, Distributed, RESTful Search Engine"
+      },
+      "summary_date": "2026-12-09",
+      "last": {
+        "description": "Free and Open Source, Distributed, RESTful Search Engine",
+        "language": "Java",
+        "stars": 79088,
+        "url": "https://github.com/elastic/elasticsearch"
+      }
+    },
+    "rancher/rancher": {
+      "first_seen": "2026-12-09",
+      "dates": [
+        "2026-12-09"
+      ],
+      "summary": {
+        "intro": "Rancher is an open source container management platform built for organizations that deploy containers in production. Rancher makes it easy to run Kubernetes everywhere, meet IT requirements, and empower DevOps teams.",
+        "features": [],
+        "categories": [
+          "DevOps / 雲端"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "cattle",
+          "containers",
+          "docker",
+          "kubernetes",
+          "orchestration",
+          "rancher"
+        ],
+        "image": "https://raw.githubusercontent.com/rancher/rancher/HEAD/available-in-marketplace_white_bg.webp",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/rancher/rancher",
+        "homepage": "http://rancher.com",
+        "license": "Apache-2.0",
+        "created_at": "2014-11-07T20:49:31Z",
+        "open_issues": 3419,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/9343010?v=4",
+        "description_zh": "完整的容器管理平台",
+        "intro_zh": "Rancher 是一個開源的容器管理平台，專為在生產環境中部署容器的組織而打造。Rancher 讓隨處運行 Kubernetes、滿足 IT 需求以及賦能 DevOps 團隊變得更加容易。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Complete container management platform"
+      },
+      "summary_date": "2026-12-09",
+      "last": {
+        "description": "Complete container management platform",
+        "language": "Go",
+        "stars": 26211,
+        "url": "https://github.com/rancher/rancher"
+      }
+    },
+    "goharbor/harbor": {
+      "first_seen": "2026-12-09",
+      "dates": [
+        "2026-12-09"
+      ],
+      "summary": {
+        "intro": "Harbor is an open source trusted cloud native registry project that stores, signs, and scans content. Harbor extends the open source Docker Distribution by adding the functionalities usually required by users such as security, identity and management.",
+        "features": [
+          "Cloud native registry : With support for both container images and Helm charts, Harbor serves as registry for cloud native environments like…",
+          "Role based access control : Users access different repositories through 'projects' and a user can have different permission for images or He…",
+          "Policy based replication : Images and charts can be replicated (synchronized) between multiple registry instances based on policies with usi…",
+          "Vulnerability Scanning : Harbor scans images regularly for vulnerabilities and has policy checks to prevent vulnerable images from being dep…",
+          "LDAP/AD support : Harbor integrates with existing enterprise LDAP/AD for user authentication and management, and supports importing LDAP gro…",
+          "OIDC support : Harbor leverages OpenID Connect (OIDC) to verify the identity of users authenticated by an external authorization server or i…"
+        ],
+        "categories": [
+          "DevOps / 雲端",
+          "資訊安全"
+        ],
+        "kind": "",
+        "topics": [
+          "cloud-native",
+          "cncf",
+          "cncf-project",
+          "container",
+          "container-management",
+          "container-registry",
+          "containers",
+          "docker"
+        ],
+        "image": "https://raw.githubusercontent.com/goharbor/website/master/docs/img/readme/harbor_logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/goharbor/harbor",
+        "homepage": "https://goharbor.io",
+        "license": "Apache-2.0",
+        "created_at": "2016-01-28T21:10:28Z",
+        "open_issues": 1112,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/40275816?v=4",
+        "description_zh": "Harbor 是一個 CNCF 已畢業的開源容器註冊表（container registry），可透過策略、角色型存取控制（RBAC）、漏洞掃描與簽章，安全地管理容器映像檔（container images）及其他 OCI artifacts。",
+        "intro_zh": "Harbor 是一個開源且值得信賴的雲端原生註冊表專案，負責儲存、簽章與掃描內容。Harbor 擴展了開源的 Docker Distribution，增加了使用者通常需要的安全性、身分識別與管理等功能。",
+        "features_zh": [
+          "雲端原生註冊表：Harbor 同時支援容器映像檔與 Helm charts，可作為雲端原生環境的註冊表，例如……",
+          "角色型存取控制：使用者透過「projects」存取不同的儲存庫（repositories），且使用者可以對映像檔或 He……擁有不同的權限。",
+          "基於策略的複製：映像檔與 charts 可以根據使用……的策略，在多個 registry 實例之間進行複製（同步）。",
+          "漏洞掃描：Harbor 會定期掃描映像檔是否存在漏洞，並具有策略檢查功能，以防止有漏洞的映像檔被部署……",
+          "LDAP/AD 支援：Harbor 與現有的企業 LDAP/AD 整合進行使用者身分驗證與管理，並支援匯入 LDAP gro……",
+          "OIDC 支援：Harbor 利用 OpenID Connect (OIDC) 來驗證由外部授權伺服器或 i……驗證的使用者身分。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing."
+      },
+      "summary_date": "2026-12-09",
+      "last": {
+        "description": "Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.",
+        "language": "Go",
+        "stars": 30030,
+        "url": "https://github.com/goharbor/harbor"
+      }
+    },
+    "zeux/meshoptimizer": {
+      "first_seen": "2026-12-09",
+      "dates": [
+        "2026-12-09"
+      ],
+      "summary": {
+        "intro": "When a GPU renders triangle meshes, various stages of the GPU pipeline have to process vertex and index data. The efficiency of these stages depends on the data you feed to them; this library provides algorithms to help optimize meshes for these stages, as well as algorithms to reduce the mesh complexity and storage ov…",
+        "features": [],
+        "categories": [],
+        "kind": "函式庫 / SDK",
+        "topics": [
+          "compression",
+          "gltf",
+          "gpu",
+          "mesh-processing",
+          "optimization",
+          "simplification"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/zeux/meshoptimizer",
+        "homepage": "https://meshoptimizer.org/",
+        "license": "MIT",
+        "created_at": "2016-09-09T05:24:56Z",
+        "open_issues": 6,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1106629?v=4",
+        "description_zh": "Mesh 優化函式庫，能讓 mesh 更小且渲染速度更快",
+        "intro_zh": "當 GPU 渲染 triangle meshes 時，GPU pipeline 的各個階段必須處理 vertex 與 index 資料。這些階段的效率取決於你餵給它們的資料；此函式庫提供了演算法來協助針對這些階段優化 meshes，以及減少 mesh 複雜度與儲存空間的演算法...",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Mesh optimization library that makes meshes smaller and faster to render"
+      },
+      "summary_date": "2026-12-09",
+      "last": {
+        "description": "Mesh optimization library that makes meshes smaller and faster to render",
+        "language": "C++",
+        "stars": 9309,
+        "url": "https://github.com/zeux/meshoptimizer"
+      }
+    },
+    "grafana/loki": {
+      "first_seen": "2026-12-09",
+      "dates": [
+        "2026-12-09"
+      ],
+      "summary": {
+        "intro": "Loki is a horizontally-scalable, highly-available, multi-tenant log aggregation system inspired by Prometheus . It is designed to be very cost effective and easy to operate. It does not index the contents of the logs, but rather a set of labels for each log stream.",
+        "features": [
+          "does not do full text indexing on logs. By storing compressed, unstructured logs and only indexing metadata, Loki is simpler to operate and…",
+          "indexes and groups log streams using the same labels you’re already using with Prometheus, enabling you to seamlessly switch between metrics…",
+          "is an especially good fit for storing Kubernetes Pod logs. Metadata such as Pod labels is automatically scraped and indexed.",
+          "has native support in Grafana (needs Grafana v6.0)."
+        ],
+        "categories": [],
+        "kind": "",
+        "topics": [
+          "cloudnative",
+          "grafana",
+          "hacktoberfest",
+          "logging",
+          "loki",
+          "prometheus"
+        ],
+        "image": "https://raw.githubusercontent.com/grafana/loki/HEAD/docs/sources/logo_and_name.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/grafana/loki",
+        "homepage": "https://grafana.com/oss/loki",
+        "license": "AGPL-3.0",
+        "created_at": "2018-04-16T09:22:48Z",
+        "open_issues": 1076,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/7195757?v=4",
+        "description_zh": "就像 Prometheus，但用於日誌。",
+        "intro_zh": "Loki 是一個受 Prometheus 啟發、具備水平擴展能力、高可用性且支援多租戶的日誌聚合系統。它的設計目標是極具成本效益且易於操作。它不會對日誌內容進行索引，而是針對每個 log stream 進行一組標籤（labels）的索引。",
+        "features_zh": [
+          "不會對日誌進行全文索引。透過儲存壓縮且非結構化的日誌，並僅對元數據（metadata）進行索引，Loki 的操作更加簡單且……",
+          "使用您在 Prometheus 中已經使用的相同標籤來索引與分組 log streams，讓您能夠在指標（metrics）之間無縫切換……",
+          "特別適合用於儲存 Kubernetes Pod 日誌。像是 Pod labels 之類的元數據會被自動抓取並建立索引。",
+          "在 Grafana 中提供原生支援（需要 Grafana v6.0）。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Like Prometheus, but for logs."
+      },
+      "summary_date": "2026-12-09",
+      "last": {
+        "description": "Like Prometheus, but for logs.",
+        "language": "Go",
+        "stars": 29521,
+        "url": "https://github.com/grafana/loki"
       }
     }
   }
