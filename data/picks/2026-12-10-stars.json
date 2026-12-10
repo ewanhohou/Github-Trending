@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-10-stars",
+  "day": "2026-12-10",
+  "kind": "stars",
+  "quote": "2026-10-30",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/pbakaus/impeccable\">pbakaus/impeccable</a> 破 10萬 星（10/30 介紹）"
+  ],
+  "image": "picks/2026-12-10-stars.jpg",
+  "repo": {
+    "full_name": "pbakaus/impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "description_zh": "專為您的 coding agent 設計的設計詞彙表。透過 polish 與 bolder 進行引導，透過 critique 與 audit 進行審查，在 AI slop 出貨前將其攔截。",
+    "language": "Rust",
+    "stars": 124593,
+    "stars_period": 2870,
+    "forks": 5645,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/43004?v=4",
+    "homepage": "https://impeccable.style",
+    "image": "",
+    "rank": 3
+  },
+  "tags": [],
+  "milestone": 100000
+}

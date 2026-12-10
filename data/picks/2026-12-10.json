@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-10",
+  "full_name": "magnitudedev/magnitude",
+  "reason": "讓一般電腦也能分散硬體資源，跑起強大開源模型。",
+  "repo": {
+    "full_name": "magnitudedev/magnitude",
+    "url": "https://github.com/magnitudedev/magnitude",
+    "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+    "description_zh": "開源推論引擎，可將模型分散到您的 GPU、RAM 與 SSD，讓它們能在一般的 Mac 與 PC 上執行。支援 Apple Silicon、NVIDIA、AMD、Intel 或僅使用 CPU。",
+    "language": "Rust",
+    "stars": 14790,
+    "stars_period": 1598,
+    "forks": 1244,
+    "license": "Apache-2.0",
+    "categories": [
+      "大型語言模型 / LLM"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/199500616?v=4",
+    "homepage": "https://magnitude.dev",
+    "image": "https://raw.githubusercontent.com/magnitudedev/magnitude/HEAD/assets/brand/icon-light.svg",
+    "rank": 1
+  },
+  "card": {
+    "hook": "電腦記憶體不夠，也能跑大型 AI",
+    "tagline": "把 GPU、RAM 跟 SSD 全部串起來，讓一般電腦也能跑強大開源模型",
+    "points": [
+      {
+        "icon": "🚀",
+        "title": "硬體資源大串聯",
+        "text": "不只靠 GPU，連 RAM 和 SSD 都能拿來跑模型"
+      },
+      {
+        "icon": "⚙️",
+        "title": "自動化硬體優化",
+        "text": "針對你的晶片自動編譯 Kernel，開箱即用不用調參數"
+      },
+      {
+        "icon": "🔒",
+        "title": "完全隱私與免費",
+        "text": "資料不出本地，不用付 Token 費，開源且安全"
+      }
+    ],
+    "audience": "想在一般電腦跑 LLM 的開發者",
+    "image_prompt": "A massive glowing engine made of interconnected gears, memory sticks, and glowing energy streams. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#LLM推論引擎",
+    "#分散式運算",
+    "#Rust語言",
+    "#在地化AI",
+    "#硬體優化"
+  ],
+  "image": "picks/2026-12-10.jpg"
+}
