@@ -8942,7 +8942,8 @@
       "dates": [
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "summary": {
         "intro": "Run powerful open models on the hardware you already own",
@@ -8985,7 +8986,7 @@
       "last": {
         "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
         "language": "Rust",
-        "stars": 14790,
+        "stars": 16454,
         "url": "https://github.com/magnitudedev/magnitude"
       }
     },
@@ -9450,7 +9451,8 @@
       "first_seen": "2026-12-09",
       "dates": [
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "summary": {
         "intro": "Elasticsearch is a distributed search and analytics engine, scalable data store and vector database optimized for speed and relevance on production-scale workloads. Elasticsearch is the foundation of Elastic’s open Stack platform.",
@@ -9491,7 +9493,7 @@
       "last": {
         "description": "Free and Open Source, Distributed, RESTful Search Engine",
         "language": "Java",
-        "stars": 79222,
+        "stars": 79425,
         "url": "https://github.com/elastic/elasticsearch"
       }
     },
@@ -9694,7 +9696,8 @@
     "hindsightai/hindsight": {
       "first_seen": "2026-12-10",
       "dates": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "summary": {
         "intro": "Hindsight™ is an agent memory system built to create smarter agents that learn over time. Most agent memory systems focus on recalling conversation history. Hindsight is focused on making agents that learn, not just remember.",
@@ -9728,14 +9731,15 @@
       "last": {
         "description": "Hindsight: Agent Memory That Learns",
         "language": "Python",
-        "stars": 68340,
+        "stars": 69650,
         "url": "https://github.com/hindsightai/hindsight"
       }
     },
     "mksglu/context-mode": {
       "first_seen": "2026-12-10",
       "dates": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "summary": {
         "intro": "A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.",
@@ -9789,14 +9793,15 @@
       "last": {
         "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
         "language": "JavaScript",
-        "stars": 35384,
+        "stars": 35848,
         "url": "https://github.com/mksglu/context-mode"
       }
     },
     "PurpleDoubleD/locally-uncensored": {
       "first_seen": "2026-12-10",
       "dates": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "summary": {
         "intro": "The all-in-one local AI studio for your desktop. Chat, images, video and a coding agent in one app. Install it, pick a model, go.",
@@ -9848,14 +9853,15 @@
       "last": {
         "description": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
         "language": "TypeScript",
-        "stars": 6316,
+        "stars": 7373,
         "url": "https://github.com/PurpleDoubleD/locally-uncensored"
       }
     },
     "langbot-app/LangBot": {
       "first_seen": "2026-12-10",
       "dates": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "summary": {
         "intro": "LangBot is an open-source, production-grade platform for building AI-powered instant messaging bots. It connects Large Language Models (LLMs) to any chat platform, enabling you to create intelligent agents that can converse, execute tasks, and integrate with your existing workflows.",
@@ -9891,25 +9897,25 @@
         "created_at": "2022-12-07T08:48:02Z",
         "open_issues": 74,
         "owner_avatar": "https://avatars.githubusercontent.com/u/189527454?v=4",
-        "description_zh": "用於建置 Agentic IM bots 的生產級平台 - 生產級多平台智慧機器人開發平台 / Agent、知識庫編排、插件系統 / Bots for Discord / Slack / LINE / Telegram / WeChat (企業微信, 企微智慧機器人, 公眾號) / 飛書 / 釘釘 / QQ / Matrix，例如：整合 ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, deerflow",
-        "intro_zh": "LangBot 是一個開源、生產級的平台，用於建置 AI 驅動的即時通訊機器人。它將大型語言模型 (LLMs) 連接到任何聊天平台，讓您能夠建立可以對話、執行任務並與現有工作流整合的智慧 Agent。",
+        "description_zh": "在您的聊天中工作的 AI agents — 讓 AI 在對話中幹活 / Workflow、Agent、知識庫編排、外掛系統 / Discord / Slack / LINE / Telegram / WeChat (企業微信, 企微智能機器人, 公眾號) / 飛書 / 釘釘 / QQ / Matrix bots，例如：整合 ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+        "intro_zh": "LangBot 是一個開源、生產等級的平台，用於構建 AI 驅動的即時通訊機器人。它將大型語言模型 (LLMs) 連接到任何聊天平台，讓您能夠建立可以對話、執行任務並與您現有工作流整合的智慧型 agents。",
         "features_zh": [
-          "AI 對話與 Agents — 多輪對話、tool calling、多模態支援、串流輸出 (streaming output)。",
-          "Workflows (Beta) — 在視覺化畫布上安排固定步驟：從訊息、指令、排程、平台事件或 webhook 開始，然後進行分類……",
+          "AI 對話與 Agents — 多輪對話、tool calling、多模態支援、串流輸出。",
+          "Workflows (Beta) — 在視覺化畫布上安排固定步驟：從訊息、指令、排程、平台事件或 webhook 開始，然後進行分類...",
           "通用 IM 平台支援 — 一套程式碼支援 Discord, Telegram, Slack, LINE, QQ, WeChat, WeCom, Lark, DingTalk, KOOK。",
           "生產就緒 — 存取控制、速率限制 (rate limiting)、敏感詞過濾、全面監控以及異常處理。",
-          "插件生態系統 — 數百種插件、事件驅動架構、組件擴充以及 MCP protocol 支援。",
-          "Web 管理面板 — 透過直觀的瀏覽器介面來配置、管理與監控您的 bots。無需編輯 YAML。"
+          "外掛生態系統 — 數百種外掛、事件驅動架構、組件擴充以及 MCP protocol 支援。",
+          "Web 管理面板 — 透過直觀的瀏覽器介面來配置、管理與監控您的機器人。無需編輯 YAML。"
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, deerflow"
+        "description_src": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica"
       },
       "summary_date": "2026-12-10",
       "last": {
-        "description": "Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, deerflow",
+        "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
         "language": "Python",
-        "stars": 20602,
+        "stars": 21736,
         "url": "https://github.com/langbot-app/LangBot"
       }
     },
@@ -9963,7 +9969,8 @@
     "XiaomingX/ai-money-maker-handbook": {
       "first_seen": "2026-12-10",
       "dates": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "summary": {
         "intro": "这是一个关于AI副业赚钱方法、工具和平台的合集，希望帮助大家在AI时代利用智能技术赚取工作之余的额外收入。",
@@ -10005,8 +10012,262 @@
       "last": {
         "description": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
         "language": "CSS",
-        "stars": 9682,
+        "stars": 10967,
         "url": "https://github.com/XiaomingX/ai-money-maker-handbook"
+      }
+    },
+    "forcedotcom/sf-skills": {
+      "first_seen": "2026-12-11",
+      "dates": [
+        "2026-12-11"
+      ],
+      "summary": {
+        "intro": "This repository provides Salesforce agent skills, plugins, and sample apps for building applications. It includes skills for Agentforce agents, Lightning apps, Flow, Apex, SOQL, Lightning Web Components (LWC), UI bundles, objects and fields, permission sets, and related areas.",
+        "features": [],
+        "categories": [
+          "AI Agent"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/forcedotcom/sf-skills/HEAD/docs/media/development-demos/claude-salesforce-development-2.5.0.gif",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/forcedotcom/sf-skills",
+        "homepage": "",
+        "license": "Apache-2.0",
+        "created_at": "2025-11-07T17:10:54Z",
+        "open_issues": 89,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/464563?v=4",
+        "description_zh": "Salesforce 為建置應用程式所精選的 agent skills 集合。針對 Agentforce Vibes 進行優化，並相容於所有 AI 工具。",
+        "intro_zh": "此 repository 提供用於建置應用程式的 Salesforce agent skills、plugins 與 sample apps。內容包含適用於 Agentforce agents、Lightning apps、Flow、Apex、SOQL、Lightning Web Components (LWC)、UI bundles、objects and fields、permission sets 及相關領域的 skills。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools."
+      },
+      "summary_date": "2026-12-11",
+      "last": {
+        "description": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
+        "language": "Python",
+        "stars": 1342,
+        "url": "https://github.com/forcedotcom/sf-skills"
+      }
+    },
+    "NousResearch/hermes-agent": {
+      "first_seen": "2026-12-11",
+      "dates": [
+        "2026-12-11"
+      ],
+      "summary": {
+        "intro": "The self-improving AI agent built by Nous Research . It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.",
+        "features": [
+          "300+ models — pick any of them with /model <name>",
+          "Tool Gateway — web search, image generation (FAL), text-to-speech (OpenAI), cloud browser (Browser Use), all routed through your sub."
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "ai",
+          "ai-agent",
+          "ai-agents",
+          "anthropic",
+          "chatgpt",
+          "claude",
+          "claude-code",
+          "codex"
+        ],
+        "image": "https://raw.githubusercontent.com/NousResearch/hermes-agent/HEAD/assets/banner.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
+        "homepage": "https://hermesagent.com",
+        "license": "NOASSERTION",
+        "created_at": "2025-07-22T22:22:28Z",
+        "open_issues": 55282,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/134168893?v=4",
+        "description_zh": "與你一同成長的 Agent",
+        "intro_zh": "由 Nous Research 開發的自我改進 AI Agent。它是唯一內建學習迴圈的 Agent —— 它能從經驗中創造技能、在使用過程中改進技能、促使自己持久化知識、搜尋過去的對話，並在不同對話階段中建立一個關於你特質的深度模型。",
+        "features_zh": [
+          "300+ 個模型 —— 使用 /model <name> 即可挑選任何模型",
+          "工具閘道 (Tool Gateway) —— 網頁搜尋、圖像生成 (FAL)、文字轉語音 (OpenAI)、雲端瀏覽器 (Browser Use)，全部透過你的訂閱進行路由。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "The agent that grows with you"
+      },
+      "summary_date": "2026-12-11",
+      "last": {
+        "description": "The agent that grows with you",
+        "language": "Python",
+        "stars": 270215,
+        "url": "https://github.com/NousResearch/hermes-agent"
+      }
+    },
+    "zed-industries/gpui": {
+      "first_seen": "2026-12-11",
+      "dates": [
+        "2026-12-11"
+      ],
+      "summary": {
+        "intro": "GPUI is a GPU-accelerated UI framework for Rust from the creators of Zed and Delta . It runs natively on macOS, Windows, Linux, and in the browser via WebAssembly (with experimental iOS support), and is free and open source under Apache-2.0.",
+        "features": [
+          "Fast: Draws directly on each platform's graphics API ( Metal , DirectX 11 , wgpu , WebAssembly) at 120fps.",
+          "Familiar layout & styling: Flexbox layout alongside spacing, colors, borders, and hover states written as Rust method calls that read like T…",
+          "Declarative views, explicit state: Views build element trees from state like React, without a Virtual DOM or hooks: update a plain Rust stru…",
+          "Proven in production: Powers Zed and Delta every millisecond across desktop and the web."
+        ],
+        "categories": [
+          "Web 前端",
+          "行動開發",
+          "系統 / 底層"
+        ],
+        "kind": "框架",
+        "topics": [
+          "cross-platform",
+          "desktop",
+          "framework",
+          "gpu",
+          "gpu-acceleration",
+          "gpui",
+          "gui",
+          "mobile"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/zed-industries/gpui",
+        "homepage": "https://gpui.rs/",
+        "license": "NOASSERTION",
+        "created_at": "2022-06-20T19:43:39Z",
+        "open_issues": 266,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/79345384?v=4",
+        "description_zh": "一個結合了 Immediate mode 與 Retained mode 的 GPU 加速、開源 Rust UI framework。🚀",
+        "intro_zh": "GPUI 是由 Zed 與 Delta 的開發者所打造、針對 Rust 的 GPU 加速 UI framework。它能原生執行於 macOS、Windows、Linux，並透過 WebAssembly 在瀏覽器中執行（具備實驗性的 iOS 支援），且在 Apache-2.0 授權下免費且開源。",
+        "features_zh": [
+          "快速：以 120fps 直接在各平台的 graphics API（Metal、DirectX 11、wgpu、WebAssembly）上進行繪製。",
+          "熟悉的佈局與樣式：除了 Flexbox 佈局外，還包含間距、顏色、邊框與 hover states，皆以讀起來像 TypeScript 的 Rust method calls 撰寫。",
+          "宣告式 views 與明確的 state：Views 像 React 一樣從 state 建構 element trees，但不需要 Virtual DOM 或 hooks：只需更新一個普通的 Rust struct...",
+          "經過生產環境驗證：在桌面端與網頁端，每毫秒都在為 Zed 與 Delta 提供動力。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀"
+      },
+      "summary_date": "2026-12-11",
+      "last": {
+        "description": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+        "language": "Rust",
+        "stars": 4522,
+        "url": "https://github.com/zed-industries/gpui"
+      }
+    },
+    "koala73/worldmonitor": {
+      "first_seen": "2026-12-11",
+      "dates": [
+        "2026-12-11"
+      ],
+      "summary": {
+        "intro": "The World Monitor name and wordmark identify the official site at www.worldmonitor.app , so please don't present a fork as the official site.",
+        "features": [
+          "Curated news feeds across global and regional categories, AI-synthesized into briefs",
+          "Dual map engine — 3D globe (globe.gl) and WebGL flat map (deck.gl) with a shared map-layer catalog",
+          "Panel inventory — concrete panel implementations across specialized variants",
+          "Cross-stream correlation — military, economic, disaster, and escalation signal convergence",
+          "Country Instability Index (CII) — live CII v14 scores, bands, and approximate 24-hour movement for 31 Tier-1 countries",
+          "Finance radar — stock exchanges, commodities, crypto, and a market composite"
+        ],
+        "categories": [
+          "AI Agent",
+          "後端 / API",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "命令列工具",
+        "topics": [
+          "agent",
+          "ai",
+          "dashboard",
+          "gemini-cli-extension",
+          "geopolitics",
+          "mcp",
+          "mcp-server",
+          "monitoring"
+        ],
+        "image": "https://camo.githubusercontent.com/75983b95d3e7aa5839a8d9593ab3d36d5eee916d94a0e9e78c79f6ab02595d6f/68747470733a2f2f736b696c6c732e73682f622f6b6f616c6137332f776f726c646d6f6e69746f72",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/koala73/worldmonitor",
+        "homepage": "https://www.worldmonitor.app",
+        "license": "AGPL-3.0",
+        "created_at": "2026-01-08T17:26:06Z",
+        "open_issues": 355,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/996596?v=4",
+        "description_zh": "開源即時全球情資儀表板、REST API 與 MCP server — 即時地緣政治、衝突、航運咽喉點、市場與國家風險。",
+        "intro_zh": "The World Monitor 的名稱與字標用於識別官方網站 www.worldmonitor.app，因此請勿將 fork 版本呈現為官方網站。",
+        "features_zh": [
+          "涵蓋全球與區域類別的精選新聞饋送，並透過 AI 合成簡報",
+          "雙重地圖引擎 — 3D 地球 (globe.gl) 與 WebGL 平面地圖 (deck.gl)，並具有共享的地圖圖層目錄",
+          "面板庫存 — 針對各個專業變體所進行的具體面板實作",
+          "跨流相關性 — 軍事、經濟、災難與升級訊號的收斂",
+          "國家不穩定指數 (CII) — 31 個第一梯隊 (Tier-1) 國家的即時 CII v14 分數、區間以及大約 24 小時內的變動",
+          "金融雷達 — 證券交易所、大宗商品、加密貨幣與市場綜合指數"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk."
+      },
+      "summary_date": "2026-12-11",
+      "last": {
+        "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+        "language": "TypeScript",
+        "stars": 92271,
+        "url": "https://github.com/koala73/worldmonitor"
+      }
+    },
+    "MiniMax-AI/minimax-code": {
+      "first_seen": "2026-12-11",
+      "dates": [
+        "2026-12-11"
+      ],
+      "summary": {
+        "intro": "Open-source agentic coding harness and local runtime — terminal TUI, headless CLI, TypeScript & Python SDKs, ACP server, and the Bunny multi-workline coordinator.",
+        "features": [
+          "Default-on QuickJS tool orchestration ( run_code ) : Instead of round-tripping one tool call per turn, the agent writes sandboxed JavaScript…",
+          "Cache-friendly context engineering : Token-budgeted auto-compaction ( compactionTriggerAt , dedicated compaction.model , and BYOK prompt-cac…",
+          "Resilient long-horizon turns : Unified retry budgets honor Retry-After and rate-limit reset headers, recover interrupted streams, detect rep…"
+        ],
+        "categories": [
+          "AI Agent"
+        ],
+        "kind": "命令列工具",
+        "topics": [
+          "coding-agents",
+          "harness",
+          "minimax"
+        ],
+        "image": "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/HEAD/docs/assets/technical-report-overview.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/MiniMax-AI/minimax-code",
+        "homepage": "https://code.minimax.cn/about",
+        "license": "MIT",
+        "created_at": "2026-06-01T12:39:40Z",
+        "open_issues": 222,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/194880281?v=4",
+        "description_zh": "MiniMax Code：在成本與注意力限制下提供智慧化能力",
+        "intro_zh": "開源的 agentic coding harness 與本地 runtime — 包含 terminal TUI、headless CLI、TypeScript & Python SDKs、ACP server 以及 Bunny multi-workline coordinator。",
+        "features_zh": [
+          "預設啟用的 QuickJS 工具編排 ( run_code )：代理程式不再於每輪進行單次工具呼叫的來回傳輸，而是直接撰寫沙盒化的 JavaScript…",
+          "快取友善的 context engineering：基於 Token 預算的自動壓縮 ( compactionTriggerAt 、專用的 compaction.model 以及 BYOK prompt-cac…",
+          "具韌性的長時程輪次 ( long-horizon turns )：統一的重試預算會遵循 Retry-After 與 rate-limit reset headers，並能恢復中斷的串流、偵測重…"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
+      },
+      "summary_date": "2026-12-11",
+      "last": {
+        "description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+        "language": "TypeScript",
+        "stars": 2986,
+        "url": "https://github.com/MiniMax-AI/minimax-code"
       }
     }
   }

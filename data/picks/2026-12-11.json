@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-11",
+  "full_name": "NousResearch/hermes-agent",
+  "reason": "具備自我改進學習迴圈，能從經驗中進化技能的 AI Agent。",
+  "repo": {
+    "full_name": "NousResearch/hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "description": "The agent that grows with you",
+    "description_zh": "與你一同成長的 Agent",
+    "language": "Python",
+    "stars": 270215,
+    "stars_period": 384,
+    "forks": 61721,
+    "license": "NOASSERTION",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/134168893?v=4",
+    "homepage": "https://hermesagent.com",
+    "image": "https://raw.githubusercontent.com/NousResearch/hermes-agent/HEAD/assets/banner.png",
+    "rank": 5
+  },
+  "card": {
+    "hook": "這款 AI Agent 會自己進化！",
+    "tagline": "內建學習迴圈，能從經驗中創造技能並記住你的特質。",
+    "points": [
+      {
+        "icon": "🧠",
+        "title": "自我進化迴圈",
+        "text": "會從使用經驗中學習，自動改進技能。"
+      },
+      {
+        "icon": "🔍",
+        "title": "深度記憶模型",
+        "text": "會搜尋過去對話，建立你的個人特質模型。"
+      },
+      {
+        "icon": "🛠️",
+        "title": "超強工具整合",
+        "text": "支援 300+ 模型與搜尋、生圖等各種工具。"
+      }
+    ],
+    "audience": "想用會進化的 AI 的開發者",
+    "image_prompt": "A small organic seed growing into a glowing digital brain with interconnected neural pathways. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AIagent",
+    "#LLM",
+    "#Python",
+    "#自我改進",
+    "#自動化"
+  ],
+  "image": "picks/2026-12-11.jpg"
+}
