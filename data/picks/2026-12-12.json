@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-12",
+  "full_name": "DietrichGebert/ponytail",
+  "reason": "讓 AI 像資深開發者般精簡程式碼，極大化開發效率與品質。",
+  "repo": {
+    "full_name": "DietrichGebert/ponytail",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+    "description_zh": "讓你的 AI agent 思考起來就像房間裡最懶散的高階開發者。最好的程式碼就是你從未寫過的程式碼。",
+    "language": "JavaScript",
+    "stars": 209387,
+    "stars_period": 643,
+    "forks": 12213,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "開發者工具"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/137048761?v=4",
+    "homepage": "https://ponytail.dev",
+    "image": "https://raw.githubusercontent.com/DietrichGebert/ponytail/HEAD/assets/logo.png",
+    "rank": 10
+  },
+  "card": {
+    "hook": "讓 AI 變身懶人開發大神",
+    "tagline": "用最少的程式碼，寫出最穩的系統，幫你省下 Token 跟時間。",
+    "points": [
+      {
+        "icon": "✂️",
+        "title": "極致精簡",
+        "text": "減少 53% 程式碼量，只寫必要的邏輯。"
+      },
+      {
+        "icon": "💰",
+        "title": "省錢省時",
+        "text": "節省 45% Token 與 41% 開發時間。"
+      },
+      {
+        "icon": "🛡️",
+        "title": "品質保證",
+        "text": "風險邏輯測試率提升至 98%。"
+      }
+    ],
+    "audience": "追求開發效率的 AI 工程師",
+    "image_prompt": "A minimalist origami crane made of glowing digital threads. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AIAgent",
+    "#LLM開發",
+    "#精簡程式碼",
+    "#開發者工具",
+    "#JavaScript"
+  ],
+  "image": "picks/2026-12-12.jpg"
+}

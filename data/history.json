@@ -755,17 +755,15 @@
       "first_seen": "2026-10-28",
       "dates": [
         "2026-11-07",
-        "2026-11-08"
+        "2026-11-08",
+        "2026-12-12"
       ],
       "summary": {
-        "intro": "A coding-agent skill that turns your agent into a security auditor. It orchestrates isolated agents through reconnaissance, coverage-led hunting, candidate validation, structured output, independent record verification, and target-neutral reporting.",
+        "intro": "A coding-agent skill that turns your agent into a security auditor. It audits a whole codebase, reviews each change in CI against the result of that audit, and can go deeper with a six-phase workflow of isolated agents that reproduces findings in a sandbox.",
         "features": [
-          "Reconnaissance -- map architecture, trust boundaries, input surfaces, prior evidence, and deterministic coverage in architecture.md and cove…",
-          "Coverage-led hunting -- assign isolated hunters from ledger units, record their checks, and use coverage critics to find gaps.",
-          "Candidate validation -- give every unique candidate to a fresh verifier that tries to disprove it.",
-          "Structured output -- write confirmed , needs_validation , and rejected records to findings.json and validate them against report-schema.json…",
-          "Independent record verification -- fresh agents verify final source claims. Material replacements receive another independent verifier.",
-          "Target-neutral reporting -- derive REPORT.md , FINDINGS-DETAIL.md , and NEEDS-VALIDATION.md from the verified records and coverage ledger."
+          "The unit review reads the code that exists and writes a baseline: the content id of each reviewed file and the findings.",
+          "The diff review reads each change. With the baseline, it does not report again a defect that the audit already listed in the files of the ch…",
+          "The next unit review reads only the units whose files changed. A finding that is still present keeps its id."
         ],
         "categories": [
           "AI Agent",
@@ -779,27 +777,24 @@
         "homepage": "",
         "license": "MIT",
         "created_at": "2026-06-18T14:08:44Z",
-        "open_issues": 115,
+        "open_issues": 161,
         "owner_avatar": "https://avatars.githubusercontent.com/u/314135?v=4",
-        "description_zh": "一種用於多階段安全性稽核的 coding-agent 能力，具備可獨立驗證且機器可讀的發現結果",
-        "intro_zh": "一種能將您的 agent 轉變為安全性稽核員的 coding-agent 能力。它透過偵察 (reconnaissance)、覆蓋率導向搜尋 (coverage-led hunting)、候選驗證 (candidate validation)、結構化輸出 (structured output)、獨立紀錄驗證 (independent record verification) 以及目標中立報告 (target-neutral reporting) 來協調隔離的 agents。",
+        "description_zh": "一種用於多階段安全性稽核的 coding-agent 能力，具備可獨立驗證且機器可讀的發現結果 (findings)",
+        "intro_zh": "一種能將您的 agent 轉變為安全性稽核員的 coding-agent 能力。它會稽核整個 codebase，在 CI 中針對每次變更與該稽核結果進行比對，並能透過由隔離 agents 組成的六階段工作流，在 sandbox 中重現發現結果，進而進行更深入的分析。",
         "features_zh": [
-          "Reconnaissance -- 在 architecture.md 與 cove… 中繪製架構圖、信任邊界、輸入介面、先前證據以及架構中的確定性覆蓋範圍。",
-          "Coverage-led hunting -- 從 ledger units 分派隔離的 hunters，記錄其檢查過程，並使用 coverage critics 來找出缺口。",
-          "Candidate validation -- 將每個唯一的候選對象交給一個新的 verifier，嘗試去證偽它。",
-          "Structured output -- 將 confirmed、needs_validation 與 rejected 紀錄寫入 findings.json，並根據 report-schema.json 進行驗證…",
-          "Independent record verification -- 由新的 agents 驗證最終的來源主張。實質替換 (Material replacements) 會獲得另一個獨立的 verifier。",
-          "Target-neutral reporting -- 從已驗證的紀錄與 coverage ledger 中推導出 REPORT.md、FINDINGS-DETAIL.md 與 NEEDS-VALIDATION.md。"
+          "單元審查 (unit review) 會讀取現有的程式碼並寫入基準 (baseline)：包含每個被審查檔案的 content id 以及發現結果 (findings)。",
+          "差異審查 (diff review) 會讀取每一次的變更。有了基準 (baseline)，它就不會針對稽核已在變更檔案中列出的缺陷進行重複報告……",
+          "下一次的單元審查 (unit review) 只會讀取檔案發生變更的單元。若某個發現結果 (finding) 仍然存在，則會保留其 id。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings"
       },
-      "summary_date": "2026-11-07",
+      "summary_date": "2026-12-12",
       "last": {
         "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
         "language": "JavaScript",
-        "stars": 66040,
+        "stars": 85209,
         "url": "https://github.com/cloudflare/security-audit-skill"
       }
     },
@@ -9697,7 +9692,8 @@
       "first_seen": "2026-12-10",
       "dates": [
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "summary": {
         "intro": "Hindsight™ is an agent memory system built to create smarter agents that learn over time. Most agent memory systems focus on recalling conversation history. Hindsight is focused on making agents that learn, not just remember.",
@@ -9731,7 +9727,7 @@
       "last": {
         "description": "Hindsight: Agent Memory That Learns",
         "language": "Python",
-        "stars": 69650,
+        "stars": 70803,
         "url": "https://github.com/hindsightai/hindsight"
       }
     },
@@ -9739,7 +9735,8 @@
       "first_seen": "2026-12-10",
       "dates": [
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "summary": {
         "intro": "A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.",
@@ -9793,7 +9790,7 @@
       "last": {
         "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
         "language": "JavaScript",
-        "stars": 35848,
+        "stars": 36803,
         "url": "https://github.com/mksglu/context-mode"
       }
     },
@@ -9861,7 +9858,8 @@
       "first_seen": "2026-12-10",
       "dates": [
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "summary": {
         "intro": "LangBot is an open-source, production-grade platform for building AI-powered instant messaging bots. It connects Large Language Models (LLMs) to any chat platform, enabling you to create intelligent agents that can converse, execute tasks, and integrate with your existing workflows.",
@@ -9915,7 +9913,7 @@
       "last": {
         "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
         "language": "Python",
-        "stars": 21736,
+        "stars": 23032,
         "url": "https://github.com/langbot-app/LangBot"
       }
     },
@@ -9970,7 +9968,8 @@
       "first_seen": "2026-12-10",
       "dates": [
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "summary": {
         "intro": "这是一个关于AI副业赚钱方法、工具和平台的合集，希望帮助大家在AI时代利用智能技术赚取工作之余的额外收入。",
@@ -10012,14 +10011,15 @@
       "last": {
         "description": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
         "language": "CSS",
-        "stars": 10967,
+        "stars": 12113,
         "url": "https://github.com/XiaomingX/ai-money-maker-handbook"
       }
     },
     "forcedotcom/sf-skills": {
       "first_seen": "2026-12-11",
       "dates": [
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "summary": {
         "intro": "This repository provides Salesforce agent skills, plugins, and sample apps for building applications. It includes skills for Agentforce agents, Lightning apps, Flow, Apex, SOQL, Lightning Web Components (LWC), UI bundles, objects and fields, permission sets, and related areas.",
@@ -10048,7 +10048,7 @@
       "last": {
         "description": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
         "language": "Python",
-        "stars": 1342,
+        "stars": 1508,
         "url": "https://github.com/forcedotcom/sf-skills"
       }
     },
@@ -10107,7 +10107,8 @@
     "zed-industries/gpui": {
       "first_seen": "2026-12-11",
       "dates": [
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "summary": {
         "intro": "GPUI is a GPU-accelerated UI framework for Rust from the creators of Zed and Delta . It runs natively on macOS, Windows, Linux, and in the browser via WebAssembly (with experimental iOS support), and is free and open source under Apache-2.0.",
@@ -10157,14 +10158,15 @@
       "last": {
         "description": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
         "language": "Rust",
-        "stars": 4522,
+        "stars": 5396,
         "url": "https://github.com/zed-industries/gpui"
       }
     },
     "koala73/worldmonitor": {
       "first_seen": "2026-12-11",
       "dates": [
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "summary": {
         "intro": "The World Monitor name and wordmark identify the official site at www.worldmonitor.app , so please don't present a fork as the official site.",
@@ -10218,14 +10220,15 @@
       "last": {
         "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
         "language": "TypeScript",
-        "stars": 92271,
+        "stars": 92924,
         "url": "https://github.com/koala73/worldmonitor"
       }
     },
     "MiniMax-AI/minimax-code": {
       "first_seen": "2026-12-11",
       "dates": [
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "summary": {
         "intro": "Open-source agentic coding harness and local runtime — terminal TUI, headless CLI, TypeScript & Python SDKs, ACP server, and the Bunny multi-workline coordinator.",
@@ -10266,8 +10269,284 @@
       "last": {
         "description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
         "language": "TypeScript",
-        "stars": 2986,
+        "stars": 3329,
         "url": "https://github.com/MiniMax-AI/minimax-code"
+      }
+    },
+    "KKKKhazix/khazix-skills": {
+      "first_seen": "2026-12-12",
+      "dates": [
+        "2026-12-12"
+      ],
+      "summary": {
+        "intro": "都是在自己项目里跑通了一段时间，确实省事，才搬出来开源的。没什么花活，就是几个挺实用的东西。",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "開發者工具"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "claude",
+          "claude-code",
+          "codex",
+          "developer-tools",
+          "llm",
+          "skills"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/KKKKhazix/khazix-skills",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-04-06T07:37:02Z",
+        "open_issues": 9,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/239590580?v=4",
+        "description_zh": "數字生命卡茲克開源的 AI Skills 合集 | agent-cast（多模型協作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents",
+        "intro_zh": "都是在自己的專案裡跑通了一段時間，確實省事，才搬出來開源的。沒什麼花招，就是幾個挺實用的東西。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents"
+      },
+      "summary_date": "2026-12-12",
+      "last": {
+        "description": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents",
+        "language": "Python",
+        "stars": 23455,
+        "url": "https://github.com/KKKKhazix/khazix-skills"
+      }
+    },
+    "MervinPraison/PraisonAI": {
+      "first_seen": "2026-12-12",
+      "dates": [
+        "2026-12-12"
+      ],
+      "summary": {
+        "intro": "AI agents that run on your own computers, even fully offline.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "開發者工具"
+        ],
+        "kind": "框架",
+        "topics": [
+          "agents",
+          "ai",
+          "ai-agent-framework",
+          "ai-agent-sdk",
+          "ai-agents",
+          "ai-agents-sdk",
+          "aiagents",
+          "air-gapped"
+        ],
+        "image": "https://raw.githubusercontent.com/MervinPraison/PraisonAI/HEAD/.github/images/logo_light.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/MervinPraison/PraisonAI",
+        "homepage": "https://praison.ai",
+        "license": "MIT",
+        "created_at": "2024-03-19T16:45:25Z",
+        "open_issues": 182,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/454862?v=4",
+        "description_zh": "專為高度受監管團隊以及任何希望在自己電腦上使用 AI 的人所設計的私有 AI agents。這是一個可完全離線運行的開源 Python agent framework。",
+        "intro_zh": "在您自己的電腦上運行，甚至是完全離線運行的 AI agents。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline."
+      },
+      "summary_date": "2026-12-12",
+      "last": {
+        "description": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
+        "language": "Python",
+        "stars": 10043,
+        "url": "https://github.com/MervinPraison/PraisonAI"
+      }
+    },
+    "DietrichGebert/ponytail": {
+      "first_seen": "2026-12-12",
+      "dates": [
+        "2026-12-12"
+      ],
+      "summary": {
+        "intro": "Ponytail 5: rebuilt from the ground up. -53% code · -41% time · -26% cost · -45% tokens And yet: 98% of risky logic ships with a test. Without Ponytail: 68%. Benchmarked in Claude Code, the same agent with and without the skill: 39 tasks including a real FastAPI + React repo, Opus 5.5, 5 runs each. Details .",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "開發者工具"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "claude",
+          "claude-code",
+          "claude-code-plugin",
+          "cursor-rules",
+          "developer-tools",
+          "llm"
+        ],
+        "image": "https://raw.githubusercontent.com/DietrichGebert/ponytail/HEAD/assets/logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/DietrichGebert/ponytail",
+        "homepage": "https://ponytail.dev",
+        "license": "MIT",
+        "created_at": "2026-06-12T00:52:37Z",
+        "open_issues": 341,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/137048761?v=4",
+        "description_zh": "讓你的 AI agent 思考起來就像房間裡最懶散的高階開發者。最好的程式碼就是你從未寫過的程式碼。",
+        "intro_zh": "Ponytail 5：從零開始重新建構。-53% 程式碼 · -41% 時間 · -26% 成本 · -45% tokens。然而：98% 的風險邏輯在交付時都附帶測試。若沒有 Ponytail：68%。在 Claude Code 中進行基準測試，使用與不使用該技能的相同 agent：包含一個真實的 FastAPI + React repo 在內的 39 個任務，使用 Opus 5.5，各執行 5 次。詳情 .",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."
+      },
+      "summary_date": "2026-12-12",
+      "last": {
+        "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+        "language": "JavaScript",
+        "stars": 209387,
+        "url": "https://github.com/DietrichGebert/ponytail"
+      }
+    },
+    "weave-os/router": {
+      "first_seen": "2026-12-12",
+      "dates": [
+        "2026-12-12"
+      ],
+      "summary": {
+        "intro": "Weave Router is a proxy that selects a model for each API request. It works with Anthropic, OpenAI, and Gemini APIs, so you can use it with coding tools or your own application. You can use the hosted router or run it yourself with your own provider keys. For the best experience, use the managed router hosted by Weave.",
+        "features": [],
+        "categories": [
+          "大型語言模型 / LLM",
+          "AI Agent"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "agentic-coding",
+          "ai-gateway",
+          "anthropic",
+          "claude-code",
+          "codex",
+          "model-router",
+          "openai-compatible"
+        ],
+        "image": "https://raw.githubusercontent.com/weave-os/router/HEAD/docs/router-banner.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/weave-os/router",
+        "homepage": "https://weaveos.com/products/router",
+        "license": "Apache-2.0",
+        "created_at": "2026-04-27T17:56:27Z",
+        "open_issues": 527,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/174961884?v=4",
+        "description_zh": "用於 agentic systems 的模型路由器。在 <50ms 內將每個 prompt 路由至正確的模型。只需更改 endpoint 即可降低 40-70% 的成本。",
+        "intro_zh": "Weave Router 是一個為每個 API request 選擇模型的 proxy。它支援 Anthropic、OpenAI 與 Gemini APIs，因此您可以將其用於 coding tools 或您自己的應用程式。您可以使用 hosted router，或使用您自己的 provider keys 自行運行。為了獲得最佳體驗，請使用由 Weave 託管的 managed router。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change."
+      },
+      "summary_date": "2026-12-12",
+      "last": {
+        "description": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change.",
+        "language": "Go",
+        "stars": 6022,
+        "url": "https://github.com/weave-os/router"
+      }
+    },
+    "PathOfBuildingCommunity/PathOfBuilding-PoE2": {
+      "first_seen": "2026-12-12",
+      "dates": [
+        "2026-12-12"
+      ],
+      "summary": {
+        "intro": "",
+        "features": [
+          "Comprehensive offence + defence calculations: Calculate your skill DPS, damage over time, life/mana/ES totals and much more!",
+          "Passive skill tree planner: Support for jewels including most radius/conversion and timeless jewels Features alternate path tracing (mouse o…",
+          "Skill planner: Add any number of main or supporting skills to your build Supporting skills (auras, curses, buffs) can be toggled on and off…",
+          "Item planner: Add items from in game by copying and pasting them straight into the program!",
+          "Other features: You can import passive tree, items, and skills from existing characters Share builds with other users by generating a share…"
+        ],
+        "categories": [],
+        "kind": "",
+        "topics": [],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+        "homepage": "",
+        "license": "NOASSERTION",
+        "created_at": "2024-12-02T13:05:35Z",
+        "open_issues": 224,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/60926656?v=4",
+        "description_zh": "",
+        "intro_zh": "",
+        "features_zh": [
+          "全面的攻防計算：計算你的技能 DPS、持續傷害（damage over time）、生命/魔力/ES 總量等等！",
+          "天賦樹規劃器：支援珠寶（jewels），包括大多數的範圍/轉換類珠寶與 timeless jewels。具備替代路徑追蹤功能（滑鼠左鍵...",
+          "技能規劃器：可以為你的配置（build）添加任意數量的主要或輔助技能。輔助技能（光環、詛咒、增益效果）可以切換開啟或關閉...",
+          "物品規劃器：直接將遊戲中的物品複製並貼上到程式中即可添加！",
+          "其他功能：你可以從現有角色匯入天賦樹、物品與技能。透過產生分享...與其他使用者分享配置（builds）"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": ""
+      },
+      "summary_date": "2026-12-12",
+      "last": {
+        "description": "",
+        "language": "Lua",
+        "stars": 2095,
+        "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"
+      }
+    },
+    "xtool-org/xtool": {
+      "first_seen": "2026-12-12",
+      "dates": [
+        "2026-12-12"
+      ],
+      "summary": {
+        "intro": "Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, and macOS.",
+        "features": [],
+        "categories": [
+          "行動開發",
+          "系統 / 底層"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "ios",
+          "linux",
+          "swift",
+          "swift-package-manager",
+          "windows",
+          "xcode"
+        ],
+        "image": "https://raw.githubusercontent.com/xtool-org/xtool/HEAD/Documentation/xtool.docc/Resources/Cover.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/xtool-org/xtool",
+        "homepage": "https://xtool.sh",
+        "license": "MIT",
+        "created_at": "2024-11-17T08:18:44Z",
+        "open_issues": 142,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/210473630?v=4",
+        "description_zh": "跨平台的 Xcode 替代方案。可在 Linux、Windows、macOS 上使用 SwiftPM 建置並部署 iOS App。",
+        "intro_zh": "跨平台的 Xcode 替代方案。可在 Linux、Windows 與 macOS 上使用 SwiftPM 建置並部署 iOS App。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, macOS."
+      },
+      "summary_date": "2026-12-12",
+      "last": {
+        "description": "Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, macOS.",
+        "language": "Swift",
+        "stars": 17476,
+        "url": "https://github.com/xtool-org/xtool"
       }
     }
   }
