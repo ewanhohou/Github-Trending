@@ -8061,7 +8061,7 @@
         "2026-12-09"
       ],
       "summary": {
-        "intro": "OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, and Angular, and React additionally ships built-in component libraries and ready-to-use chat interfaces.",
+        "intro": "OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, Angular, SwiftUI, and Jetpack Compose, and @openuidev/channels renders the same output as native, interactive messages in Sla…",
         "features": [
           "Streaming output - Emit UI incrementally as tokens arrive.",
           "Token efficiency - Up to 67% fewer tokens than equivalent JSON (see benchmarks ).",
@@ -8084,16 +8084,16 @@
           "langchain",
           "llm"
         ],
-        "image": "https://raw.githubusercontent.com/thesysdev/openui/HEAD/assets/banner.png",
+        "image": "https://raw.githubusercontent.com/thesysdev/openui/HEAD/assets/burn-the-chat-strip.png",
         "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/thesysdev/openui",
         "homepage": "https://www.openui.com",
         "license": "MIT",
         "created_at": "2024-12-02T10:40:06Z",
-        "open_issues": 225,
+        "open_issues": 256,
         "owner_avatar": "https://avatars.githubusercontent.com/u/155424887?v=4",
         "description_zh": "Generative UI 的開放標準",
-        "intro_zh": "OpenUI 是一個全端、與框架無關（framework-agnostic）的 Generative UI 框架，圍繞著一種精簡且串流優先（streaming-first）的語言所建構。其與框架無關的核心為 React、Vue、Svelte 與 Angular 的第一方執行階段（runtimes）提供動力，此外 React 還附帶了內建的組件庫與即開即用的聊天介面。",
+        "intro_zh": "OpenUI 是一個全端、與框架無關（framework-agnostic）的 Generative UI 框架，圍繞著一種精簡且以串流優先（streaming-first）的語言所構建。其與框架無關的核心為 React、Vue、Svelte、Angular、SwiftUI 與 Jetpack Compose 的第一方執行階段（runtimes）提供動力，而 @openuidev/channels 則能渲染出與 Slack 中原生互動式訊息相同的輸出...",
         "features_zh": [
           "串流輸出 - 隨著 token 到達，增量地發送 UI。",
           "Token 效率 - 比起等效的 JSON，可減少高達 67% 的 token（參閱 benchmarks ）。",
@@ -8104,11 +8104,11 @@
         "translation_version": 2,
         "description_src": "The Open Standard for Generative UI"
       },
-      "summary_date": "2026-12-05",
+      "summary_date": "2026-12-13",
       "last": {
         "description": "The Open Standard for Generative UI",
         "language": "TypeScript",
-        "stars": 21535,
+        "stars": 23127,
         "url": "https://github.com/thesysdev/openui"
       }
     },
@@ -8120,9 +8120,11 @@
         "2026-12-09"
       ],
       "summary": {
-        "intro": "A Desktop App for everyday work. A Harness SDK to power your AI ideas.",
+        "intro": "A Desktop App for everyday work. OpenWorker agent harness SDK to power your AI ideas.",
         "features": [],
-        "categories": [],
+        "categories": [
+          "AI Agent"
+        ],
         "kind": "函式庫 / SDK",
         "topics": [],
         "image": "https://raw.githubusercontent.com/andrewyng/openworker/HEAD/docs/assets/how-it-works.png",
@@ -8131,20 +8133,20 @@
         "homepage": "http://openworker.com",
         "license": "MIT",
         "created_at": "2026-07-20T01:52:32Z",
-        "open_issues": 459,
+        "open_issues": 504,
         "owner_avatar": "https://avatars.githubusercontent.com/u/3710007?v=4",
         "description_zh": "",
-        "intro_zh": "用於日常工作的桌面應用程式。一個用來實現您 AI 構想的 Harness SDK。",
+        "intro_zh": "一款用於日常工作的桌面應用程式。使用 OpenWorker agent harness SDK 來實現您的 AI 構想。",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": ""
       },
-      "summary_date": "2026-12-05",
+      "summary_date": "2026-12-13",
       "last": {
         "description": "",
         "language": "Python",
-        "stars": 22174,
+        "stars": 23336,
         "url": "https://github.com/andrewyng/openworker"
       }
     },
@@ -8302,7 +8304,7 @@
         "homepage": "https://infisical.com",
         "license": "NOASSERTION",
         "created_at": "2022-08-05T13:50:00Z",
-        "open_issues": 887,
+        "open_issues": 923,
         "owner_avatar": "https://avatars.githubusercontent.com/u/107880645?v=4",
         "description_zh": "Infisical 是一個用於保護 secrets、certificates、access 與 AI Agents 的開源平台。",
         "intro_zh": "開源安全基礎設施平台：在單一平台中管理 secrets、certificates、keys、privileged access 以及 AI agent access。",
@@ -8316,11 +8318,11 @@
         "translation_version": 2,
         "description_src": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents."
       },
-      "summary_date": "2026-12-05",
+      "summary_date": "2026-12-13",
       "last": {
         "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
         "language": "TypeScript",
-        "stars": 33071,
+        "stars": 33887,
         "url": "https://github.com/Infisical/infisical"
       }
     },
@@ -8457,7 +8459,7 @@
         "homepage": "",
         "license": "MIT",
         "created_at": "2026-09-24T16:40:20Z",
-        "open_issues": 2189,
+        "open_issues": 2558,
         "owner_avatar": "https://avatars.githubusercontent.com/u/86886444?v=4",
         "description_zh": "在任何消費級硬體上執行大型 AI 模型：支援 Windows / Linux / Mac 一鍵安裝。Strata 推論引擎支援所有 Intel、AMD、Nvidia 與 Apple 硬體。",
         "intro_zh": "免費、開源，且由您自行執行。在您的桌機上或搭配您喜愛的開發工具使用 Strata。無需帳號。",
@@ -8466,11 +8468,11 @@
         "translation_version": 2,
         "description_src": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware."
       },
-      "summary_date": "2026-12-06",
+      "summary_date": "2026-12-13",
       "last": {
         "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
         "language": "C++",
-        "stars": 56188,
+        "stars": 61603,
         "url": "https://github.com/Niko1221/Strata"
       }
     },
@@ -8711,27 +8713,27 @@
         "homepage": "https://orca.dev",
         "license": "MIT",
         "created_at": "2026-03-17T03:28:57Z",
-        "open_issues": 11105,
+        "open_issues": 12502,
         "owner_avatar": "https://avatars.githubusercontent.com/u/127256420?v=4",
-        "description_zh": "Orca 讓您可以使用自己的訂閱（例如 Claude Code、Grok、Agy、Codex）來運行一組機器人團隊。支援桌面版、行動版與遠端執行環境（remote runtime）。",
-        "intro_zh": "開源。Bring your own everything：使用您的 Claude Code 或 Codex、您的本地或遠端機器、您的工具。可以透過 Slack 或手機進行詢問。當它需要您時，只需切換一個分頁即可。",
+        "description_zh": "Orca 讓你使用自己的訂閱（例如 Claude Code、Grok、Agy、Codex）來運行一組機器人。支援桌面版、行動版與遠端執行環境（remote runtime）。",
+        "intro_zh": "開源。Bring your own everything：使用你的 Claude Code 或 Codex、你的本地或遠端機器、你的工具。可以透過 Slack 或手機進行詢問。當它需要你時，只需切換一個分頁即可。",
         "features_zh": [
-          "Bot Schedules & Triggers：在每個工作日的 9 點運行機器人，或者在 pull request 開啟、check 失敗或 webhook 觸發時運行。",
-          "Markdown 格式的 Bot Memory：機器人的靈魂與記憶是您可以讀取並編輯的純 Markdown 檔案（SOUL.md、MEMORY.md）。",
+          "Bot Schedules & Triggers：在每個工作日的 9 點執行機器人，或者在 pull request 開啟、check 失敗或 webhook 觸發時執行。",
+          "Markdown 格式的 Bot Memory：機器人的靈魂與記憶是你可以讀取並編輯的純 Markdown 檔案（SOUL.md、MEMORY.md）。",
           "將檔案拖曳至 Agents：從 explorer 拖曳檔案，或從桌面拖曳圖片，直接放入 agent 的 prompt 中。",
-          "Jump Anywhere：一個快捷鍵即可跳轉到任何 repo 與 host 上的任何 workspace 或分頁。",
+          "Jump Anywhere：一個快捷鍵即可跳轉到任何 repo 與 host 中的任何 workspace 或分頁。",
           "Rich Previews：直接在 workspace 中開啟圖片、PDF 與 Markdown，並緊鄰產生這些內容的 agent。",
-          "Mobile Emulator：在 agent 旁邊運行 iOS Simulator 或 Android emulator，讓它能自行點擊、輸入並檢查自己的工作成果。"
+          "Mobile Emulator：在 agent 旁邊執行 iOS Simulator 或 Android emulator，讓它能自行點擊、輸入並檢查自己的工作成果。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
       },
-      "summary_date": "2026-12-06",
+      "summary_date": "2026-12-13",
       "last": {
         "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
         "language": "TypeScript",
-        "stars": 158283,
+        "stars": 177761,
         "url": "https://github.com/stablyai/orca"
       }
     },
@@ -8836,7 +8838,7 @@
       "last": {
         "description": "Local inference engine optimized for NVIDIA Blackwell",
         "language": "C++",
-        "stars": 4589,
+        "stars": 6451,
         "url": "https://github.com/jesdga95/basalt"
       }
     },
@@ -8930,7 +8932,7 @@
       "last": {
         "description": "Autonomous Hacking Agent for Red Team",
         "language": "Python",
-        "stars": 9941,
+        "stars": 11283,
         "url": "https://github.com/BitterSecurity/Decepticon"
       }
     },
@@ -8983,7 +8985,7 @@
       "last": {
         "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
         "language": "Rust",
-        "stars": 16454,
+        "stars": 18407,
         "url": "https://github.com/magnitudedev/magnitude"
       }
     },
@@ -9793,7 +9795,7 @@
       "last": {
         "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
         "language": "JavaScript",
-        "stars": 37904,
+        "stars": 37915,
         "url": "https://github.com/mksglu/context-mode"
       }
     },
@@ -9917,7 +9919,7 @@
       "last": {
         "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
         "language": "Python",
-        "stars": 23904,
+        "stars": 23910,
         "url": "https://github.com/langbot-app/LangBot"
       }
     },
