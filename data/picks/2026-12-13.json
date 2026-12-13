@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-13",
+  "full_name": "mksglu/context-mode",
+  "reason": "透過在地端過濾工具輸出，大幅節省 Coding Agent 的 Context…",
+  "repo": {
+    "full_name": "mksglu/context-mode",
+    "url": "https://github.com/mksglu/context-mode",
+    "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+    "description_zh": "免費的在地端 plugin，能將工具輸出排除在你的 coding agent 的 context window 之外。具備 Sandbox 與 SQLite FTS5 搜尋功能，可減少 99% 的 context 位元組。支援 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 以及另外 4 個 agent。零 telemetry。",
+    "language": "JavaScript",
+    "stars": 37904,
+    "stars_period": 1274,
+    "forks": 2759,
+    "license": "NOASSERTION",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "資料庫 / 資料工程"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/6067714?v=4",
+    "homepage": "https://contextmode.ai",
+    "image": "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/hero-light.png",
+    "rank": 1
+  },
+  "card": {
+    "hook": "Coding Agent 太吃 Context 怎麼辦？",
+    "tagline": "在地端過濾工具輸出，幫你的 AI 節省 99% 的 Context 消耗。",
+    "points": [
+      {
+        "icon": "🛡️",
+        "title": "隱私零外洩",
+        "text": "所有數據留在本地，完全沒有 Telemetry。"
+      },
+      {
+        "icon": "⚡",
+        "title": "極速搜尋",
+        "text": "用 SQLite FTS5 快速索引，節省大量 Token。"
+      },
+      {
+        "icon": "🔌",
+        "title": "多工具支援",
+        "text": "支援 Claude Code、Copilot CLI 等 11 種 Agent。"
+      }
+    ],
+    "audience": "開發 AI Agent 的工程師",
+    "image_prompt": "A high-tech vacuum cleaner sucking up massive clouds of digital data particles, leaving only a tiny, glowing golden spark. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#CodingAgent",
+    "#ContextWindow",
+    "#SQLiteFTS5",
+    "#LLM開發",
+    "#AI自動化"
+  ],
+  "image": "picks/2026-12-13.jpg"
+}

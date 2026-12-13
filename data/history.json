@@ -756,7 +756,8 @@
       "dates": [
         "2026-11-07",
         "2026-11-08",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "A coding-agent skill that turns your agent into a security auditor. It audits a whole codebase, reviews each change in CI against the result of that audit, and can go deeper with a six-phase workflow of isolated agents that reproduces findings in a sandbox.",
@@ -794,7 +795,7 @@
       "last": {
         "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
         "language": "JavaScript",
-        "stars": 85209,
+        "stars": 86299,
         "url": "https://github.com/cloudflare/security-audit-skill"
       }
     },
@@ -1280,7 +1281,8 @@
         "2026-10-30",
         "2026-10-31",
         "2026-11-02",
-        "2026-11-13"
+        "2026-11-13",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "A modular, self-hostable workspace for AI coworkers. Choose your models. Bring your agents. Own your infrastructure.",
@@ -1288,7 +1290,7 @@
           "A computer per person : the supervisor gives each person their own container, with a folder and browser profile for each of their Bots.",
           "A shell, not just a browser : a Bot can run a command in its workspace, install what it needs, and process a file it saved.",
           "The gateway is the only way in : it resolves the target from a server-held snapshot, evaluates the policy, writes the audit row, and only th…",
-          "CEL policy, fail closed : rules can inspect tool.name , intent , bot.id , actor.id , page.url , page.host , element.* , key , command , file…",
+          "Cedar policy, fail closed : rules are Cedar policies, checked against OpenBot's schema when they are saved, and can inspect tool.name , inte…",
           "Watch what it is doing : the screen shows what a Bot is looking at, and the Activity list under it shows what it ran, read and saved in this…",
           "Take the wheel : a Bot that hits a login wall or a 2FA prompt asks for help."
         ],
@@ -1310,30 +1312,30 @@
         "image": "https://raw.githubusercontent.com/CopilotKit/OpenBot/HEAD/docs/assets/openbot-stack-light.svg",
         "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/CopilotKit/OpenBot",
-        "homepage": "open.bot",
+        "homepage": "https://open.bot",
         "license": "MIT",
         "created_at": "2026-08-17T00:44:59Z",
-        "open_issues": 92,
+        "open_issues": 369,
         "owner_avatar": "https://avatars.githubusercontent.com/u/131273140?v=4",
-        "description_zh": "開源 AI 同事，每位同事都擁有專屬的電腦：包含瀏覽器、檔案與工具，且所有動作皆在發生前決定並在發生後記錄。支援任何 AG-UI agent。",
-        "intro_zh": "一個模組化、可自我託管的 AI 同事工作空間。選擇您的模型。帶入您的 agents。掌控您的基礎設施。",
+        "description_zh": "開源且可自行託管的封閉式 AI Bot 替代方案。具備生產就緒、完全可自定義的特性，並能接入任何技術棧：任何 Agent、任何模型、任何工具。",
+        "intro_zh": "模組化、可自行託管的 AI 同事工作空間。選擇您的模型。帶入您的 Agent。掌控您的基礎設施。",
         "features_zh": [
           "每人一台電腦：管理者為每個人分配專屬的 container，並為其每個 Bot 提供獨立的資料夾與瀏覽器設定檔。",
-          "不僅僅是瀏覽器，更是 shell：Bot 可以在其工作空間中執行指令、安裝所需套件，並處理其儲存的檔案。",
-          "Gateway 是唯一的入口：它從伺服器持有的 snapshot 中解析目標、評估 policy、寫入稽核紀錄，然後才……",
-          "CEL policy，預設拒絕 (fail closed)：規則可以檢查 tool.name、intent、bot.id、actor.id、page.url、page.host、element.*、key、command、file…",
-          "監控其行為：螢幕會顯示 Bot 正在查看的內容，下方的 Activity 列表則顯示其在此期間執行、讀取與儲存的內容。",
+          "不僅僅是瀏覽器，更是一個 shell：Bot 可以在其工作空間中執行指令、安裝所需套件，並處理其儲存的檔案。",
+          "Gateway 是唯一的進入方式：它從伺服器持有的 snapshot 中解析目標、評估 policy、寫入稽核紀錄，然後才...",
+          "Cedar policy，預設拒絕 (fail closed)：規則皆為 Cedar policies，在儲存時會根據 OpenBot 的 schema 進行檢查，並能檢查 tool.name、inte...",
+          "監控其行為：螢幕會顯示 Bot 正在查看的內容，下方的 Activity 列表則顯示其在此...中所執行、讀取與儲存的內容。",
           "接管控制權：當 Bot 遇到登入牆或 2FA 驗證提示時，會請求協助。"
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "Open-source AI coworkers that each get a computer of their own: a browser, files and tools, with every action decided before it happens and recorded after. Bring any AG-UI agent."
+        "description_src": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool."
       },
-      "summary_date": "2026-11-13",
+      "summary_date": "2026-12-13",
       "last": {
-        "description": "Open-source AI coworkers that each get a computer of their own: a browser, files and tools, with every action decided before it happens and recorded after. Bring any AG-UI agent.",
+        "description": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
         "language": "TypeScript",
-        "stars": 11847,
+        "stars": 15527,
         "url": "https://github.com/CopilotKit/OpenBot"
       }
     },
@@ -9736,7 +9738,8 @@
       "dates": [
         "2026-12-10",
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.",
@@ -9790,7 +9793,7 @@
       "last": {
         "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
         "language": "JavaScript",
-        "stars": 36803,
+        "stars": 37904,
         "url": "https://github.com/mksglu/context-mode"
       }
     },
@@ -9859,7 +9862,8 @@
       "dates": [
         "2026-12-10",
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "LangBot is an open-source, production-grade platform for building AI-powered instant messaging bots. It connects Large Language Models (LLMs) to any chat platform, enabling you to create intelligent agents that can converse, execute tasks, and integrate with your existing workflows.",
@@ -9895,25 +9899,25 @@
         "created_at": "2022-12-07T08:48:02Z",
         "open_issues": 74,
         "owner_avatar": "https://avatars.githubusercontent.com/u/189527454?v=4",
-        "description_zh": "在您的聊天中工作的 AI agents — 讓 AI 在對話中幹活 / Workflow、Agent、知識庫編排、外掛系統 / Discord / Slack / LINE / Telegram / WeChat (企業微信, 企微智能機器人, 公眾號) / 飛書 / 釘釘 / QQ / Matrix bots，例如：整合 ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
-        "intro_zh": "LangBot 是一個開源、生產等級的平台，用於構建 AI 驅動的即時通訊機器人。它將大型語言模型 (LLMs) 連接到任何聊天平台，讓您能夠建立可以對話、執行任務並與您現有工作流整合的智慧型 agents。",
+        "description_zh": "在您的聊天中工作的 AI agents - 讓 AI 在對話中幹活 / Workflow、Agent、知識庫編排、外掛系統 / Bots for Discord / Slack / LINE / Telegram / WeChat(企業微信, 企微智能機器人, 公眾號) / 飛書 / 釘釘 / QQ / WhatsApp / Matrix 例如：整合 ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+        "intro_zh": "LangBot 是一個開源、生產等級的平台，用於構建 AI 驅動的即時通訊機器人。它將大型語言模型 (LLMs) 連接到任何聊天平台，讓您能夠建立可以對話、執行任務並與您現有 workflow 整合的智慧 agents。",
         "features_zh": [
-          "AI 對話與 Agents — 多輪對話、tool calling、多模態支援、串流輸出。",
-          "Workflows (Beta) — 在視覺化畫布上安排固定步驟：從訊息、指令、排程、平台事件或 webhook 開始，然後進行分類...",
-          "通用 IM 平台支援 — 一套程式碼支援 Discord, Telegram, Slack, LINE, QQ, WeChat, WeCom, Lark, DingTalk, KOOK。",
+          "AI Conversations & Agents — 多輪對話、tool calling、多模態支援、串流輸出。",
+          "Workflows (Beta) — 在視覺化畫布上安排固定步驟：從訊息、指令、排程、平台事件或 webhook 開始，然後進行分類…",
+          "通用 IM Platform 支援 — 一套程式碼支援 Discord, Telegram, Slack, LINE, QQ, WeChat, WeCom, Lark, DingTalk, KOOK。",
           "生產就緒 — 存取控制、速率限制 (rate limiting)、敏感詞過濾、全面監控以及異常處理。",
-          "外掛生態系統 — 數百種外掛、事件驅動架構、組件擴充以及 MCP protocol 支援。",
+          "Plugin 生態系統 — 數百種外掛、事件驅動架構、組件擴充以及 MCP protocol 支援。",
           "Web 管理面板 — 透過直觀的瀏覽器介面來配置、管理與監控您的機器人。無需編輯 YAML。"
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica"
+        "description_src": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica"
       },
       "summary_date": "2026-12-10",
       "last": {
-        "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+        "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
         "language": "Python",
-        "stars": 23032,
+        "stars": 23904,
         "url": "https://github.com/langbot-app/LangBot"
       }
     },
@@ -10055,7 +10059,8 @@
     "NousResearch/hermes-agent": {
       "first_seen": "2026-12-11",
       "dates": [
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "The self-improving AI agent built by Nous Research . It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.",
@@ -10100,7 +10105,7 @@
       "last": {
         "description": "The agent that grows with you",
         "language": "Python",
-        "stars": 270215,
+        "stars": 271133,
         "url": "https://github.com/NousResearch/hermes-agent"
       }
     },
@@ -10108,7 +10113,8 @@
       "first_seen": "2026-12-11",
       "dates": [
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "GPUI is a GPU-accelerated UI framework for Rust from the creators of Zed and Delta . It runs natively on macOS, Windows, Linux, and in the browser via WebAssembly (with experimental iOS support), and is free and open source under Apache-2.0.",
@@ -10158,7 +10164,7 @@
       "last": {
         "description": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
         "language": "Rust",
-        "stars": 5396,
+        "stars": 6005,
         "url": "https://github.com/zed-industries/gpui"
       }
     },
@@ -10166,7 +10172,8 @@
       "first_seen": "2026-12-11",
       "dates": [
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "The World Monitor name and wordmark identify the official site at www.worldmonitor.app , so please don't present a fork as the official site.",
@@ -10220,7 +10227,7 @@
       "last": {
         "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
         "language": "TypeScript",
-        "stars": 92924,
+        "stars": 93528,
         "url": "https://github.com/koala73/worldmonitor"
       }
     },
@@ -10370,7 +10377,8 @@
     "DietrichGebert/ponytail": {
       "first_seen": "2026-12-12",
       "dates": [
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "Ponytail 5: rebuilt from the ground up. -53% code · -41% time · -26% cost · -45% tokens And yet: 98% of risky logic ships with a test. Without Ponytail: 68%. Benchmarked in Claude Code, the same agent with and without the skill: 39 tasks including a real FastAPI + React repo, Opus 5.5, 5 runs each. Details .",
@@ -10410,14 +10418,15 @@
       "last": {
         "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
         "language": "JavaScript",
-        "stars": 209387,
+        "stars": 210606,
         "url": "https://github.com/DietrichGebert/ponytail"
       }
     },
     "weave-os/router": {
       "first_seen": "2026-12-12",
       "dates": [
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "Weave Router is a proxy that selects a model for each API request. It works with Anthropic, OpenAI, and Gemini APIs, so you can use it with coding tools or your own application. You can use the hosted router or run it yourself with your own provider keys. For the best experience, use the managed router hosted by Weave.",
@@ -10455,14 +10464,15 @@
       "last": {
         "description": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change.",
         "language": "Go",
-        "stars": 6022,
+        "stars": 6296,
         "url": "https://github.com/weave-os/router"
       }
     },
     "PathOfBuildingCommunity/PathOfBuilding-PoE2": {
       "first_seen": "2026-12-12",
       "dates": [
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
       "summary": {
         "intro": "",
@@ -10501,7 +10511,7 @@
       "last": {
         "description": "",
         "language": "Lua",
-        "stars": 2095,
+        "stars": 2194,
         "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"
       }
     },
@@ -10547,6 +10557,115 @@
         "language": "Swift",
         "stars": 17476,
         "url": "https://github.com/xtool-org/xtool"
+      }
+    },
+    "BaaRai/ARTEX": {
+      "first_seen": "2026-12-13",
+      "dates": [
+        "2026-12-13"
+      ],
+      "summary": {
+        "intro": "Autonomous penetration testing that keeps its receipts.",
+        "features": [
+          "It explores, it doesn't chat. Goal decomposition, intent dispatch, worker execution and write-back form a closed loop that keeps advancing u…",
+          "Two graphs, one audit trail. The shared asset graph says what exists ; the per-task exploration graph says what was tried, what it produced,…",
+          "Findings with evidence. A recording MITM proxy and a browser extension capture real traffic; findings, evidence quotes and retests are tied…",
+          "Autonomy with brakes. Human-in-the-loop approvals, argv-prefix rules, scope/deny gates, token and turn budgets, a target noise governor, and…",
+          "Self-hosted and model-agnostic. One Go binary with the Next.js UI embedded, PostgreSQL, your own Anthropic/OpenAI-compatible endpoint, or a…"
+        ],
+        "categories": [
+          "資訊安全",
+          "AI Agent",
+          "資料庫 / 資料工程"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "ai",
+          "ai-agents",
+          "artex",
+          "autonomous-agents",
+          "bug-bounty",
+          "docker",
+          "golang",
+          "linux"
+        ],
+        "image": "https://raw.githubusercontent.com/BaaRai/ARTEX/HEAD/screenshots/tasks.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/BaaRai/ARTEX",
+        "homepage": "",
+        "license": "AGPL-3.0",
+        "created_at": "2026-10-08T21:14:39Z",
+        "open_issues": 182,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/130491490?v=4",
+        "description_zh": "ARTEX：AI 自主滲透測試系統。可自行託管、模型無關、具備證據支持的發現結果。由社群延續 Autumn-27/ARTEX，採用 AGPL-3.0 授權。",
+        "intro_zh": "提供完整憑證紀錄的自主滲透測試。",
+        "features_zh": [
+          "它是進行探索，而非聊天。目標分解、意圖派遣、Worker 執行與回寫形成了一個不斷推進的閉環……",
+          "兩個圖表，一個稽核軌跡。共享資產圖（shared asset graph）說明現有的內容；單一任務探索圖（per-task exploration graph）說明嘗試過什麼、產出了什麼……",
+          "附帶證據的發現結果。透過錄製 MITM proxy 與瀏覽器擴充功能來擷取真實流量；發現結果、證據引述與重新測試皆相互關聯……",
+          "具備煞車機制的自主性。包含人機協作（Human-in-the-loop）審核、argv-prefix 規則、範圍/拒絕閘門（scope/deny gates）、Token 與回合預算、目標雜訊控制器，以及……",
+          "可自行託管且模型無關。單一 Go binary 內建 Next.js UI，支援 PostgreSQL、您自有的 Anthropic/OpenAI 相容端點，或是一個……"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0."
+      },
+      "summary_date": "2026-12-13",
+      "last": {
+        "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+        "language": "Go",
+        "stars": 39209,
+        "url": "https://github.com/BaaRai/ARTEX"
+      }
+    },
+    "twobirdsfly/Hentai-Park": {
+      "first_seen": "2026-12-13",
+      "dates": [
+        "2026-12-13"
+      ],
+      "summary": {
+        "intro": "汇聚本子、里番、JAV、写真、视频、小说与游戏，跨站检索与内容管理贯穿阅读、观看和收藏。",
+        "features": [
+          "Android 手机、Android 平板 ：均可安装 Android 7.0+ APK，多数设备选 arm64-v8a 。平板的大屏布局与交互仍在验证中。",
+          "iPhone、iPad ：iOS 或 iPadOS 15 及以上可试用，IPA 需签名后安装。",
+          "Windows ：按设备选择 x64 或 ARM64 安装程序或便携 ZIP。",
+          "macOS ：原生客户端仍在开发，当前发布页暂无 macOS 安装包。",
+          "Web ：可 自行部署 供一人使用，远程访问需要 HTTPS 和实例凭据。各端之间没有自动同步。"
+        ],
+        "categories": [
+          "資訊安全",
+          "學習資源 / 清單",
+          "遊戲 / 圖形"
+        ],
+        "kind": "應用程式",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/HEAD/docs/images/banner.svg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/twobirdsfly/Hentai-Park",
+        "homepage": "",
+        "license": "AGPL-3.0",
+        "created_at": "2026-10-11T04:00:54Z",
+        "open_issues": 32,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/96719161?v=4",
+        "description_zh": "跨平台成人內容聚合用戶端：圖集、影片、音聲、小說與遊戲資源，支援聚合搜尋、排行榜、閱讀播放、訂閱追更、離線下載與隱私保護 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+        "intro_zh": "匯集本子、里番、JAV、寫真、影片、小說與遊戲，跨站檢索與內容管理貫穿閱讀、觀看和收藏。",
+        "features_zh": [
+          "Android 手機、Android 平板：均可安裝 Android 7.0+ APK，多數裝置選擇 arm64-v8a 。平板的大螢幕佈局與互動仍在驗證中。",
+          "iPhone、iPad：iOS 或 iPadOS 15 及以上可試用，IPA 需簽名後安裝。",
+          "Windows：按裝置選擇 x64 或 ARM64 安裝程式或便攜 ZIP。",
+          "macOS：原生用戶端仍在開發中，目前發佈頁暫無 macOS 安裝包。",
+          "Web：可自行部署供一人使用，遠端存取需要 HTTPS 和實例憑證。各端之間沒有自動同步。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls"
+      },
+      "summary_date": "2026-12-13",
+      "last": {
+        "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+        "language": "TypeScript",
+        "stars": 9812,
+        "url": "https://github.com/twobirdsfly/Hentai-Park"
       }
     }
   }
