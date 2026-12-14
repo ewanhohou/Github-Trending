@@ -85,22 +85,24 @@ const subrequests = calls.length;
 assert.ok(subrequests < 45, `用了 ${subrequests} 個請求`);
 console.log(`carousel ok (${subrequests} requests)`);
 
-// 2. 里程碑：那天精選發過就引用，純文字；IG 用 image 那張
-store.set("post:2026-11-03", JSON.stringify({ postId: "orig3", replied: true }));
+// 2. 里程碑：一律發圖（引用的純文字貼文觸及太低），那天精選發過的話，留言附上它的連結
+store.set("post:2026-11-03", JSON.stringify({ postId: "orig3", replied: true, permalink: "https://threads.com/p/orig3" }));
 calls = [];
 await press("post:2026-12-01-stars", "🎉 破 1 萬星");
 await tick();
 let t = posts("graph.threads.com");
-assert.deepEqual([t[0].media_type, t[0].quote_post_id, t[0].text], ["TEXT", "orig3", "🎉 破 1 萬星\n\n👇 當時的介紹"]);
-assert.equal(t[1].text, "🔗 留言區連結：https://github.com/o/r");
+assert.deepEqual([t[0].media_type, t[0].quote_post_id, t[0].image_url, t[0].text],
+  ["IMAGE", undefined, "https://pages.example/picks/2026-11-03.jpg", "🎉 破 1 萬星"]);
+assert.equal(t[1].text, "🔗 留言區連結：https://github.com/o/r\n👇 當時的介紹：https://threads.com/p/orig3");
 assert.equal(posts("graph.facebook.com")[0].image_url, "https://pages.example/picks/2026-11-03.jpg");
-// 那天精選沒透過按鈕發過：照一般圖片貼文
+// 那天精選沒透過按鈕發過：留言只有 repo 連結
 calls = [];
 await press("post:2026-12-02-stars", "🎉 破 5 萬星");
 await tick();
 t = posts("graph.threads.com");
-assert.deepEqual([t[0].media_type, t[0].quote_post_id, t[0].image_url], ["IMAGE", undefined, "https://pages.example/picks/2026-11-09.jpg"]);
-console.log("milestone quote ok");
+assert.deepEqual([t[0].media_type, t[0].image_url], ["IMAGE", "https://pages.example/picks/2026-11-09.jpg"]);
+assert.equal(t[1].text, "🔗 留言區連結：https://github.com/o/s");
+console.log("milestone image + original link ok");
 
 // 3. 排程：同一天第二篇跟第一篇隔至少 3 小時
 store.set("history", JSON.stringify({ posts: [] }));
@@ -113,6 +115,14 @@ const schedule = JSON.parse(store.get("schedule"));
 const gap = Math.abs(schedule["2026-12-03"].at - schedule["2026-12-03-model"].at);
 assert.ok(gap >= 3 * 3600 * 1000, `只隔了 ${gap / 3600000} 小時`);
 console.log("schedule gap ok");
+
+// 3b. 一天最多兩篇：台北同一天已經發了一篇、排了一篇，第三篇排到隔天
+store.set("history", JSON.stringify({ posts: [{ id: "h1", at: Date.parse("2026-12-03T07:00:00+08:00"), metrics: { views: 1 } }] }));
+store.set("schedule", JSON.stringify({ "2026-12-03": { at: Date.parse("2026-12-03T15:00:00+08:00"), text: "x", chatId: 42, messageId: 7 } }));
+await press("later:2026-12-03-stars", "里程碑");
+const third = JSON.parse(store.get("schedule"))["2026-12-03-stars"].at;
+assert.equal(new Date(third + 8 * 3600000).toISOString().slice(0, 10), "2026-12-04");
+console.log("two posts per day ok");
 
 // 4. 準時觸發 GitHub 日報：08:30 那次觸發一次，同一天不重複；週日 09:00 觸發週報
 env.GH_DISPATCH_TOKEN = "ghp"; env.GITHUB_REPO = "o/r";

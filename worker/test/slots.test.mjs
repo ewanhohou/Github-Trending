@@ -29,13 +29,13 @@ const stats = sent.at(-1).text;
 assert.match(stats, /13 篇/);
 assert.match(stats, /12 點（雪梨 15 點）：👀 450/);
 assert.match(stats, /排在 今天 12:00.*12 點發的觀看中位數最高/);
-// 13 posts -> 13 % 4 = 1, no explore. Make 15 -> explore
+// 13 posts -> 13 % 8 = 5, no explore. Make 15 -> explore
 posts.push({ ...posts[0], id: "y1" }, { ...posts[0], id: "y2" });
 store.set("history", JSON.stringify({ posts }));
 await command("/stats@ottobot");
 const ex = sent.at(-1).text;
 console.log(ex.split("\n").at(-1));
-assert.match(ex, /試試資料比較少的時段：(20|18|13|17|21|22|8) 點目前只有 0 篇資料/);
-// 20 點 Taipei = 23 Sydney allowed with 8-24
-assert.match(ex, /今天 20:00/);
+assert.match(ex, /試試資料比較少的時段：(14|15|16|17|18|20|21) 點目前只有 0 篇資料/);
+// 只在 14～21 點探索，最少資料的是 14 點（雪梨 17 點）
+assert.match(ex, /今天 14:00/);
 console.log("ALL OK");

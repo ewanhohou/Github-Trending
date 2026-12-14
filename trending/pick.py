@@ -24,11 +24,28 @@ PICKS_DOCS = config.DOCS_DIR / "picks"
 AI_CATEGORIES = {"AI Agent", "大型語言模型 / LLM", "機器學習 / 深度學習"}
 LOW_NOVELTY_KINDS = {"資源清單", "教學 / 課程"}
 SHORTLIST = 5
+# 大公司或知名團隊的專案、一天暴增上千顆星的專案，觀看數明顯比較高（Anthropic、Google、Amazon、NVIDIA 那幾篇都破萬）。
+# key 是 GitHub 帳號（小寫），value 是貼文裡用的名字；NVIDIA-NeMo 這類子組織用開頭比對
+BIG_ORGS = {
+    "anthropics": "Anthropic", "openai": "OpenAI", "google": "Google", "google-deepmind": "Google DeepMind",
+    "google-research": "Google", "googleapis": "Google", "googlecloudplatform": "Google", "microsoft": "Microsoft",
+    "azure": "Microsoft", "meta": "Meta", "meta-llama": "Meta", "facebookresearch": "Meta", "facebook": "Meta",
+    "nvidia": "NVIDIA", "apple": "Apple", "amazon": "Amazon", "aws": "AWS", "awslabs": "AWS", "amazon-science": "Amazon",
+    "vercel": "Vercel", "vercel-labs": "Vercel", "huggingface": "Hugging Face", "deepseek-ai": "DeepSeek",
+    "qwenlm": "Qwen（阿里巴巴）", "alibaba": "阿里巴巴", "bytedance": "字節跳動", "tencent": "騰訊", "baidu": "百度",
+    "mistralai": "Mistral AI", "xai-org": "xAI", "ibm": "IBM", "salesforce": "Salesforce", "cloudflare": "Cloudflare",
+    "github": "GitHub", "stripe": "Stripe", "netflix": "Netflix", "shopify": "Shopify", "moonshotai": "Moonshot AI",
+    "zai-org": "智譜", "openbmb": "OpenBMB", "stanford-oval": "Stanford", "mit-han-lab": "MIT",
+}
+BIG_ORG_PREFIXES = ("nvidia", "google", "microsoft", "aws", "amazon", "meta-", "facebook", "apple", "anthropic", "openai",
+                    "alibaba", "bytedance", "tencent", "baidu")
+SURGE_STARS = 1000  # 一天上千顆算暴增
 CARD_SIZE = (1080, 1350)  # Threads / IG 直式 4:5
 
 CHOOSE_PROMPT = (
     "你是科技社群的編輯，每天從 GitHub Trending 挑一個最值得推薦的開源專案。"
-    "挑選時依序考慮：1) 跟 AI 有關；2) 新奇：少見的點子、做法或用途，看了會想試試；3) 今天的熱度。"
+    "挑選時依序考慮：1) 跟 AI 有關；2) 話題性：大公司或知名團隊推出的（標了「出品」的），或今天星數暴增的，"
+    "這兩種最容易引起討論，條件差不多時優先選；3) 新奇：少見的點子、做法或用途，看了會想試試。"
     "避免資源清單、教學合集，以及大家早就知道的老牌大專案。"
     "使用者會給你以 [編號] 開頭的候選清單。只輸出 JSON，格式為 "
     '{"pick": 編號, "reason": "一句話推薦理由，30 字以內，台灣繁體中文"}，不要輸出其他文字。'
@@ -149,9 +166,22 @@ def recent_picks(day: date) -> dict[str, str]:
     return picks
 
 
+def big_org(repo: dict) -> str:
+    """大公司或知名團隊的名字，不是的話回傳空字串。"""
+    owner = repo["full_name"].split("/")[0].lower()
+    if owner in BIG_ORGS:
+        return BIG_ORGS[owner]
+    prefix = next((p for p in BIG_ORG_PREFIXES if owner.startswith(p)), None)
+    return BIG_ORGS.get(prefix.rstrip("-"), repo["full_name"].split("/")[0]) if prefix else ""
+
+
 def score(repo: dict, day: date) -> float:
-    """規則分數：熱度為主，AI 與新奇度加分，清單類與老牌大專案扣分。"""
+    """規則分數：熱度為主，AI、大公司、星數暴增與新奇度加分，清單類與老牌大專案扣分。"""
     s = math.log1p(repo.get("stars_period") or 0) * 10
+    if big_org(repo):
+        s += 15
+    if (repo.get("stars_period") or 0) >= SURGE_STARS:
+        s += 10
     if AI_CATEGORIES & set(repo.get("categories", [])):
         s += 15
     if repo.get("first_time"):
@@ -176,6 +206,10 @@ def _candidate_line(n: int, r: dict) -> str:
     desc = r.get("description_zh") or r.get("description") or ""
     intro = r.get("intro_zh") or r.get("intro") or ""
     tags = [f"今日 +{r.get('stars_period') or 0} 星", f"總星數 {r.get('stars', 0)}"]
+    if big_org(r):
+        tags.append(f"{big_org(r)} 出品")
+    if (r.get("stars_period") or 0) >= SURGE_STARS:
+        tags.append("星數暴增")
     if r.get("first_time"):
         tags.append("首次上榜")
     if r.get("is_new_repo"):
@@ -214,6 +248,10 @@ def _repo_brief(r: dict, reason: str) -> str:
         f"分類：{'、'.join(r.get('categories', []))}　語言：{r.get('language') or '未知'}",
         f"星數：{r.get('stars', 0)}，今天新增 {r.get('stars_period') or 0}",
     ]
+    if big_org(r):
+        lines.append(f"出品：{big_org(r)}（大公司或知名團隊，開頭可以點出來）")
+    if (r.get("stars_period") or 0) >= SURGE_STARS:
+        lines.append(f"今天一天暴增 {r['stars_period']} 顆星，開頭可以點出來")
     if r.get("first_time"):
         lines.append("今天第一次上 GitHub Trending")
     if r.get("is_new_repo"):

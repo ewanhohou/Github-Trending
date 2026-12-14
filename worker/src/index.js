@@ -3,7 +3,7 @@
 // 有新留言時送到 Telegram，附上 AI 草擬的回覆，你按「用這個回」或直接回覆那則訊息才會送出。
 // 設定了 INSTAGRAM_TOKEN 的話，發 Threads 時同一張圖也會發到 IG。
 // 除了每日精選，也發每週 Top 5 輪播、AI 模型、星數里程碑（trending/extras.py 產生）：
-// 資料一樣在 PICKS_URL/<id>.json，images 有好幾張就發輪播，quote 是要引用的那天精選，reply 是留言區那句。
+// 資料一樣在 PICKS_URL/<id>.json，images 有好幾張就發輪播，quote 是介紹過它的那天精選（連結放在留言），reply 是留言區那句。
 //
 // /auth            用 Threads 帳號授權（只有 app 的 Threads 測試人員能授權），完成後順便設定 Telegram webhook
 // /auth/callback   授權完成的轉址
@@ -53,13 +53,16 @@ const toTraditional = OpenCC.Converter({ from: "cn", to: "twp" });
 // 還沒有自己的數據時，台北時間的時段偏好順序（台灣 Threads 平日晚上互動最高，中午次之）
 const DEFAULT_HOURS = [21, 20, 22, 19, 18, 12, 17, 16, 13, 15, 14, 11, 10, 23, 9];
 // 每 EXPLORE_EVERY 篇排程就挑一個資料最少的時段試試，不然只會一直發在同一個時段，永遠比不出別的時段好不好
-const EXPLORE_EVERY = 4;
-const EXPLORE_HOURS = [20, 19, 18, 12, 13, 17, 21, 22, 8];
+const EXPLORE_EVERY = 8;
+// 8、12、13 點試過幾次都很差，只在下午到晚上試
+const EXPLORE_HOURS = [14, 15, 16, 17, 18, 19, 20, 21];
 // 剛發的文觀看數還在長，比較時段只算發文超過這麼久的
 const SETTLED_AFTER = 2 * 24 * 3600 * 1000;
 const MIN_GAP = 3 * 3600 * 1000;
-const QUOTE_NOTE = "👇 當時的介紹";
+// 舊的里程碑貼文是引用當天精選、最後一行是這句（IG 補發時要拿掉）。引用的純文字貼文觸及只有附圖的百分之一，現在都改發圖
 const QUOTE_LINE = /\n+👇 當時的介紹$/;
+// 一天最多發幾篇（排程用；「現在發」不受限）。同一天第三篇的觀看只有前兩篇的零頭
+const MAX_POSTS_PER_DAY = 2;
 
 export default {
   async fetch(request, env) {
@@ -411,10 +414,14 @@ async function runFollowups(env, now) {
 async function nextSlot(env, now, day) {
   const { hours, basis, explore } = await rankedHours(env, now);
   const schedule = await getJSON(env, "schedule", {});
-  const lastPost = (await getJSON(env, "history", { posts: [] })).posts.at(-1)?.at || 0;
-  const taken = [lastPost, ...Object.entries(schedule).filter(([d]) => d !== day).map(([, job]) => job.at)];
-  const free = (at) => taken.every((t) => Math.abs(at - t) >= MIN_GAP);
-  for (let days = 0; days <= 1; days++) {
+  const posts = (await getJSON(env, "history", { posts: [] })).posts;
+  const lastPost = posts.at(-1)?.at || 0;
+  const others = Object.entries(schedule).filter(([d]) => d !== day).map(([, job]) => job.at);
+  const taken = [lastPost, ...others];
+  // 台北同一天已經有 MAX_POSTS_PER_DAY 篇（發了的加排好的）就排到隔天
+  const used = (at) => [...posts.map((p) => p.at), ...others].filter((t) => taipei(t).date === taipei(at).date).length;
+  const free = (at) => taken.every((t) => Math.abs(at - t) >= MIN_GAP) && used(at) < MAX_POSTS_PER_DAY;
+  for (let days = 0; days <= 2; days++) {
     for (const hour of hours) {
       const at = Date.parse(`${taipei(now + days * DAY).date}T${pad(hour)}:00:00+08:00`);
       if (at >= now + 10 * 60 * 1000 && awake(env, at) && free(at)) {
@@ -461,9 +468,12 @@ function ownerTime(env, ms) {
   return { hour: get("hour"), minute: get("minute") };
 }
 
+// 0 觀看卻有讚或分享的是 Threads 回錯的資料，不算進時段排名
+const validViews = (p) => p.metrics && (p.metrics.views > 0 || !(p.metrics.likes || p.metrics.shares));
+
 function hourStats(posts) {
   const buckets = {};
-  for (const p of posts) (buckets[taipei(p.at).hour] ||= []).push(p.metrics.views);
+  for (const p of posts.filter(validViews)) (buckets[taipei(p.at).hour] ||= []).push(p.metrics.views);
   return Object.entries(buckets).map(([hour, views]) => ({
     hour: Number(hour),
     count: views.length,
@@ -487,12 +497,8 @@ async function publish(env, day, text, topic) {
 
   if (!done.postId) {
     const images = imagesOf(env, pick);
-    // 里程碑引用當天那篇精選；那篇沒透過按鈕發過的話就照一般貼文發圖
-    const quoted = pick.quote ? (await getJSON(env, `post:${pick.quote}`, {})).postId : null;
     let post;
-    if (quoted) {
-      post = { media_type: "TEXT", text: `${text}\n\n${QUOTE_NOTE}`, quote_post_id: quoted };
-    } else if (images.length > 1) {
+    if (images.length > 1) {
       const children = [];
       for (const url of images) {
         children.push((await call("POST", "/v1.0/me/threads", {
@@ -515,11 +521,11 @@ async function publish(env, day, text, topic) {
     fresh = true;
   }
   if (!done.replied) {
-    await createAndPublish(auth, {
-      media_type: "TEXT",
-      text: pick.reply || `🔗 留言區連結：${pick.repo.url}`,
-      reply_to_id: done.postId,
-    });
+    let reply = pick.reply || `🔗 留言區連結：${pick.repo.url}`;
+    // 里程碑：當天那篇精選有透過按鈕發過，就在留言附上連結
+    const original = pick.quote ? (await getJSON(env, `post:${pick.quote}`, {})).permalink : null;
+    if (original) reply += `\n👇 當時的介紹：${original}`;
+    await createAndPublish(auth, { media_type: "TEXT", text: reply, reply_to_id: done.postId });
     done.replied = true;
     await env.KV.put(`post:${day}`, JSON.stringify(done));
   }
@@ -1051,7 +1057,10 @@ async function updateInsights(env, now) {
   const queue = [...byId.values()].filter(stale).sort((a, b) => (a.checkedAt || 0) - (b.checkedAt || 0));
   for (const p of queue.slice(0, INSIGHTS_PER_RUN)) {
     try {
-      p.metrics = await fetchMetrics(auth, p.id);
+      const metrics = await fetchMetrics(auth, p.id);
+      // Threads 偶爾對舊貼文回 0 觀看（讚數、分享都還在），觀看數不會變少，保留上次的
+      if (!metrics.views && p.metrics?.views) metrics.views = p.metrics.views;
+      p.metrics = metrics;
       p.checkedAt = now;
     } catch (e) {
       if (/permission/i.test(e.message)) break; // 還沒開 threads_manage_insights，等重新授權

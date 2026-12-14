@@ -2,7 +2,7 @@
 
 - weekly：每週日，這週 GitHub Trending 前 5 名的輪播（封面加每個 repo 一張）
 - model：每週三、六，Hugging Face 上這週最熱門的開源 AI 模型
-- stars：其他平日，之前介紹過的 repo 星數破里程碑時發一篇，引用當天那篇精選，說明圖重畫成最新的星數
+- stars：其他平日，之前介紹過的 repo 星數破里程碑時發一篇，說明圖重畫成最新的星數，當天那篇精選的連結放在留言
 
 資料存在 data/picks/<id>.json（worker 從這裡讀），圖在 docs/picks/，貼文在 data/picks/<id>.post.txt（不進 repo）。
 id：weekly 是週次（2026-W48），model 是 <日期>-model，stars 是 <日期>-stars。
