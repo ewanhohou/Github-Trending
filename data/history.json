@@ -757,7 +757,8 @@
         "2026-11-07",
         "2026-11-08",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "summary": {
         "intro": "A coding-agent skill that turns your agent into a security auditor. It audits a whole codebase, reviews each change in CI against the result of that audit, and can go deeper with a six-phase workflow of isolated agents that reproduces findings in a sandbox.",
@@ -795,7 +796,7 @@
       "last": {
         "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
         "language": "JavaScript",
-        "stars": 86299,
+        "stars": 87028,
         "url": "https://github.com/cloudflare/security-audit-skill"
       }
     },
@@ -1911,7 +1912,8 @@
       "dates": [
         "2026-11-02",
         "2026-11-03",
-        "2026-11-04"
+        "2026-11-04",
+        "2026-12-14"
       ],
       "summary": {
         "intro": "Kronos is the first open-source foundation model for financial candlesticks (K-lines), trained on data from over 45 global exchanges .",
@@ -1929,7 +1931,7 @@
         "homepage": "",
         "license": "MIT",
         "created_at": "2025-07-01T02:54:32Z",
-        "open_issues": 295,
+        "open_issues": 303,
         "owner_avatar": "https://avatars.githubusercontent.com/u/65760973?v=4",
         "description_zh": "Kronos：金融市場語言的基礎模型",
         "intro_zh": "Kronos 是第一個針對金融 K 線圖（candlesticks）開發的開源基礎模型，是在來自全球超過 45 個交易所的數據上進行訓練。",
@@ -1942,11 +1944,11 @@
         "translation_version": 2,
         "description_src": "Kronos: A Foundation Model for the Language of Financial Markets"
       },
-      "summary_date": "2026-11-02",
+      "summary_date": "2026-12-14",
       "last": {
         "description": "Kronos: A Foundation Model for the Language of Financial Markets",
         "language": "Python",
-        "stars": 46623,
+        "stars": 49059,
         "url": "https://github.com/shiyu-coder/Kronos"
       }
     },
@@ -9741,7 +9743,8 @@
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "summary": {
         "intro": "A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.",
@@ -9795,7 +9798,7 @@
       "last": {
         "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
         "language": "JavaScript",
-        "stars": 37915,
+        "stars": 39044,
         "url": "https://github.com/mksglu/context-mode"
       }
     },
@@ -10062,7 +10065,8 @@
       "first_seen": "2026-12-11",
       "dates": [
         "2026-12-11",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "summary": {
         "intro": "The self-improving AI agent built by Nous Research . It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.",
@@ -10107,7 +10111,7 @@
       "last": {
         "description": "The agent that grows with you",
         "language": "Python",
-        "stars": 271133,
+        "stars": 271657,
         "url": "https://github.com/NousResearch/hermes-agent"
       }
     },
@@ -10175,7 +10179,8 @@
       "dates": [
         "2026-12-11",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "summary": {
         "intro": "The World Monitor name and wordmark identify the official site at www.worldmonitor.app , so please don't present a fork as the official site.",
@@ -10229,7 +10234,7 @@
       "last": {
         "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
         "language": "TypeScript",
-        "stars": 93528,
+        "stars": 94155,
         "url": "https://github.com/koala73/worldmonitor"
       }
     },
@@ -10332,7 +10337,8 @@
     "MervinPraison/PraisonAI": {
       "first_seen": "2026-12-12",
       "dates": [
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-14"
       ],
       "summary": {
         "intro": "AI agents that run on your own computers, even fully offline.",
@@ -10372,7 +10378,7 @@
       "last": {
         "description": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
         "language": "Python",
-        "stars": 10043,
+        "stars": 10281,
         "url": "https://github.com/MervinPraison/PraisonAI"
       }
     },
@@ -10380,7 +10386,8 @@
       "first_seen": "2026-12-12",
       "dates": [
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "summary": {
         "intro": "Ponytail 5: rebuilt from the ground up. -53% code · -41% time · -26% cost · -45% tokens And yet: 98% of risky logic ships with a test. Without Ponytail: 68%. Benchmarked in Claude Code, the same agent with and without the skill: 39 tasks including a real FastAPI + React repo, Opus 5.5, 5 runs each. Details .",
@@ -10420,7 +10427,7 @@
       "last": {
         "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
         "language": "JavaScript",
-        "stars": 210606,
+        "stars": 211937,
         "url": "https://github.com/DietrichGebert/ponytail"
       }
     },
@@ -10623,7 +10630,8 @@
     "twobirdsfly/Hentai-Park": {
       "first_seen": "2026-12-13",
       "dates": [
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "summary": {
         "intro": "汇聚本子、里番、JAV、写真、视频、小说与游戏，跨站检索与内容管理贯穿阅读、观看和收藏。",
@@ -10666,8 +10674,224 @@
       "last": {
         "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
         "language": "TypeScript",
-        "stars": 9812,
+        "stars": 11614,
         "url": "https://github.com/twobirdsfly/Hentai-Park"
+      }
+    },
+    "KeygraphHQ/shannon": {
+      "first_seen": "2026-12-14",
+      "dates": [
+        "2026-12-14"
+      ],
+      "summary": {
+        "intro": "Git worktrees, run limits and OpenAI cyber access checks : scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts.",
+        "features": [
+          "No exploit, no report : Reports only vulnerabilities confirmed with a reproducible proof of concept, reducing speculative scanner noise.",
+          "Advanced code analysis : Maps architecture, trust boundaries, interfaces, data flows, and critical assets before sending credible attack pat…",
+          "Autonomous execution : Runs reconnaissance, analysis, exploitation, and reporting from a single command.",
+          "Live terminal experience : Simplifies scan setup and shows agent progress and results without exposing orchestration logs.",
+          "Authenticated testing : Supports credentials, login flows, TOTP, email authentication, focus areas, and rules of engagement through configur…",
+          "OWASP-focused coverage : Tests for exploitable injection, XSS, SSRF, broken authentication, and broken authorization."
+        ],
+        "categories": [
+          "資訊安全",
+          "後端 / API",
+          "DevOps / 雲端"
+        ],
+        "kind": "",
+        "topics": [
+          "ai-penetration-testing",
+          "ai-security",
+          "api-security",
+          "appsec",
+          "ci-cd",
+          "cybersecurity",
+          "devsecops",
+          "ethical-hacking"
+        ],
+        "image": "https://raw.githubusercontent.com/KeygraphHQ/shannon/HEAD/assets/github-banner-light.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/KeygraphHQ/shannon",
+        "homepage": "https://keygraph.io/",
+        "license": "AGPL-3.0",
+        "created_at": "2025-09-27T01:51:47Z",
+        "open_issues": 28,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/182008209?v=4",
+        "description_zh": "Shannon 是一款針對 Web 應用程式與 API 的 AI 滲透測試工具。它會分析您的原始碼、識別攻擊向量，並執行真實的漏洞利用（exploit），在漏洞進入正式環境前進行驗證。",
+        "intro_zh": "Git worktrees、執行限制與 OpenAI 網路存取檢查：直接掃描 worktree、針對慢速模型端點調整掃描設定，並在掃描開始前攔截缺失的 OpenAI 存取權限。",
+        "features_zh": [
+          "無漏洞利用，不產出報告：僅針對透過可重現的概念驗證（PoC）確認過的漏洞產出報告，減少掃描器產生的推測性雜訊。",
+          "進階程式碼分析：在發送具公信力的攻擊路徑之前，先繪製架構、信任邊界、介面、資料流與關鍵資產。",
+          "自主執行：透過單一指令即可執行偵察、分析、漏洞利用與報告產出。",
+          "即時終端機體驗：簡化掃描設定，並顯示 Agent 的進度與結果，而不會暴露編排（orchestration）日誌。",
+          "驗證測試：透過配置支援憑證、登入流程、TOTP、電子郵件驗證、重點區域以及交戰規則（rules of engagement）。",
+          "以 OWASP 為核心的涵蓋範圍：測試可利用的注入（injection）、XSS、SSRF、身分驗證失效（broken authentication）以及授權失效（broken authorization）。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production."
+      },
+      "summary_date": "2026-12-14",
+      "last": {
+        "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+        "language": "TypeScript",
+        "stars": 53393,
+        "url": "https://github.com/KeygraphHQ/shannon"
+      }
+    },
+    "AlexsJones/llmfit": {
+      "first_seen": "2026-12-14",
+      "dates": [
+        "2026-12-14"
+      ],
+      "summary": {
+        "intro": "Find out which open-source Large Language Models (LLMs) your hardware can comfortably run. llmfit inspects your CPU, system RAM, GPU(s), VRAM, and accelerator configuration to recommend models across popular quantizations.",
+        "features": [
+          "Hardware Auto-Detection : Detects CPU cores, system RAM, available discrete/integrated GPUs, VRAM, and unified memory architecture (NVIDIA C…",
+          "Model Compatibility Engine : Analyzes model parameter counts, context lengths, and quantization formats (GGUF, AWQ, GPTQ, EXL2) to project m…",
+          "Interactive TUI & Web Dashboard : Choose between a lightweight, zero-dependency terminal interface or a feature-rich web dashboard.",
+          "REST API Endpoint : Exposes standard HTTP JSON endpoints ( /api/v1/system , /api/v1/models ) for integration into orchestrators, dashboards,…",
+          "Multi-Platform Support : macOS (Apple Silicon & Intel), Linux (x86_64 & ARM64), and Windows (x86_64).",
+          "Hundreds of models & providers. One command to find what runs on your hardware."
+        ],
+        "categories": [
+          "大型語言模型 / LLM"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "gguf",
+          "llm",
+          "localai",
+          "mlx",
+          "skill",
+          "unsloth"
+        ],
+        "image": "https://raw.githubusercontent.com/AlexsJones/llmfit/HEAD/assets/cluster.gif",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/AlexsJones/llmfit",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-02-15T16:11:31Z",
+        "open_issues": 82,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1235925?v=4",
+        "description_zh": "數百種模型與供應商。只需一個指令，即可找出適合您硬體運行的模型。",
+        "intro_zh": "找出您的硬體可以流暢運行的開源大型語言模型 (LLMs)。llmfit 會檢查您的 CPU、系統 RAM、GPU(s)、VRAM 以及加速器配置，以針對熱門的量化格式推薦模型。",
+        "features_zh": [
+          "硬體自動偵測：偵測 CPU 核心、系統 RAM、可用的獨立/整合式 GPU、VRAM 以及統一記憶體架構 (NVIDIA C…",
+          "模型相容性引擎：分析模型參數數量、上下文長度 (context lengths) 與量化格式 (GGUF, AWQ, GPTQ, EXL2)，以預測 m…",
+          "互動式 TUI 與 Web Dashboard：可在輕量化、零依賴的終端機介面或功能豐富的 web dashboard 之間進行選擇。",
+          "REST API Endpoint：提供標準的 HTTP JSON 端點 ( /api/v1/system , /api/v1/models )，以便整合至編排器 (orchestrators)、dashboard,…",
+          "多平台支援：macOS (Apple Silicon & Intel)、Linux (x86_64 & ARM64) 以及 Windows (x86_64)。",
+          "數百種模型與供應商。只需一個指令，即可找出適合您硬體運行的模型。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Hundreds of models & providers. One command to find what runs on your hardware."
+      },
+      "summary_date": "2026-12-14",
+      "last": {
+        "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+        "language": "Rust",
+        "stars": 40180,
+        "url": "https://github.com/AlexsJones/llmfit"
+      }
+    },
+    "antoniaci/blackbird": {
+      "first_seen": "2026-12-14",
+      "dates": [
+        "2026-12-14"
+      ],
+      "summary": {
+        "intro": "Blackbird is a powerful OSINT tool that combines fast username and email searches across more than 600 platforms with free AI-powered profiling. By leveraging community-driven projects like WhatsMyName, it ensures low false positive rates and high-quality results.",
+        "features": [],
+        "categories": [
+          "資訊安全"
+        ],
+        "kind": "",
+        "topics": [
+          "cybersecurity",
+          "osint",
+          "pentesting",
+          "python"
+        ],
+        "image": "https://raw.githubusercontent.com/antoniaci/blackbird/HEAD/docs/.gitbook/assets/ai-demo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/antoniaci/blackbird",
+        "homepage": "https://p1ngul1n0.gitbook.io/blackbird/",
+        "license": "",
+        "created_at": "2022-05-06T14:25:44Z",
+        "open_issues": 18,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/57546870?v=4",
+        "description_zh": "一款透過使用者名稱與電子郵件在社群網路中搜尋帳號的 OSINT 工具。",
+        "intro_zh": "Blackbird 是一款強大的 OSINT 工具，結合了在超過 600 個平台進行快速使用者名稱與電子郵件搜尋的功能，並提供免費的 AI 驅動剖析。透過利用像是 WhatsMyName 等社群驅動的專案，它確保了低誤報率與高品質的結果。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "An OSINT tool to search for accounts by username and email in social networks."
+      },
+      "summary_date": "2026-12-14",
+      "last": {
+        "description": "An OSINT tool to search for accounts by username and email in social networks.",
+        "language": "Python",
+        "stars": 10853,
+        "url": "https://github.com/antoniaci/blackbird"
+      }
+    },
+    "abhinavxd/libredesk": {
+      "first_seen": "2026-12-14",
+      "dates": [
+        "2026-12-14"
+      ],
+      "summary": {
+        "intro": "Open source, self-hosted customer support software for email, live chat, and WhatsApp. Distributed as a single binary.",
+        "features": [
+          "Shared inbox: Handle email, live chat, and WhatsApp conversations in one place.",
+          "Live chat: Add a real-time chat widget to your website.",
+          "WhatsApp: Connect a number through the Meta Cloud API.",
+          "Inbox organization: Use teams, tags, custom statuses, custom attributes, snoozing, and search."
+        ],
+        "categories": [
+          "AI Agent",
+          "Web 前端",
+          "自架服務"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "ai-agent",
+          "chat-widget",
+          "customer-service",
+          "customer-success",
+          "customer-support",
+          "customer-support-automation",
+          "golang",
+          "helpcenter"
+        ],
+        "image": "https://camo.githubusercontent.com/fb66b67847d627eba0cb292ede03617705306f3c2221cb6cd7b902c188aa801a/68747470733a2f2f73332e61702d736f7574682d312e616d617a6f6e6177732e636f6d2f6c696272656465736b2e696f2f6c696272656465736b5f77686974652e706e673f763d34",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/abhinavxd/libredesk",
+        "homepage": "https://libredesk.io",
+        "license": "AGPL-3.0",
+        "created_at": "2024-05-12T12:14:24Z",
+        "open_issues": 147,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/48166553?v=4",
+        "description_zh": "單一 binary 檔案即可運行的開源、自託管客戶支援服務台。Intercom、Zendesk、Chatwoot 的輕量化替代方案。",
+        "intro_zh": "開源、自託管的電子郵件、即時聊天與 WhatsApp 客戶支援軟體。以單一 binary 檔案形式發佈。",
+        "features_zh": [
+          "共享收件匣：在同一個地方處理電子郵件、即時聊天與 WhatsApp 對話。",
+          "即時聊天：在您的網站上新增即時聊天小工具。",
+          "WhatsApp：透過 Meta Cloud API 連接電話號碼。",
+          "收件匣管理：使用團隊、標籤、自定義狀態、自定義屬性、稍後處理與搜尋功能。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot."
+      },
+      "summary_date": "2026-12-14",
+      "last": {
+        "description": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
+        "language": "Go",
+        "stars": 4195,
+        "url": "https://github.com/abhinavxd/libredesk"
       }
     }
   }

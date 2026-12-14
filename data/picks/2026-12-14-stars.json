@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-14-stars",
+  "day": "2026-12-14",
+  "kind": "stars",
+  "quote": "2026-11-05",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/NVIDIA/auto-ontology\">NVIDIA/auto-ontology</a> 破 2萬 星（11/5 介紹）"
+  ],
+  "image": "picks/2026-12-14-stars.jpg",
+  "repo": {
+    "full_name": "NVIDIA/auto-ontology",
+    "url": "https://github.com/NVIDIA/auto-ontology",
+    "description": "Auto Ontology is a Python framework for building semantic, graph-based reasoning layers over data. It enables deterministic query generation, better context retrieval, and more explainable AI for LLM and agent workflows.",
+    "description_zh": "Auto Ontology 是一個 Python framework，用於在數據之上構建語義化、基於圖（graph-based）的推理層。它能實現確定性的查詢生成、更好的上下文檢索，並為 LLM 與 agent 工作流提供更具可解釋性的 AI。",
+    "language": "Python",
+    "stars": 20064,
+    "stars_period": 2050,
+    "forks": 454,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "自動化 / 爬蟲"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/1728152?v=4",
+    "homepage": "",
+    "image": "https://raw.githubusercontent.com/NVIDIA/auto-ontology/HEAD/docs/assets/arch.png",
+    "rank": 1
+  },
+  "tags": [
+    "#AIAgent",
+    "#LLM",
+    "#SemanticGraph",
+    "#Python",
+    "#SQL",
+    "#DataAnalytics"
+  ],
+  "milestone": 20000
+}

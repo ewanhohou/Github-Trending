@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-14",
+  "full_name": "AlexsJones/llmfit",
+  "reason": "自動偵測硬體配置，精準推薦適合你跑的開源 LLM 模型。",
+  "repo": {
+    "full_name": "AlexsJones/llmfit",
+    "url": "https://github.com/AlexsJones/llmfit",
+    "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+    "description_zh": "數百種模型與供應商。只需一個指令，即可找出適合您硬體運行的模型。",
+    "language": "Rust",
+    "stars": 40180,
+    "stars_period": 202,
+    "forks": 2760,
+    "license": "MIT",
+    "categories": [
+      "大型語言模型 / LLM"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/1235925?v=4",
+    "homepage": "",
+    "image": "https://raw.githubusercontent.com/AlexsJones/llmfit/HEAD/assets/cluster.gif",
+    "rank": 7
+  },
+  "card": {
+    "hook": "別再亂下載 LLM 跑不動了！",
+    "tagline": "自動偵測你的硬體，直接告訴你哪款開源模型跑得動。",
+    "points": [
+      {
+        "icon": "🔍",
+        "title": "硬體自動偵測",
+        "text": "秒讀 CPU、RAM 與 VRAM 配置。"
+      },
+      {
+        "icon": "⚖️",
+        "title": "精準模型匹配",
+        "text": "分析量化格式，推薦最順的參數。"
+      },
+      {
+        "icon": "🌐",
+        "title": "多平台與 API",
+        "text": "支援 Win/Mac/Linux，還能串 API。"
+      }
+    ],
+    "audience": "想在家跑開源 LLM 的開發者",
+    "image_prompt": "A high-tech mechanical scale balancing a heavy glowing brain against a small glowing microchip. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#LLM硬體評測",
+    "#模型量化推薦",
+    "#Rust開發",
+    "#GPU顯存優化",
+    "#AI開發者"
+  ],
+  "image": "picks/2026-12-14.jpg"
+}
