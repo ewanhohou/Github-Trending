@@ -9,7 +9,7 @@
 // /auth/callback   授權完成的轉址
 // /telegram        Telegram webhook，處理按鈕、你回覆留言通知的文字，以及指令：
 //                  /stats（成效統計）、/ig_backfill（把之前的貼文補發到 IG）
-// 排程每 15 分鐘跑一次：發排好的文、發文 1 小時後回報成績、檢查新留言、每小時更新成效、每天更新 token、每週一送週報。
+// 排程每分鐘跑一次：發排好的文和「現在發」的文、發文 1 小時後回報成績；每 15 分鐘檢查新留言，每小時更新成效、每天更新 token、每週一送週報。
 // 設定了 GH_DISPATCH_TOKEN 的話，也由這裡準時觸發 GitHub Actions 的日報（08:30）和週報（週日 09:00）：
 // GitHub 自己的排程常常晚好幾個小時
 
@@ -44,6 +44,11 @@ const INSIGHTS_PER_RUN = 20;
 const COMMENT_WATCH = 48 * HOUR;
 const COMMENTS_PER_RUN = 5;
 const HIDDEN_STATUSES = ["HIDDEN", "COVERED", "BLOCKED", "RESTRICTED"];
+// 有人在留言 tag @meta.ai 問問題時，Meta AI 會用 meta.ai 這個帳號回在那則留言底下。
+// 它的回答不另外通知；問的那則等它回答（最多 META_AI_WAIT）再通知，草稿參考它的回答
+const META_AI = /^meta\.ai$/i;
+const META_AI_MENTION = /@meta\.ai\b/i;
+const META_AI_WAIT = 30 * 60 * 1000;
 const toTraditional = OpenCC.Converter({ from: "cn", to: "twp" });
 // 還沒有自己的數據時，台北時間的時段偏好順序（台灣 Threads 平日晚上互動最高，中午次之）
 const DEFAULT_HOURS = [21, 20, 22, 19, 18, 12, 17, 16, 13, 15, 14, 11, 10, 23, 9];
@@ -67,7 +72,11 @@ export default {
 
   async scheduled(event, env) {
     const t = taipei(event.scheduledTime);
+    // 每分鐘跑一次：排好的文和「🚀 現在發」都在這裡發。不在 Telegram 的 webhook 裡發，
+    // 因為發輪播加 IG 可能要一兩分鐘，Telegram 等太久會斷線，Worker 跟著被中斷，發到一半就停了
     let published = await run("scheduled posts", () => runSchedule(env, event.scheduledTime));
+    // 其他事每 15 分鐘做一次
+    if (t.minute % 15 !== 0) return;
     // 補發 IG 也很吃請求，跟發文一樣，那次就不做別的
     if (!published) published = await run("ig backfill", () => runBackfill(env, event.scheduledTime));
     if (!published) await run("comments", () => checkComments(env, event.scheduledTime));
@@ -86,7 +95,7 @@ async function run(name, job) {
   try {
     return await job();
   } catch (e) {
-    console.log(`${name} failed: ${e.message}`);
+    console.error(`${name} failed: ${e.message}`);
   }
 }
 
@@ -201,7 +210,7 @@ async function onTelegram(request, env) {
     }
   } catch (e) {
     // 回 200，免得 Telegram 一直重送同一個按鈕
-    await notify(env, `❌ 按鈕處理失敗：${e.message}`).catch(() => {});
+    await notify(env, `❌ 按鈕處理失敗：${e.message}`).catch((e2) => console.error(`notify failed: ${e2.message}`));
   }
   return new Response("ok");
 }
@@ -230,6 +239,7 @@ async function handleButton(env, query, action, day, arg) {
     return setKeyboard(env, msg, await mainKeyboard(env, day));
   }
   if (action === "cancel") {
+    if (await env.KV.get(`lock:${day}`)) return answer(env, query, "已經在發了，來不及取消");
     await updateSchedule(env, (s) => delete s[day]);
     await answer(env, query, "已取消排程");
     return setKeyboard(env, msg, await mainKeyboard(env, day));
@@ -309,19 +319,16 @@ async function schedulePost(env, query, msg, day) {
   await setKeyboard(env, msg, await mainKeyboard(env, day));
 }
 
+// 「🚀 現在發」：排進排程、時間設成現在，下一分鐘的排程就會發（見 scheduled）
 async function postNow(env, query, msg, day, topic) {
+  const text = query.message.caption ?? query.message.text ?? "";
+  if (!stripTags(text)) return answer(env, query, "這則訊息沒有貼文內容");
   // 防止連按或 Telegram 重送時發兩次
   if (await env.KV.get(`lock:${day}`)) return answer(env, query, "正在發文或已經發過了");
-  await env.KV.put(`lock:${day}`, "1", { expirationTtl: 600 });
-  await answer(env, query, "發文中，大約半分鐘…");
-  await updateSchedule(env, (s) => delete s[day]);
-  try {
-    const done = await publish(env, day, query.message.caption ?? query.message.text ?? "", topic);
-    await afterPublish(env, msg, done);
-  } catch (e) {
-    await env.KV.delete(`lock:${day}`);
-    await notify(env, `❌ 發到 Threads 失敗：${e.message}\n修好之後可以再按一次按鈕。`);
-  }
+  if ((await getJSON(env, "schedule", {}))[day]?.now) return answer(env, query, "已經在排隊了，1 分鐘內會發");
+  await updateSchedule(env, (s) => { s[day] = { at: Date.now(), text, ...msg, topic, now: true }; });
+  await answer(env, query, "1 分鐘內發出，發好會通知你");
+  await setKeyboard(env, msg, { inline_keyboard: [[{ text: "⏳ 1 分鐘內發出・取消", callback_data: `cancel:${day}` }]] });
 }
 
 // ---------- 排程 ----------
@@ -336,21 +343,25 @@ async function updateSchedule(env, change) {
 async function runSchedule(env, now) {
   let published = false;
   const schedule = await getJSON(env, "schedule", {});
-  const due = Object.entries(schedule).filter(([, job]) => job.at <= now);
-  if (due.length) {
-    // 先從排程拿掉，失敗也不會每 15 分鐘重試一次
-    await updateSchedule(env, (s) => due.forEach(([day]) => delete s[day]));
-    for (const [day, job] of due) {
-      const msg = { chatId: job.chatId, messageId: job.messageId };
-      if (await env.KV.get(`lock:${day}`)) continue;
+  // 一次只發一篇：一次執行最多 50 個對外請求，輪播發到 Threads 和 IG 就要用掉一半以上，其他的下一分鐘再發
+  const [due] = Object.entries(schedule).filter(([, job]) => job.at <= now).sort(([, a], [, b]) => a.at - b.at);
+  if (due) {
+    const [day, job] = due;
+    // 先從排程拿掉，失敗也不會一直重試
+    await updateSchedule(env, (s) => delete s[day]);
+    const msg = { chatId: job.chatId, messageId: job.messageId };
+    if (!(await env.KV.get(`lock:${day}`))) {
       await env.KV.put(`lock:${day}`, "1", { expirationTtl: 600 });
       try {
-        await afterPublish(env, msg, await publish(env, day, job.text, await chosenTopic(env, day)));
+        await afterPublish(env, msg, await publish(env, day, job.text, job.topic ?? await chosenTopic(env, day)));
         published = true;
       } catch (e) {
+        console.error(`publish ${day} failed: ${e.message}`);
         await env.KV.delete(`lock:${day}`);
         await setKeyboard(env, msg, await mainKeyboard(env, day)).catch(() => {});
-        await notify(env, `❌ 排程發文失敗：${e.message}\n修好之後按那則的「🚀 現在發」或重新排程。`);
+        await notify(env, job.now
+          ? `❌ 發到 Threads 失敗：${e.message}\n修好之後可以再按一次按鈕。`
+          : `❌ 排程發文失敗：${e.message}\n修好之後按那則的「🚀 現在發」或重新排程。`);
       }
     }
   }
@@ -794,7 +805,7 @@ async function checkComments(env, now) {
     let data;
     try {
       ({ data = [] } = await call("GET", `/v1.0/${post.id}/conversation`, {
-        fields: "id,text,username,permalink,is_reply_owned_by_me,replied_to,hide_status",
+        fields: "id,text,username,permalink,timestamp,is_reply_owned_by_me,replied_to,hide_status",
         reverse: "false",
         access_token: auth.token,
       }));
@@ -806,10 +817,14 @@ async function checkComments(env, now) {
     let postText;
     for (const c of data) {
       if (known.has(c.id)) continue;
-      if (c.is_reply_owned_by_me || HIDDEN_STATUSES.includes(c.hide_status) || !c.text) {
+      if (c.is_reply_owned_by_me || HIDDEN_STATUSES.includes(c.hide_status) || !c.text || META_AI.test(c.username)) {
         known.add(c.id);
         continue;
       }
+      const asksMetaAi = META_AI_MENTION.test(c.text);
+      const metaAi = asksMetaAi ? data.find((d) => META_AI.test(d.username) && d.replied_to?.id === c.id) : null;
+      // Meta AI 通常一兩分鐘內就回；還沒回就等下一輪，不標成看過
+      if (asksMetaAi && !metaAi && now - parseTime(c.timestamp) < META_AI_WAIT) continue;
       if (sent >= COMMENTS_PER_RUN) break;
       postText ??= (await call("GET", `/v1.0/${post.id}`, { fields: "text", access_token: auth.token })).text || post.hook || "";
       const parentId = c.replied_to?.id;
@@ -820,6 +835,8 @@ async function checkComments(env, now) {
         username: c.username,
         text: c.text,
         parent: parent ? { username: parent.username, text: parent.text } : null,
+        asksMetaAi,
+        metaAi: metaAi?.text || null,
         postText,
         hook: post.hook || firstLine(postText),
       });
@@ -850,8 +867,12 @@ function saveComment(env, messageId, comment) {
 function commentMessage(c) {
   const lines = [`💬 <b>@${escape(c.username)}</b> 在「${escape(c.hook)}」留言：`];
   if (c.parent) lines.push(`<i>（回覆 @${escape(c.parent.username)}：${escape(c.parent.text.slice(0, 80))}）</i>`);
-  lines.push(`<blockquote>${escape(c.text)}</blockquote>`, "");
-  if (c.draft === "SKIP") lines.push("🤖 AI 覺得這則不用回（像廣告或沒有內容）。");
+  lines.push(`<blockquote>${escape(c.text)}</blockquote>`);
+  if (c.metaAi) lines.push("🤖 Meta AI 的回答：", `<blockquote expandable>${escape(c.metaAi)}</blockquote>`);
+  else if (c.asksMetaAi) lines.push("<i>（有 tag @meta.ai，但等了 30 分鐘 Meta AI 都沒回答）</i>");
+  lines.push("");
+  if (c.draft === "SKIP" && c.metaAi) lines.push("🤖 AI 覺得 Meta AI 已經答得很完整，不用再回。");
+  else if (c.draft === "SKIP") lines.push("🤖 AI 覺得這則不用回（像廣告或沒有內容）。");
   else if (c.draft) lines.push("✍️ 建議回覆：", `<pre>${escape(c.draft)}</pre>`);
   else lines.push("🤖 AI 這次沒寫出來，可以按「🔄 換一個」再試。");
   lines.push("", "想自己寫：直接回覆這則訊息，我會用你的文字回。");
@@ -946,12 +967,20 @@ async function draftReply(env, c) {
     "- 不確定的事不要編，不知道就老實說",
     "- 不放網址（連結已經在第一則留言），不加主題標籤",
     c.forceReply ? "" : "- 留言是廣告、詐騙、沒有內容或惡意攻擊時，只輸出 SKIP",
+    c.asksMetaAi ? [
+      "- 這則留言 tag 了 @meta.ai，對方是在問 Meta AI。你是貼文作者，回覆要接在 Meta AI 的回答之後：",
+      "  - 以 Meta AI 的回答為準，不要說出跟它矛盾的內容，除非你很確定它錯了；錯了就直接、客氣地更正",
+      "  - 它答對的部分不要重複，補一個它沒提到、但對對方有用的具體資訊或實際經驗",
+      c.forceReply ? "" : "  - 它已經答得很完整、你沒有要補充或更正時，只輸出 SKIP",
+      "  - Meta AI 沒有回答的話，就直接回答對方的問題",
+    ].filter(Boolean).join("\n") : "",
     "- 只輸出回覆本身，不要加引號或說明",
   ].filter(Boolean).join("\n");
   const user = [
     `你的貼文：\n${c.postText}`,
     c.parent ? `對方是在回 @${c.parent.username} 的這則留言：\n${c.parent.text}` : "",
     `@${c.username} 的留言：\n${c.text}`,
+    c.metaAi ? `Meta AI（@meta.ai）已經回答：\n${c.metaAi}` : "",
     c.avoid?.length ? `換個說法，不要跟這些太像：\n${c.avoid.join("\n")}` : "",
   ].filter(Boolean).join("\n\n");
   const messages = [{ role: "system", content: system }, { role: "user", content: user }];
@@ -1223,12 +1252,20 @@ function answer(env, query, text = "") {
 }
 
 function notify(env, text) {
+  // 失敗與警告都會經過這裡，記進 Workers Logs，之後查得到
+  if (/^[❌⚠️]/u.test(text)) console.warn(text);
   return telegram(env, "sendMessage", { chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true });
 }
 
 async function getJSON(env, key, fallback) {
   const value = await env.KV.get(key);
   return value ? JSON.parse(value) : fallback;
+}
+
+// Threads 的時間像 2026-12-14T03:00:00+0000，時區沒有冒號，補上再解析；解析不了當成很久以前
+function parseTime(value) {
+  const ms = Date.parse(String(value || "").replace(/([+-]\d\d)(\d\d)$/, "$1:$2"));
+  return Number.isNaN(ms) ? 0 : ms;
 }
 
 function taipei(ms) {

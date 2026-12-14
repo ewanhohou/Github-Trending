@@ -86,11 +86,14 @@ async function telegramUpdate(update) {
 const press = (data, caption) => telegramUpdate({ callback_query: { id: "q", data, message: { chat: { id: 42 }, message_id: 7, caption } } });
 const command = (text) => telegramUpdate({ message: { chat: { id: 42 }, message_id: 1, text } });
 
+// 「現在發」只是排進排程，下一分鐘的排程才真的發：按完按鈕再跑一次（不是 15 分鐘整點，只會發文）
+const tick = () => worker.scheduled({ scheduledTime: Math.floor(Date.now() / 900000) * 900000 + 960000 }, env);
 const caption = "寫爬蟲最痛苦的就是洗雜訊。\n\n🚀 重點\n\n你們怎麼處理？\n#開源 #WebScraping #AIAgent\n";
 store.set("auth", JSON.stringify({ token: "tt", refreshedAt: Date.now(), expiresAt: Date.now() + 1e10 }));
 
 // 1. 沒設定 IG：只發 Threads，標籤拿掉
 await press("post:2026-11-26", caption);
+await tick();
 const main = threadsPosts()[0].body;
 assert.equal(main.text, "寫爬蟲最痛苦的就是洗雜訊。\n\n🚀 重點\n\n你們怎麼處理？");
 assert.equal(main.topic_tag, "AI Threads");
@@ -107,6 +110,7 @@ env.INSTAGRAM_TOKEN = "bisu";
 // 3. Threads + IG
 calls = [];
 await press("post:2026-11-27", caption);
+await tick();
 assert.equal(threadsPosts().length, 2); // 貼文 + 連結回覆
 const media = igCalls();
 assert.equal(media.length, 1);
@@ -124,6 +128,7 @@ threadsDeleted.add(done.postId);
 store.delete("lock:2026-11-27");
 calls = [];
 await press("post:2026-11-27", caption);
+await tick();
 assert.equal(threadsPosts().length, 2);
 assert.equal(igCalls().length, 0);
 assert.equal(JSON.parse(store.get("post:2026-11-27")).ig.id, done.ig.id);
@@ -133,6 +138,7 @@ console.log("threads repost keeps ig ok");
 igFail = true;
 calls = [];
 await press("post:2026-11-28", caption);
+await tick();
 assert.equal(threadsPosts().length, 2);
 kb = sent("editMessageReplyMarkup").at(-1).reply_markup.inline_keyboard;
 assert.equal(kb[1][0].callback_data, "ig:2026-11-28");
@@ -163,12 +169,14 @@ assert.equal(accountLookups, 1);
 noPermalink = true;
 calls = [];
 await press("post:2026-12-01", caption);
+await tick();
 kb = sent("editMessageReplyMarkup").at(-1).reply_markup.inline_keyboard;
 assert.equal(kb[1][0].url, "https://www.instagram.com/otto.scope/");
 noPermalink = false;
 igFail = "token";
 calls = [];
 await press("post:2026-12-02", caption);
+await tick();
 assert.match(sent("sendMessage").find((m) => m.text.startsWith("⚠️ Threads 發好了")).text, /INSTAGRAM_TOKEN/);
 assert.equal(store.has("ig_account"), false);
 console.log("permalink fallback and bad token ok");
@@ -188,7 +196,7 @@ assert.deepEqual(JSON.parse(store.get("ig_backfill")).days, ["2026-11-01", "2026
 const queued = sent("sendMessage").at(-1).text;
 assert.match(queued, /排了 4 篇/);
 assert.match(queued, /不會補：11\/2/);
-const t = Date.now();
+const t = Math.ceil(Date.now() / 900000) * 900000; // 補發 IG 只在 15 分鐘整點做
 calls = [];
 await worker.scheduled({ scheduledTime: t }, env);
 assert.equal(igCalls().length, 1);
@@ -198,13 +206,13 @@ calls = [];
 await worker.scheduled({ scheduledTime: t + 15 * 60000 }, env); // 還沒到一小時
 assert.equal(igCalls().length, 0);
 calls = [];
-await worker.scheduled({ scheduledTime: t + 61 * 60000 }, env);
+await worker.scheduled({ scheduledTime: t + 75 * 60000 }, env);
 assert.equal(igCalls().length, 1);
 calls = [];
-await worker.scheduled({ scheduledTime: t + 122 * 60000 }, env); // 11/5 在 Threads 上刪掉了
+await worker.scheduled({ scheduledTime: t + 150 * 60000 }, env); // 11/5 在 Threads 上刪掉了
 assert.equal(igCalls().length, 0);
 calls = [];
-await worker.scheduled({ scheduledTime: t + 183 * 60000 }, env);
+await worker.scheduled({ scheduledTime: t + 225 * 60000 }, env);
 assert.equal(igCalls().length, 1);
 assert.equal(store.has("ig_backfill"), false);
 const summary = sent("sendMessage").at(-1).text;
@@ -219,7 +227,7 @@ store.set("post:2026-11-08", JSON.stringify({ postId: "old8", replied: true }));
 await command("/ig_backfill");
 igFail = "token";
 calls = [];
-await worker.scheduled({ scheduledTime: Date.now() }, env);
+await worker.scheduled({ scheduledTime: t + 300 * 60000 }, env);
 assert.equal(store.has("ig_backfill"), false);
 assert.match(sent("sendMessage").at(-1).text, /補發停下來了/);
 igFail = false;

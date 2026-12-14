@@ -79,12 +79,16 @@ GitHub Actions is free for public repos. A run takes 1–2 minutes.
 `worker/` is a Cloudflare Worker (the free plan is enough). It posts the card and the post through the Threads API, then adds the "🔗 留言區連結" line as the first reply, and the button turns into a link to the post. The buttons under the card:
 
 - **⏰ 排到最佳時段** (schedule): posts at the next best time slot (Taipei time, with your local time alongside). Until 10 of your posts have engagement data it follows Taiwanese Threads' peaks (21:00 on weekday evenings first, then 20:00, 22:00, 19:00); after that it uses the hour with your highest median views. Either way it skips slots too late for you to reply to comments in the hour after posting. Tap it again to cancel
-- **🚀 現在發** (post now): posts right away
+- **🚀 現在發** (post now): posts within a minute (the per-minute schedule does the posting, so Telegram never waits on it)
 - **🏷 頻道** (topic): the topic tag to post under, `AI Threads` by default
 
 After posting, the Worker reminds you to reply to comments in the first 30 minutes, and an hour later reports views, replies, likes and reposts.
 
 For 48 hours after a post goes up (including posts you made by hand), the Worker checks every 15 minutes for new comments and sends each one to Telegram with a reply drafted by Workers AI in your voice: "✅ 用這個回" sends it, "🔄 換一個" writes another, "🙈 不回" skips it, and replying to that Telegram message sends your own text instead. Nothing is posted until you tap. The AI suggests skipping comments that look like spam, and comments you hid aren't sent.
+
+When someone tags @meta.ai in a comment to ask something, the Worker waits for Meta AI's answer (up to 30 minutes) before notifying you. The notification includes Meta AI's answer, and the draft builds on it, only adding or correcting; if Meta AI already covered it, the AI suggests not replying. Meta AI's own replies aren't sent to you.
+
+Workers Logs is on (free plan: 200,000 events a day, kept 3 days), so when a post or notification fails you can look up the cause in the Cloudflare dashboard under Workers → github-trending-threads → Logs.
 
  Every hour it updates the numbers for all of the account's posts (including ones you posted by hand), and every Monday at 08:00 it sends a weekly report to Telegram: follower change, the week's best post, and median views by hour and by topic.
 

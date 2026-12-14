@@ -64,10 +64,13 @@ const press = async (data, caption) => {
   const update = { callback_query: { id: "q", data, message: { chat: { id: 42 }, message_id: 7, caption } } };
   await worker.fetch(new Request("https://w/telegram", { method: "POST", headers: { "X-Telegram-Bot-Api-Secret-Token": "s" }, body: JSON.stringify(update) }), env);
 };
+// 「現在發」只是排進排程，下一分鐘的排程才真的發：按完按鈕再跑一次（不是 15 分鐘整點，只會發文）
+const tick = () => worker.scheduled({ scheduledTime: Math.floor(Date.now() / 900000) * 900000 + 960000 }, env);
 const posts = (host) => calls.filter((c) => c.host === host && c.method === "POST" && /\/(me\/threads|media)$/.test(c.path)).map((c) => c.body);
 
 // 1. 輪播：Threads 和 IG 都建 3 張圖再建輪播，留言用 reply，IG 圖說用 ig_link
 await press("post:2026-W48", "本週 Top 5\n\n1️⃣ a/b：好用");
+await tick();
 const threads = posts("graph.threads.com");
 assert.equal(threads.filter((b) => b.is_carousel_item === "true").length, 3);
 const carousel = threads.find((b) => b.media_type === "CAROUSEL");
@@ -86,6 +89,7 @@ console.log(`carousel ok (${subrequests} requests)`);
 store.set("post:2026-11-03", JSON.stringify({ postId: "orig3", replied: true }));
 calls = [];
 await press("post:2026-12-01-stars", "🎉 破 1 萬星");
+await tick();
 let t = posts("graph.threads.com");
 assert.deepEqual([t[0].media_type, t[0].quote_post_id, t[0].text], ["TEXT", "orig3", "🎉 破 1 萬星\n\n👇 當時的介紹"]);
 assert.equal(t[1].text, "🔗 留言區連結：https://github.com/o/r");
@@ -93,6 +97,7 @@ assert.equal(posts("graph.facebook.com")[0].image_url, "https://pages.example/pi
 // 那天精選沒透過按鈕發過：照一般圖片貼文
 calls = [];
 await press("post:2026-12-02-stars", "🎉 破 5 萬星");
+await tick();
 t = posts("graph.threads.com");
 assert.deepEqual([t[0].media_type, t[0].quote_post_id, t[0].image_url], ["IMAGE", undefined, "https://pages.example/picks/2026-11-09.jpg"]);
 console.log("milestone quote ok");
