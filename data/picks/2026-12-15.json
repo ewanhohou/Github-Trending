@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-15",
+  "full_name": "heygen-com/hyperframes",
+  "reason": "HeyGen 出品且星數暴增，能用程式碼渲染影片的 AI 編輯器。",
+  "repo": {
+    "full_name": "heygen-com/hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+    "description_zh": "開源 AI 影片編輯器：編輯您自己的素材，或使用 Claude Code、Codex 或免費的 Studio app 來建立與重製任何影片。撰寫 HTML，渲染 MP4。由 HeyGen 提供。",
+    "language": "TypeScript",
+    "stars": 104139,
+    "stars_period": 1514,
+    "forks": 9921,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent",
+      "多媒體",
+      "遊戲 / 圖形"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/65394575?v=4",
+    "homepage": "https://hyperframes.studio",
+    "image": "https://camo.githubusercontent.com/ca410c1e3c44178eb4c3065eaa0bbb41401a6b6452c74a3f167495b7b7318369/68747470733a2f2f7374617469632e68657967656e2e61692f68797065726672616d65732d6f73732f726561646d652f323032362d31312f6865726f2d73747564696f2d696e74726f2d76312e77656270",
+    "rank": 1
+  },
+  "card": {
+    "hook": "GitHub Trending 暴漲！這工具太狂",
+    "tagline": "用寫 HTML 的方式，直接把程式碼變成 MP4 影片",
+    "points": [
+      {
+        "icon": "💻",
+        "title": "程式碼即影片",
+        "text": "用 HTML/CSS/JS 就能做出高品質影片"
+      },
+      {
+        "icon": "🤖",
+        "title": "AI Agent 最愛",
+        "text": "讓 AI 直接寫程式碼，自動幫你渲染影片"
+      },
+      {
+        "icon": "⚡",
+        "title": "免建置超快",
+        "text": "直接在瀏覽器預覽，支援 GSAP 等動畫庫"
+      }
+    ],
+    "audience": "開發者、AI 工程師、自動化影音玩家",
+    "image_prompt": "A cinematic flowing stream of glowing liquid silk transforming into a swirling film strip. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AI影片編輯",
+    "#HTML渲染影片",
+    "#TypeScript",
+    "#AIAgent工具",
+    "#自動化影片製作"
+  ],
+  "image": "picks/2026-12-15.jpg"
+}

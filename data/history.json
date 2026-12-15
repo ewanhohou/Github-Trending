@@ -5407,7 +5407,8 @@
       "first_seen": "2026-11-13",
       "dates": [
         "2026-11-13",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-15"
       ],
       "summary": {
         "intro": "Independent open-source project. Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.",
@@ -5432,27 +5433,27 @@
         "homepage": "",
         "license": "NOASSERTION",
         "created_at": "2026-01-28T19:02:30Z",
-        "open_issues": 460,
+        "open_issues": 487,
         "owner_avatar": "https://avatars.githubusercontent.com/u/20476625?v=4",
-        "description_zh": "從您的終端機、應用程式、IDE 或手機，以及現在透過具備原生瀏覽器工作階段（多 harness + 多 model）的瀏覽器（如 OpenClaw，支援語音且符合 ToS），免費使用 Claude Code、Codex、Antigravity、VSCode、Pi 和 OpenCode（以及其他 6 種 harness）（超過 13 億個免費 token）",
-        "intro_zh": "獨立開源專案。與 Anthropic 無關，亦未獲得其背書。Claude 與 Claude Code 為 Anthropic 的商標。",
+        "description_zh": "從您的終端機、應用程式、IDE 或手機，以及現在透過具備原生瀏覽器工作階段（多 harness + 多 model）的瀏覽器（如 OpenClaw，支援語音且符合 ToS），免費使用 Claude Code、Codex、Antigravity、VSCode、Pi 與 OpenCode（以及其他 6 種 harness）（超過 13 億個免費 token）",
+        "intro_zh": "獨立開源專案。與 Anthropic 無關聯，亦未獲得其背書。Claude 與 Claude Code 為 Anthropic 的商標。",
         "features_zh": [
-          "將任何支援的 harness 路由至來自任何支援供應商的 models。",
-          "支援 12 種 harness：Claude Code、Codex、Pi、OpenCode、Cline、Hermes、DeepSeek Harness、Grok Build、Muse Code、Aider、Antigravi…",
+          "將任何受支援的 harness 路由至任何受支援供應商的 models。",
+          "12 種受支援的 harnesses：Claude Code、Codex、Pi、OpenCode、Cline、Hermes、DeepSeek Harness、Grok Build、Muse Code、Aider、Antigravi…",
           "透過四種 API 中的任何一種使用任何 model：Anthropic Messages ( /v1/messages )、OpenAI Chat Completions ( /v1/chat/completions )、OpenAI Respon…",
-          "支援 61 個供應商，包括免費、付費、訂閱制及本地供應商。每月超過 13 億個免費 token。",
-          "可透過終端機、桌面應用程式（ Codex App、Claude Desktop 與 DeepSeek Desktop ）、IDE 擴充功能（ VS Code 與 JetBrains ）以及您的…使用",
+          "61 種受支援的 providers，包括免費、付費、訂閱制及本地 providers。每月超過 13 億個免費 token。",
+          "可透過終端機、桌面應用程式（ Codex App、Claude Desktop 與 DeepSeek Desktop）、IDE 擴充功能（ VS Code 與 JetBrains ）以及您的…使用",
           "使用 RTK 與 Headroom 可降低高達 90% 的 token 使用量。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)"
       },
-      "summary_date": "2026-12-06",
+      "summary_date": "2026-12-15",
       "last": {
         "description": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
         "language": "Python",
-        "stars": 77270,
+        "stars": 80007,
         "url": "https://github.com/Alishahryar1/free-claude-code"
       }
     },
@@ -9744,7 +9745,8 @@
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "summary": {
         "intro": "A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.",
@@ -9798,7 +9800,7 @@
       "last": {
         "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
         "language": "JavaScript",
-        "stars": 39044,
+        "stars": 40310,
         "url": "https://github.com/mksglu/context-mode"
       }
     },
@@ -10066,7 +10068,8 @@
       "dates": [
         "2026-12-11",
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "summary": {
         "intro": "The self-improving AI agent built by Nous Research . It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.",
@@ -10111,7 +10114,7 @@
       "last": {
         "description": "The agent that grows with you",
         "language": "Python",
-        "stars": 271657,
+        "stars": 272290,
         "url": "https://github.com/NousResearch/hermes-agent"
       }
     },
@@ -10631,7 +10634,8 @@
       "first_seen": "2026-12-13",
       "dates": [
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "summary": {
         "intro": "汇聚本子、里番、JAV、写真、视频、小说与游戏，跨站检索与内容管理贯穿阅读、观看和收藏。",
@@ -10674,14 +10678,15 @@
       "last": {
         "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
         "language": "TypeScript",
-        "stars": 11614,
+        "stars": 14919,
         "url": "https://github.com/twobirdsfly/Hentai-Park"
       }
     },
     "KeygraphHQ/shannon": {
       "first_seen": "2026-12-14",
       "dates": [
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "summary": {
         "intro": "Git worktrees, run limits and OpenAI cyber access checks : scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts.",
@@ -10735,14 +10740,15 @@
       "last": {
         "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
         "language": "TypeScript",
-        "stars": 53393,
+        "stars": 54059,
         "url": "https://github.com/KeygraphHQ/shannon"
       }
     },
     "AlexsJones/llmfit": {
       "first_seen": "2026-12-14",
       "dates": [
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "summary": {
         "intro": "Find out which open-source Large Language Models (LLMs) your hardware can comfortably run. llmfit inspects your CPU, system RAM, GPU(s), VRAM, and accelerator configuration to recommend models across popular quantizations.",
@@ -10792,7 +10798,7 @@
       "last": {
         "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
         "language": "Rust",
-        "stars": 40180,
+        "stars": 40746,
         "url": "https://github.com/AlexsJones/llmfit"
       }
     },
@@ -10840,7 +10846,8 @@
     "abhinavxd/libredesk": {
       "first_seen": "2026-12-14",
       "dates": [
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "summary": {
         "intro": "Open source, self-hosted customer support software for email, live chat, and WhatsApp. Distributed as a single binary.",
@@ -10890,8 +10897,306 @@
       "last": {
         "description": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
         "language": "Go",
-        "stars": 4195,
+        "stars": 4960,
         "url": "https://github.com/abhinavxd/libredesk"
+      }
+    },
+    "heygen-com/hyperframes": {
+      "first_seen": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ],
+      "summary": {
+        "intro": "The open-source AI video editor: create, edit, remake.",
+        "features": [
+          "HTML-native: make videos programmatically with HTML, CSS and JavaScript; compositions are HTML files with data attributes.",
+          "Agent-friendly: agents already write HTML, and the CLI is non-interactive by default.",
+          "Deterministic: same input, same frames, same output. Built for CI, regression tests, and automated rendering.",
+          "No build step: an index.html composition plays as-is and can be previewed directly in the browser.",
+          "Adapter-based animation: bring GSAP, CSS animations, Lottie, Three.js, Anime.js, WAAPI, or a custom runtime.",
+          "Open source: Apache 2.0 license, with no per-render fees or commercial-use thresholds."
+        ],
+        "categories": [
+          "AI Agent",
+          "多媒體",
+          "遊戲 / 圖形"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "agent-skills",
+          "ai",
+          "ai-agents",
+          "ai-video",
+          "ai-video-editor",
+          "animation",
+          "claude-code",
+          "ffmpeg"
+        ],
+        "image": "https://camo.githubusercontent.com/ca410c1e3c44178eb4c3065eaa0bbb41401a6b6452c74a3f167495b7b7318369/68747470733a2f2f7374617469632e68657967656e2e61692f68797065726672616d65732d6f73732f726561646d652f323032362d31312f6865726f2d73747564696f2d696e74726f2d76312e77656270",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/heygen-com/hyperframes",
+        "homepage": "https://hyperframes.studio",
+        "license": "Apache-2.0",
+        "created_at": "2026-03-10T01:51:06Z",
+        "open_issues": 291,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/65394575?v=4",
+        "description_zh": "開源 AI 影片編輯器：編輯您自己的素材，或使用 Claude Code、Codex 或免費的 Studio app 來建立與重製任何影片。撰寫 HTML，渲染 MP4。由 HeyGen 提供。",
+        "intro_zh": "開源 AI 影片編輯器：建立、編輯、重製。",
+        "features_zh": [
+          "HTML 原生：使用 HTML、CSS 與 JavaScript 以程式化方式製作影片；組合（compositions）即是帶有 data attributes 的 HTML 檔案。",
+          "Agent 友善：Agent 本來就會撰寫 HTML，且 CLI 預設為非互動模式。",
+          "具決定性（Deterministic）：相同的輸入，相同的影格，相同的輸出。專為 CI、迴歸測試與自動化渲染而設計。",
+          "無需建置步驟：index.html 組合可以直接播放，並能在瀏覽器中直接預覽。",
+          "基於 Adapter 的動畫：導入 GSAP、CSS animations、Lottie、Three.js、Anime.js、WAAPI 或自定義的 runtime。",
+          "開源：Apache 2.0 授權，沒有每次渲染的費用或商業使用門檻。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen."
+      },
+      "summary_date": "2026-12-15",
+      "last": {
+        "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+        "language": "TypeScript",
+        "stars": 104139,
+        "url": "https://github.com/heygen-com/hyperframes"
+      }
+    },
+    "horizon-rust/horizon": {
+      "first_seen": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ],
+      "summary": {
+        "intro": "Minecraft 26.3, rewritten from scratch in Rust. Play on existing worlds and servers.",
+        "features": [
+          "Vanilla Minecraft: survival, creative and hardcore in every dimension, with the same terrain, mobs, villagers and redstone.",
+          "Multiplayer: play on vanilla and Horizon servers or over LAN, or share your world with friends by invite code. You can host a server too.",
+          "Mods: Horizon's own mod system, with mods like zoom and a minimap, and shader packs. Browse the catalogue or make a mod .",
+          "Beyond vanilla: terrain up to 1,024 chunks away, HDR, controller support, graphics presets and dynamic lights.",
+          "Dedicated server: Server software for high performance, low memory usage, and near instant startup. See the server benchmark ."
+        ],
+        "categories": [
+          "遊戲 / 圖形",
+          "系統 / 底層"
+        ],
+        "kind": "",
+        "topics": [
+          "game-engine",
+          "gamedev",
+          "linux",
+          "minecraft",
+          "minecraft-java",
+          "reimplementation",
+          "rust",
+          "voxel"
+        ],
+        "image": "https://raw.githubusercontent.com/horizon-rust/horizon/HEAD/docs/media/readme/title-light.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/horizon-rust/horizon",
+        "homepage": "https://playhorizon.dev",
+        "license": "NOASSERTION",
+        "created_at": "2026-10-03T17:08:48Z",
+        "open_issues": 1888,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/349008135?v=4",
+        "description_zh": "使用 Rust 重寫的 Minecraft 26.3。",
+        "intro_zh": "使用 Rust 從零開始重寫的 Minecraft 26.3。可在現有的世界與伺服器上遊玩。",
+        "features_zh": [
+          "Vanilla Minecraft：在每個維度中提供生存、創造與極限模式，擁有相同的地形、mobs、村民與 redstone。",
+          "多人遊戲：可在 vanilla 與 Horizon 伺服器上遊玩，或透過 LAN 遊玩，亦可透過邀請碼與朋友分享你的世界。你也可以架設伺服器。",
+          "Mods：Horizon 自有的 mod 系統，包含 zoom 與 minimap 等 mods，以及 shader packs。瀏覽目錄或製作一個 mod。",
+          "超越 vanilla：地形渲染距離可達 1,024 chunks、HDR、控制器支援、圖形預設值與動態光源。",
+          "專用伺服器：具備高效能、低記憶體佔用與近乎即時啟動的伺服器軟體。查看伺服器 benchmark。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Minecraft 26.3 rewritten in Rust."
+      },
+      "summary_date": "2026-12-15",
+      "last": {
+        "description": "Minecraft 26.3 rewritten in Rust.",
+        "language": "Rust",
+        "stars": 12883,
+        "url": "https://github.com/horizon-rust/horizon"
+      }
+    },
+    "openai/skills": {
+      "first_seen": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ],
+      "summary": {
+        "intro": "This repository is deprecated. For current Codex skill and plugin examples, use the OpenAI Plugins repository . If you want to add your own skills to Codex, follow the Build plugins guide, which includes instructions for creating a skill-only plugin.",
+        "features": [],
+        "categories": [
+          "AI Agent"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/openai/skills",
+        "homepage": "",
+        "license": "",
+        "created_at": "2025-11-25T06:25:42Z",
+        "open_issues": 305,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "description_zh": "Codex Skills Catalog",
+        "intro_zh": "此 repository 已棄用。若要查看目前的 Codex skill 與 plugin 範例，請使用 OpenAI Plugins repository。如果您想為 Codex 加入自己的 skills，請遵循 Build plugins guide，其中包含了建立僅含 skill 的 plugin 的說明。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Skills Catalog for Codex"
+      },
+      "summary_date": "2026-12-15",
+      "last": {
+        "description": "Skills Catalog for Codex",
+        "language": "Python",
+        "stars": 29850,
+        "url": "https://github.com/openai/skills"
+      }
+    },
+    "qbittorrent/qBittorrent": {
+      "first_seen": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ],
+      "summary": {
+        "intro": "qBittorrent is a BitTorrent client programmed in C++ / Qt that uses libtorrent (sometimes called libtorrent-rasterbar) by Arvid Norberg.",
+        "features": [],
+        "categories": [],
+        "kind": "應用程式",
+        "topics": [
+          "bittorrent",
+          "bittorrent-client",
+          "c-plus-plus",
+          "crossplatform",
+          "torrent",
+          "torrent-client"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/qbittorrent/qBittorrent",
+        "homepage": "https://www.qbittorrent.org",
+        "license": "NOASSERTION",
+        "created_at": "2012-02-04T09:37:46Z",
+        "open_issues": 2823,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/2131270?v=4",
+        "description_zh": "qBittorrent BitTorrent 用戶端",
+        "intro_zh": "qBittorrent 是一款使用 C++ / Qt 編寫的 BitTorrent 用戶端，並採用了由 Arvid Norberg 開發的 libtorrent（有時稱為 libtorrent-rasterbar）。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "qBittorrent BitTorrent client"
+      },
+      "summary_date": "2026-12-15",
+      "last": {
+        "description": "qBittorrent BitTorrent client",
+        "language": "C++",
+        "stars": 42597,
+        "url": "https://github.com/qbittorrent/qBittorrent"
+      }
+    },
+    "openai/openai-cookbook": {
+      "first_seen": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ],
+      "summary": {
+        "intro": "Example code and guides for accomplishing common tasks with the OpenAI API . To run these examples, you'll need an OpenAI account and associated API key ( create a free account here ). Set an environment variable called OPENAI_API_KEY with your API key.",
+        "features": [],
+        "categories": [
+          "大型語言模型 / LLM",
+          "後端 / API"
+        ],
+        "kind": "",
+        "topics": [
+          "chatgpt",
+          "gpt-4",
+          "openai",
+          "openai-api"
+        ],
+        "image": "https://raw.githubusercontent.com/openai/openai-cookbook/HEAD/images/openai-cookbook-white.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/openai/openai-cookbook",
+        "homepage": "https://cookbook.openai.com",
+        "license": "MIT",
+        "created_at": "2022-03-11T02:08:53Z",
+        "open_issues": 426,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "description_zh": "使用 OpenAI API 的範例與指南",
+        "intro_zh": "使用 OpenAI API 完成常見任務的範例程式碼與指南。若要執行這些範例，您需要一個 OpenAI 帳戶及關聯的 API key（在此建立免費帳戶）。請將您的 API key 設定為名為 OPENAI_API_KEY 的環境變數。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Examples and guides for using the OpenAI API"
+      },
+      "summary_date": "2026-12-15",
+      "last": {
+        "description": "Examples and guides for using the OpenAI API",
+        "language": "Jupyter Notebook",
+        "stars": 78117,
+        "url": "https://github.com/openai/openai-cookbook"
+      }
+    },
+    "Genymobile/scrcpy": {
+      "first_seen": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ],
+      "summary": {
+        "intro": "This GitHub repo ( https://github.com/Genymobile/scrcpy ) is the only official source for the project. Do not download releases from random websites, even if their name contains scrcpy .",
+        "features": [
+          "lightness : native, displays only the device screen",
+          "performance : 30~120fps, depending on the device",
+          "quality : 1920×1080 or above",
+          "low latency : 35~70ms",
+          "low startup time : ~1 second to display the first image",
+          "non-intrusiveness : nothing is left installed on the Android device"
+        ],
+        "categories": [
+          "行動開發",
+          "多媒體"
+        ],
+        "kind": "",
+        "topics": [
+          "android",
+          "c",
+          "camera",
+          "ffmpeg",
+          "libav",
+          "mirroring",
+          "recording",
+          "screen"
+        ],
+        "image": "https://raw.githubusercontent.com/Genymobile/scrcpy/HEAD/assets/screenshot-debian-600.jpg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/Genymobile/scrcpy",
+        "homepage": "",
+        "license": "Apache-2.0",
+        "created_at": "2017-11-21T18:00:27Z",
+        "open_issues": 2960,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/3427627?v=4",
+        "description_zh": "顯示並控制您的 Android 裝置",
+        "intro_zh": "這個 GitHub repo ( https://github.com/Genymobile/scrcpy ) 是該專案唯一的官方來源。請勿從隨機網站下載 releases，即使其名稱包含 scrcpy 。",
+        "features_zh": [
+          "lightness : native，僅顯示裝置螢幕",
+          "performance : 30~120fps，取決於裝置",
+          "quality : 1920×1080 或以上",
+          "low latency : 35~70ms",
+          "low startup time : 約 1 秒即可顯示第一張影像",
+          "non-intrusiveness : Android 裝置上不會留下任何安裝內容"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Display and control your Android device"
+      },
+      "summary_date": "2026-12-15",
+      "last": {
+        "description": "Display and control your Android device",
+        "language": "C",
+        "stars": 157784,
+        "url": "https://github.com/Genymobile/scrcpy"
       }
     }
   }
