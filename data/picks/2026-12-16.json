@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-16",
+  "full_name": "BitterSecurity/Decepticon",
+  "reason": "星數暴增的自主駭客代理，結合 AI 與資安攻防的新奇工具。",
+  "repo": {
+    "full_name": "BitterSecurity/Decepticon",
+    "url": "https://github.com/BitterSecurity/Decepticon",
+    "description": "Autonomous Hacking Agent for Red Team",
+    "description_zh": "用於 Red Team 的自主駭客代理 (Autonomous Hacking Agent)",
+    "language": "Python",
+    "stars": 15589,
+    "stars_period": 1689,
+    "forks": 2798,
+    "license": "Apache-2.0",
+    "categories": [
+      "資訊安全",
+      "AI Agent",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/211282590?v=4",
+    "homepage": "https://decepticon.red",
+    "image": "https://raw.githubusercontent.com/BitterSecurity/Decepticon/HEAD/assets/logo_banner.png",
+    "rank": 1
+  },
+  "card": {
+    "hook": "一天狂漲 1689 星！🔥",
+    "tagline": "結合 LLM 的自主駭客代理，讓 AI 幫你跑 Red Team 攻防測試。",
+    "points": [
+      {
+        "icon": "🤖",
+        "title": "自主執行任務",
+        "text": "不只是腳本，AI 能自主規劃駭客攻擊路徑。"
+      },
+      {
+        "icon": "🦀",
+        "title": "全面 Rust 化",
+        "text": "正在移植 Rust 提升效能，支援多種作業系統。"
+      },
+      {
+        "icon": "🛡️",
+        "title": "Red Team 神器",
+        "text": "專為資安攻防設計，自動化模擬真實攻擊情境。"
+      }
+    ],
+    "audience": "資安研究員、Red Teamer、AI 開發者",
+    "image_prompt": "A mechanical metallic scorpion with glowing neon circuits crawling through a digital dark void. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#RedTeam",
+    "#AIagent",
+    "#LLM",
+    "#Rust",
+    "#資安攻防"
+  ],
+  "image": "picks/2026-12-16.jpg"
+}

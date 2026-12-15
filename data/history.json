@@ -126,7 +126,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-03",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-16"
       ],
       "summary": {
         "intro": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.",
@@ -151,20 +152,20 @@
         "homepage": "",
         "license": "MIT",
         "created_at": "2025-10-09T19:45:18Z",
-        "open_issues": 379,
+        "open_issues": 242,
         "owner_avatar": "https://avatars.githubusercontent.com/u/45416?v=4",
-        "description_zh": "一套行之有效的 Agentic skills framework 與軟體開發方法論。",
+        "description_zh": "一套行之有效的 Agentic skills 框架與軟體開發方法論。",
         "intro_zh": "Superpowers 是一套為您的 coding agents 量身打造的完整軟體開發方法論，建立在一組可組合的 skills 以及確保您的 agent 會使用這些 skills 的初始指令之上。",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "An agentic skills framework & software development methodology that works."
       },
-      "summary_date": "2026-12-02",
+      "summary_date": "2026-12-16",
       "last": {
         "description": "An agentic skills framework & software development methodology that works.",
         "language": "Shell",
-        "stars": 333337,
+        "stars": 338407,
         "url": "https://github.com/obra/superpowers"
       }
     },
@@ -1463,7 +1464,8 @@
         "2026-11-08",
         "2026-11-11",
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-16"
       ],
       "summary": {
         "intro": "My agent skills that I use every day to do real engineering - not vibe coding.",
@@ -1479,20 +1481,20 @@
         "homepage": "https://aihero.dev/skills",
         "license": "MIT",
         "created_at": "2026-02-03T11:15:53Z",
-        "open_issues": 248,
+        "open_issues": 228,
         "owner_avatar": "https://avatars.githubusercontent.com/u/28293365?v=4",
-        "description_zh": "專業工程師的技能。直接取自我的 .agents 目錄。",
+        "description_zh": "真實工程師所需的技能。直接取自我的 .agents 目錄。",
         "intro_zh": "我每天用來進行真實工程（而非 vibe coding）的 agent 技能。",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "Skills for Real Engineers. Straight from my .agents directory."
       },
-      "summary_date": "2026-12-05",
+      "summary_date": "2026-12-16",
       "last": {
         "description": "Skills for Real Engineers. Straight from my .agents directory.",
         "language": "Shell",
-        "stars": 340479,
+        "stars": 348089,
         "url": "https://github.com/mattpocock/skills"
       }
     },
@@ -1913,7 +1915,8 @@
         "2026-11-02",
         "2026-11-03",
         "2026-11-04",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-16"
       ],
       "summary": {
         "intro": "Kronos is the first open-source foundation model for financial candlesticks (K-lines), trained on data from over 45 global exchanges .",
@@ -1948,7 +1951,7 @@
       "last": {
         "description": "Kronos: A Foundation Model for the Language of Financial Markets",
         "language": "Python",
-        "stars": 49059,
+        "stars": 49401,
         "url": "https://github.com/shiyu-coder/Kronos"
       }
     },
@@ -8895,17 +8898,18 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-16"
       ],
       "summary": {
-        "intro": "Project status: Decepticon is being fully ported to Rust. A desktop app for Windows, Linux, and macOS is in preparation. The current OSS CLI/TUI remains available for local use with Docker Compose.",
+        "intro": "Project status: We’re porting all of Decepticon to Rust. We’re also building a desktop app for Windows, Linux, and macOS.",
         "features": [],
         "categories": [
           "資訊安全",
           "AI Agent",
           "大型語言模型 / LLM"
         ],
-        "kind": "命令列工具",
+        "kind": "應用程式",
         "topics": [
           "agent",
           "ai",
@@ -8922,20 +8926,20 @@
         "homepage": "https://decepticon.red",
         "license": "Apache-2.0",
         "created_at": "2025-06-06T12:55:02Z",
-        "open_issues": 13,
+        "open_issues": 50,
         "owner_avatar": "https://avatars.githubusercontent.com/u/211282590?v=4",
         "description_zh": "用於 Red Team 的自主駭客代理 (Autonomous Hacking Agent)",
-        "intro_zh": "專案狀態：Decepticon 正在全面移植至 Rust。適用於 Windows、Linux 與 macOS 的桌面應用程式正在籌備中。目前的 OSS CLI/TUI 仍可透過 Docker Compose 進行本地使用。",
+        "intro_zh": "專案狀態：我們正在將 Decepticon 全部移植到 Rust。我們也正在為 Windows、Linux 和 macOS 開發桌面應用程式。",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "Autonomous Hacking Agent for Red Team"
       },
-      "summary_date": "2026-12-07",
+      "summary_date": "2026-12-16",
       "last": {
         "description": "Autonomous Hacking Agent for Red Team",
         "language": "Python",
-        "stars": 11283,
+        "stars": 15589,
         "url": "https://github.com/BitterSecurity/Decepticon"
       }
     },
@@ -9746,7 +9750,8 @@
         "2026-12-12",
         "2026-12-13",
         "2026-12-14",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-16"
       ],
       "summary": {
         "intro": "A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.",
@@ -9800,7 +9805,7 @@
       "last": {
         "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
         "language": "JavaScript",
-        "stars": 40310,
+        "stars": 41060,
         "url": "https://github.com/mksglu/context-mode"
       }
     },
@@ -10069,7 +10074,8 @@
         "2026-12-11",
         "2026-12-13",
         "2026-12-14",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-16"
       ],
       "summary": {
         "intro": "The self-improving AI agent built by Nous Research . It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.",
@@ -10114,7 +10120,7 @@
       "last": {
         "description": "The agent that grows with you",
         "language": "Python",
-        "stars": 272290,
+        "stars": 272895,
         "url": "https://github.com/NousResearch/hermes-agent"
       }
     },
@@ -10635,7 +10641,8 @@
       "dates": [
         "2026-12-13",
         "2026-12-14",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-16"
       ],
       "summary": {
         "intro": "汇聚本子、里番、JAV、写真、视频、小说与游戏，跨站检索与内容管理贯穿阅读、观看和收藏。",
@@ -10678,7 +10685,7 @@
       "last": {
         "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
         "language": "TypeScript",
-        "stars": 14919,
+        "stars": 17215,
         "url": "https://github.com/twobirdsfly/Hentai-Park"
       }
     },
@@ -10904,7 +10911,8 @@
     "heygen-com/hyperframes": {
       "first_seen": "2026-12-15",
       "dates": [
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-16"
       ],
       "summary": {
         "intro": "The open-source AI video editor: create, edit, remake.",
@@ -10958,14 +10966,15 @@
       "last": {
         "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
         "language": "TypeScript",
-        "stars": 104139,
+        "stars": 106427,
         "url": "https://github.com/heygen-com/hyperframes"
       }
     },
     "horizon-rust/horizon": {
       "first_seen": "2026-12-15",
       "dates": [
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-16"
       ],
       "summary": {
         "intro": "Minecraft 26.3, rewritten from scratch in Rust. Play on existing worlds and servers.",
@@ -11016,7 +11025,7 @@
       "last": {
         "description": "Minecraft 26.3 rewritten in Rust.",
         "language": "Rust",
-        "stars": 12883,
+        "stars": 13821,
         "url": "https://github.com/horizon-rust/horizon"
       }
     },
@@ -11197,6 +11206,111 @@
         "language": "C",
         "stars": 157784,
         "url": "https://github.com/Genymobile/scrcpy"
+      }
+    },
+    "danieldaeschle/rusty-teams": {
+      "first_seen": "2026-12-16",
+      "dates": [
+        "2026-12-16"
+      ],
+      "summary": {
+        "intro": "A native Microsoft Teams client, written in Rust. Runs on Windows, Linux and macOS. Just sign in.",
+        "features": [
+          "Pin order, chat folders, hidden teams, Muted and Meeting chats sections",
+          "Channel posts as in Teams: one card per post, latest replies, inline reply, posts with a subject",
+          "Channel tabs, Shared tab, per-channel notifications",
+          "Read receipts, typing indicator, presence, own status and status message",
+          "Activity feed for messages, @mentions and reactions",
+          "Offline full-text search, Ctrl+K switcher"
+        ],
+        "categories": [
+          "系統 / 底層"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "artcraft",
+          "gpui",
+          "ms-teams",
+          "rust"
+        ],
+        "image": "https://raw.githubusercontent.com/danieldaeschle/rusty-teams/HEAD/crates/app/assets/icon/teams-fast-256.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/danieldaeschle/rusty-teams",
+        "homepage": "https://danieldaeschle.github.io/rusty-teams/",
+        "license": "MIT",
+        "created_at": "2026-10-07T16:00:48Z",
+        "open_issues": 184,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/30751516?v=4",
+        "description_zh": "一款快速、原生的 Microsoft Teams 聊天用戶端。",
+        "intro_zh": "一款使用 Rust 編寫的原生 Microsoft Teams 用戶端。可在 Windows、Linux 與 macOS 上執行。只需登入即可。",
+        "features_zh": [
+          "置頂順序、聊天資料夾、隱藏的 Teams、已靜音與會議聊天區塊",
+          "與 Teams 相同的頻道貼文：每則貼文一張卡片、最新回覆、內嵌回覆、帶有主題的貼文",
+          "頻道分頁、共用分頁、各頻道通知",
+          "已讀回執、正在輸入指示器、狀態、個人狀態與狀態訊息",
+          "用於訊息、@提及與反應的活動饋送",
+          "離線全文搜尋、Ctrl+K 切換器"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "A fast, native Microsoft Teams chat client."
+      },
+      "summary_date": "2026-12-16",
+      "last": {
+        "description": "A fast, native Microsoft Teams chat client.",
+        "language": "Rust",
+        "stars": 1711,
+        "url": "https://github.com/danieldaeschle/rusty-teams"
+      }
+    },
+    "openai/plugins": {
+      "first_seen": "2026-12-16",
+      "dates": [
+        "2026-12-16"
+      ],
+      "summary": {
+        "intro": "This repository contains a curated collection of Codex plugin examples.",
+        "features": [
+          "plugins/figma for use_figma , Code to Canvas, Code Connect, and design system rules",
+          "plugins/notion for planning, research, meetings, and knowledge capture",
+          "plugins/build-ios-apps for SwiftUI implementation, refactors, performance, and debugging",
+          "plugins/build-macos-apps for macOS SwiftUI/AppKit workflows, build/run/debug loops, and packaging guidance",
+          "plugins/build-web-apps for deployment, UI, payments, and database workflows",
+          "plugins/expo for Expo and React Native apps, SDK upgrades, EAS workflows, and Codex Run actions"
+        ],
+        "categories": [
+          "大型語言模型 / LLM"
+        ],
+        "kind": "外掛 / 擴充套件",
+        "topics": [],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/openai/plugins",
+        "homepage": "",
+        "license": "",
+        "created_at": "2026-03-04T21:52:32Z",
+        "open_issues": 71,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "description_zh": "OpenAI Plugins",
+        "intro_zh": "此 repository 包含精選的 Codex plugin 範例集合。",
+        "features_zh": [
+          "plugins/figma 用於 use_figma、Code to Canvas、Code Connect 以及設計系統規則 (design system rules)",
+          "plugins/notion 用於規劃、研究、會議以及知識擷取 (knowledge capture)",
+          "plugins/build-ios-apps 用於 SwiftUI 實作、重構 (refactors)、效能優化與除錯 (debugging)",
+          "plugins/build-macos-apps 用於 macOS SwiftUI/AppKit 工作流、建置/執行/除錯迴圈 (build/run/debug loops) 以及打包指南 (packaging guidance)",
+          "plugins/build-web-apps 用於部署、UI、支付以及資料庫工作流",
+          "plugins/expo 用於 Expo 與 React Native 應用程式、SDK 升級、EAS 工作流以及 Codex Run actions"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "OpenAI Plugins"
+      },
+      "summary_date": "2026-12-16",
+      "last": {
+        "description": "OpenAI Plugins",
+        "language": "JavaScript",
+        "stars": 9078,
+        "url": "https://github.com/openai/plugins"
       }
     }
   }

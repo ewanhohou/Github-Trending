@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-16-model",
+  "day": "2026-12-16",
+  "kind": "model",
+  "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "repo": {
+    "full_name": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "categories": [
+      "大型語言模型 / LLM"
+    ]
+  },
+  "card": {
+    "hook": "DeepSeek 又出神作！看圖聊天超強",
+    "tagline": "DeepSeek-V4.1-Flash-1214 是能看懂圖片、反應超快的開源多模態模型。",
+    "points": [
+      {
+        "icon": "👁️",
+        "title": "視覺理解力",
+        "text": "不只能聊天，還能直接看圖說故事。"
+      },
+      {
+        "icon": "⚡",
+        "title": "反應速度快",
+        "text": "優化 Tool Calling，任務完成時間大幅縮短。"
+      },
+      {
+        "icon": "🔓",
+        "title": "MIT 授權",
+        "text": "開源模型，可以下載到自己電腦跑。"
+      }
+    ],
+    "audience": "AI 開發者與想跑本地模型的人",
+    "image_prompt": "A high-speed lightning bolt striking a colorful glass eye. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "title": "🤗 本週 AI 模型",
+  "summary": [
+    "<a href=\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214\">deepseek-ai/DeepSeek-V4.1-Flash-1214</a>｜看圖聊天"
+  ],
+  "image": "picks/2026-12-16-model.jpg",
+  "reply": "🔗 模型頁面：https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "ig_link": "🔗 Hugging Face：huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "tags": [
+    "#DeepSeekV41",
+    "#多模態模型",
+    "#看圖聊天",
+    "#LLM",
+    "#AI開發者"
+  ],
+  "brief": "這次介紹的是 Hugging Face 上這週最熱門的開源 AI 模型（不是 GitHub 專案），可以下載到自己的電腦或伺服器上跑。\n模型：deepseek-ai/DeepSeek-V4.1-Flash-1214\n作者：DeepSeek\n用途：看圖聊天\n參數量：763B\n授權：mit\n讚數：2742，最近 30 天下載 22018 次\n建立日期：2026-12-12\n模型說明（英文，節錄）：# DeepSeek-V4.1-Flash-1214 ## Introduction **DeepSeek-V4.1-Flash-1214** is an upgraded release building on [**DeepSeek-V4.1-Flash**](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) and [**DeepSeek-V4.1-Flash-1017**](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017), systematically addressing key limitations from earlier versions. Across our benchmarks, DeepSeek-V4.1-Flash-1214 achieves overall performance on par with open-source models several times its size, though it still trails leading proprietary models. | Benchmark | DS-V4.1-Flash-1214 | DS-V4.1-Flash-1017 | Minimax M4 | Kimi K3.1 Pro | GPT 6.2 Sol | Claude Opus 5.5 | | :--- | :---: | :---: | :---: | :---: | :---: | :---: | | Terminal-Bench 4.1 | 61.1 | 39.2 | 56.6 | 68.2 | 61.5 | 66.4 | | Terminal-Bench Science 0.1 | 46.5 | 11.3 | 42.9 | 38.1 | 67.1 | 63.3 | | SWE-sweep | 13.1 | 4.9 | 3.9 | 2.9 | 11.6 | 10.1 | | OSWorld V2.1 | 83.3 * | 74.9 * | 80.0 | 79.6 | 75.5 * | 87.2 * | | THU-ResearchMath | 65.7 | 42.7 | 44.3 | 53.9 | 86.2 | 81.3 | _Coding-agent benchmarks for DeepSeek-V4.1-Flash-1214 are evaluated using the Claude Code harness. On OSWorld V2.1, scores marked with * are evaluated on the official offline subset (82 tasks without internet access) to prevent models from retrieving answers online; unmarked scores are cited from their respective official reports. THU-ResearchMath is a private benchmark from Tsinghua University comprising 65 research-level mathematics problems._ Compared with DeepSeek-V4.1-Flash-1017, DeepSeek-V4.1-Flash-1214 keeps total output length comparable while using parallel tool calling to substantially reduce tool-call round trips and wait time, dramatically shortening end-to-end task completion time. *Substantial improvement in the performance–wall-clock time Pareto frontier on coding (DeepSWE v1.1) and long-horizon (Terminal-Bench 4.1) tasks.* ## Prompt Encoding The [`encoding`](encoding/README.md) folder contains a self-contained Python reference implementation (`encoding.py`) with test cases for multi-turn conversations, tool calling, thinking mode, numeric reasoning effort, mid-conversation system messages, and interleaved image content. We also include a Jinja-format chat template ([`chat_template.jinja`](chat_template.jinja)) for reference only; in case of any discrepancy, the `encoding` implementation is authoritative. For production use, we additionally release [deepseek-recipe](https://github.com/deepseek-ai/deepseek-recipe), a set of Rust libraries with Python bindings that provides the same prompt format as a maintained, protocol-aware toolkit. It converts Messages, Chat Completions, and Responses API requests into the Conversation format, encodes them into DeepSeek V4 and V4.1 prompts or token IDs, and parses model output back into complete or streamed responses — covering thinking, tool calls, images, and generation settings. Model inference, tool execution, and HTTP transport are left to the caller. ## Minimal Inference Please refer to the [`inference`](inference/README.md) folder for instructions on weight conversion and running inference locally. **Recommended sampling parameters:** | Parameter | Value | | :--- | :--- | | `temperature` | 1.0 | | `top_p` | 1.0 | | `context_window` | 1M tokens | | `max_tokens` | ≥ 256K | ## License This repository and the model weights are licensed under the [MIT License](LICENSE). ## Citation ## Contact If you have any questions, please raise an issue or contact us at [service@deepsee…"
+}
