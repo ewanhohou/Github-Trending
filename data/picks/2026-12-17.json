@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-17",
+  "full_name": "mattpocock/skills",
+  "reason": "星數暴增且專注於真實工程師所需的 Agent 實戰技能。",
+  "repo": {
+    "full_name": "mattpocock/skills",
+    "url": "https://github.com/mattpocock/skills",
+    "description": "Skills for Real Engineers. Straight from my .agents directory.",
+    "description_zh": "真實工程師所需的技能。直接取自我的 .agents 目錄。",
+    "language": "Shell",
+    "stars": 349583,
+    "stars_period": 1313,
+    "forks": 29648,
+    "license": "MIT",
+    "categories": [
+      "AI Agent"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/28293365?v=4",
+    "homepage": "https://aihero.dev/skills",
+    "image": "https://camo.githubusercontent.com/15f6932811cc4e2d54fe716ade2cd99b945f77804cfe72c9e2e1bab7c55f12a0/68747470733a2f2f7265732e636c6f7564696e6172792e636f6d2f746f74616c2d747970657363726970742f696d6167652f75706c6f61642f76313737373338323237372f736b696c6c2d7265706f2d6c696768745f32782e706e67",
+    "rank": 5
+  },
+  "card": {
+    "hook": "一天暴增 1313 星！🔥",
+    "tagline": "拒絕 Vibe Coding，這是一套真實工程師每天都在用的 AI Agent 實戰技能集。",
+    "points": [
+      {
+        "icon": "🛠️",
+        "title": "拒絕空談",
+        "text": "直接從開發者的 .agents 目錄提取，全是實戰派。"
+      },
+      {
+        "icon": "🤖",
+        "title": "Agent 核心",
+        "text": "專注於 Shell 語言與 AI Agent 的深度整合。"
+      },
+      {
+        "icon": "🚀",
+        "title": "工程實力",
+        "text": "不只是寫程式，而是建立能解決問題的技能流。"
+      }
+    ],
+    "audience": "想從 Vibe Coding 進階的工程師",
+    "image_prompt": "A heavy-duty mechanical toolbox overflowing with glowing blue energy sparks and microchips. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AIAgent技能",
+    "#Shell指令實戰",
+    "#工程師必備",
+    "#AI自動化工程",
+    "#實戰開發技能"
+  ],
+  "image": "picks/2026-12-17.jpg"
+}

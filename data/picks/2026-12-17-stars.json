@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-17-stars",
+  "day": "2026-12-17",
+  "kind": "stars",
+  "quote": "2026-12-10",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/magnitudedev/magnitude\">magnitudedev/magnitude</a> 破 2萬 星（12/10 介紹）"
+  ],
+  "image": "picks/2026-12-17-stars.jpg",
+  "repo": {
+    "full_name": "magnitudedev/magnitude",
+    "url": "https://github.com/magnitudedev/magnitude",
+    "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+    "description_zh": "開源推論引擎，可將模型分散到您的 GPU、RAM 與 SSD，讓它們能在一般的 Mac 與 PC 上執行。支援 Apple Silicon、NVIDIA、AMD、Intel 或僅使用 CPU。",
+    "language": "Rust",
+    "stars": 21212,
+    "stars_period": 1598,
+    "forks": 1244,
+    "license": "Apache-2.0",
+    "categories": [
+      "大型語言模型 / LLM"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/199500616?v=4",
+    "homepage": "https://magnitude.dev",
+    "image": "https://raw.githubusercontent.com/magnitudedev/magnitude/HEAD/assets/brand/icon-light.svg",
+    "rank": 1
+  },
+  "tags": [
+    "#LLM推論引擎",
+    "#分散式運算",
+    "#Rust語言",
+    "#在地化AI",
+    "#硬體優化"
+  ],
+  "milestone": 20000
+}
