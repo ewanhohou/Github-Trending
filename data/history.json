@@ -127,7 +127,8 @@
         "2026-12-02",
         "2026-12-03",
         "2026-12-04",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-18"
       ],
       "summary": {
         "intro": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.",
@@ -165,7 +166,7 @@
       "last": {
         "description": "An agentic skills framework & software development methodology that works.",
         "language": "Shell",
-        "stars": 338407,
+        "stars": 339779,
         "url": "https://github.com/obra/superpowers"
       }
     },
@@ -1466,7 +1467,8 @@
         "2026-12-05",
         "2026-12-06",
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "summary": {
         "intro": "My agent skills that I use every day to do real engineering - not vibe coding.",
@@ -1495,7 +1497,7 @@
       "last": {
         "description": "Skills for Real Engineers. Straight from my .agents directory.",
         "language": "Shell",
-        "stars": 349583,
+        "stars": 350839,
         "url": "https://github.com/mattpocock/skills"
       }
     },
@@ -8901,7 +8903,8 @@
         "2026-12-09",
         "2026-12-10",
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "summary": {
         "intro": "Project status: We’re porting all of Decepticon to Rust. We’re also building a desktop app for Windows, Linux, and macOS.",
@@ -8941,7 +8944,7 @@
       "last": {
         "description": "Autonomous Hacking Agent for Red Team",
         "language": "Python",
-        "stars": 17921,
+        "stars": 19172,
         "url": "https://github.com/BitterSecurity/Decepticon"
       }
     },
@@ -11216,7 +11219,8 @@
       "first_seen": "2026-12-16",
       "dates": [
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "summary": {
         "intro": "A native Microsoft Teams client, written in Rust. Runs on Windows, Linux and macOS. Just sign in.",
@@ -11264,7 +11268,7 @@
       "last": {
         "description": "A fast, native Microsoft Teams chat client.",
         "language": "Rust",
-        "stars": 2605,
+        "stars": 3057,
         "url": "https://github.com/danieldaeschle/rusty-teams"
       }
     },
@@ -11272,7 +11276,8 @@
       "first_seen": "2026-12-16",
       "dates": [
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "summary": {
         "intro": "This repository contains a curated collection of Codex plugin examples.",
@@ -11315,14 +11320,15 @@
       "last": {
         "description": "OpenAI Plugins",
         "language": "JavaScript",
-        "stars": 10081,
+        "stars": 11228,
         "url": "https://github.com/openai/plugins"
       }
     },
     "shanraisshan/claude-code-best-practice": {
       "first_seen": "2026-12-17",
       "dates": [
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "summary": {
         "intro": "Visit the How to Use section to take full advantage of this repo.",
@@ -11370,14 +11376,15 @@
       "last": {
         "description": "from vibe coding to agentic engineering - practice makes claude perfect",
         "language": "HTML",
-        "stars": 71276,
+        "stars": 72497,
         "url": "https://github.com/shanraisshan/claude-code-best-practice"
       }
     },
     "Zaneris/passenger": {
       "first_seen": "2026-12-17",
       "dates": [
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "summary": {
         "intro": "Debugger, profiler and Hot Reload, built in. The free IDE for C# and .NET: step back from any stop through what led to it, read every line's values, change the code while it runs, see where the time and memory go, query and edit your databases, watch your XAML take shape as you type, and debug every service of a compos…",
@@ -11413,25 +11420,25 @@
         "created_at": "2026-10-11T23:52:13Z",
         "open_issues": 161,
         "owner_avatar": "https://avatars.githubusercontent.com/u/1270698?v=4",
-        "description_zh": "一款為 C# 與 .NET 開發的開源 IDE，使用 Avalonia 建構，支援 Windows、macOS 與 Linux：包含由 Roslyn 驅動的編輯器、內建支援 Hot Reload 的除錯器、CPU 與記憶體分析器（profiler）、針對 Avalonia 與 WPF 的 XAML 工具，以及用於 coding agents 的 MCP server。",
-        "intro_zh": "內建除錯器、分析器與 Hot Reload。這款免費的 C# 與 .NET IDE：可以從任何中斷點回溯導致該點的過程、讀取每一行的變數值、在程式執行時修改程式碼、查看時間與記憶體的消耗去向、查詢並編輯您的資料庫、在輸入時即時查看 XAML 的呈現效果，並除錯組成複雜系統的每個服務...",
+        "description_zh": "一款適用於 Windows、macOS 與 Linux 的免費開源 C# 與 .NET IDE：支援回溯偵錯 (step back debugging)、Hot Reload、CPU 與記憶體分析器 (profiler)、資料庫工具、即時 XAML 預覽、Godot 遊戲、Aspire 與容器，以及您的 AI coding agent 可以使用的工具。",
+        "intro_zh": "內建偵錯器 (debugger)、分析器 (profiler) 與 Hot Reload。這款免費的 C# 與 .NET IDE：讓您能從任何中斷點回溯至導致該點的所有過程、讀取每一行的數值、在程式執行時修改程式碼、查看時間與記憶體的去向、查詢並編輯您的資料庫、在輸入時即時觀察 XAML 的成形，並偵錯組成式架構中的每個服務...",
         "features_zh": [
-          "從第一次工作階段開始即支援回溯除錯（Step back debugging）：您除錯的每個程式在執行時都會進行記錄，因此從任何中斷點開始，包含未處理的異常（unhandled exception）在內...",
-          "具備 Hot Reload 功能的除錯器：您的修改會直接套用到執行中的程式、方法回傳的值、Smart Step Into、不會導致中斷的快照點（snapshot points）...",
-          "CPU 與記憶體分析：包含呼叫樹（call trees）、火焰圖（flame graphs）以及堆疊快照（heap snapshots）的比較。",
+          "從第一次工作階段開始即可使用回溯偵錯：您偵錯的每個程式在執行時都會進行記錄，因此從任何中斷點開始，包括未處理的異常 (unhandled exception) 在內...",
+          "具備 Hot Reload 功能的偵錯器：您的修改會直接套用到執行中的程式、方法回傳的數值、Smart Step Into、不會導致中斷的快照點 (snapshot points)...",
+          "CPU 與記憶體分析：包含呼叫樹 (call trees)、火焰圖 (flame graphs) 以及堆積快照 (heap snapshots) 的比較。",
           "用於資料庫的 DB Deck：支援 SQLite、PostgreSQL、SQL Server、MySQL、MongoDB、Redis、DynamoDB、Azure 與 AWS 等，可進行瀏覽與查詢...",
-          "設計器與即時樹狀結構（live trees）：在 Windows 上提供由 Windows Forms 本身繪製的 Windows Forms 設計器，以及針對 Avalonia、WPF 與 .NET MAUI 的 XAML 預覽...",
-          "覆蓋率與持續測試：測試執行所觸及的行數與分支會標記在側邊欄（gutter），且您的修改所觸及的測試會隨著...重新執行。"
+          "設計師與即時樹狀結構 (live trees)：在 Windows 上提供由 Windows Forms 本身繪製的 Windows Forms 設計師，以及 Avalonia、WPF 與 .NET MAUI 的 XAML 預覽...",
+          "覆蓋率與持續測試：測試執行所觸及的行與分支會標記在邊欄 (gutter) 中，且您的修改所觸及的測試會隨著...重新執行。"
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents."
+        "description_src": "A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use."
       },
       "summary_date": "2026-12-17",
       "last": {
-        "description": "An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.",
+        "description": "A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",
         "language": "C#",
-        "stars": 1887,
+        "stars": 2152,
         "url": "https://github.com/Zaneris/passenger"
       }
     },
@@ -11547,7 +11554,8 @@
     "aquasecurity/trivy": {
       "first_seen": "2026-12-17",
       "dates": [
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "summary": {
         "intro": "Trivy ( pronunciation ) is a comprehensive and versatile security scanner. Trivy has scanners that look for security issues, and targets where it can find those issues.",
@@ -11598,14 +11606,15 @@
       "last": {
         "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
         "language": "Go",
-        "stars": 40479,
+        "stars": 40806,
         "url": "https://github.com/aquasecurity/trivy"
       }
     },
     "gofiber/fiber": {
       "first_seen": "2026-12-17",
       "dates": [
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "summary": {
         "intro": "Fiber is an Express inspired web framework built on top of Fasthttp , the fastest HTTP engine for Go . Designed to ease things up for fast development with zero memory allocation and performance in mind.",
@@ -11657,8 +11666,104 @@
       "last": {
         "description": "⚡️ Express inspired web framework written in Go",
         "language": "Go",
-        "stars": 40675,
+        "stars": 40969,
         "url": "https://github.com/gofiber/fiber"
+      }
+    },
+    "google-gemini/gemini-skills": {
+      "first_seen": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ],
+      "summary": {
+        "intro": "A library of skills for the Gemini API, SDK and model interactions.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "後端 / API"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "gemini",
+          "gemini-api",
+          "skills"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/google-gemini/gemini-skills",
+        "homepage": "https://ai.google.dev/gemini-api/docs",
+        "license": "Apache-2.0",
+        "created_at": "2026-02-06T04:17:28Z",
+        "open_issues": 21,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/161781182?v=4",
+        "description_zh": "Gemini API、SDK 與 model/agent 互動的技能",
+        "intro_zh": "用於 Gemini API、SDK 與 model 互動的技能函式庫。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Skills for the Gemini API, SDK and model/agent interactions"
+      },
+      "summary_date": "2026-12-18",
+      "last": {
+        "description": "Skills for the Gemini API, SDK and model/agent interactions",
+        "language": "Python",
+        "stars": 5944,
+        "url": "https://github.com/google-gemini/gemini-skills"
+      }
+    },
+    "commaai/openpilot": {
+      "first_seen": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ],
+      "summary": {
+        "intro": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system in 325+ supported cars.",
+        "features": [
+          "openpilot observes ISO26262 guidelines, see SAFETY.md for more details.",
+          "openpilot has software-in-the-loop tests that run on every commit.",
+          "The code enforcing the safety model is written in C, see opendbc and panda code rigor for more details.",
+          "opendbc has software-in-the-loop safety tests for every supported car.",
+          "Internally, we have a hardware-in-the-loop test suite that builds and tests openpilot on device.",
+          "panda has additional hardware-in-the-loop tests ."
+        ],
+        "categories": [
+          "系統 / 底層"
+        ],
+        "kind": "",
+        "topics": [
+          "advanced-driver-assistance-systems",
+          "driver-assistance-systems",
+          "robotics"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/commaai/openpilot",
+        "homepage": "https://comma.ai/openpilot",
+        "license": "MIT",
+        "created_at": "2016-11-24T01:33:30Z",
+        "open_issues": 211,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/16128714?v=4",
+        "description_zh": "openpilot 是一個機器人作業系統。目前，它為 300 多款支援的車型升級駕駛輔助系統。",
+        "intro_zh": "openpilot 是一個機器人作業系統。目前，它為 325 多款支援的車型升級駕駛輔助系統。",
+        "features_zh": [
+          "openpilot 遵循 ISO26262 指南，詳情請參閱 SAFETY.md。",
+          "openpilot 擁有在每次 commit 時執行的 software-in-the-loop 測試。",
+          "強制執行安全模型的程式碼是以 C 語言編寫，詳情請參閱 opendbc 與 panda code rigor。",
+          "opendbc 為每款支援的車型都提供了 software-in-the-loop 安全測試。",
+          "在內部，我們擁有一套 hardware-in-the-loop 測試套件，可在裝置上建置並測試 openpilot。",
+          "panda 擁有額外的 hardware-in-the-loop 測試。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars."
+      },
+      "summary_date": "2026-12-18",
+      "last": {
+        "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+        "language": "Python",
+        "stars": 65318,
+        "url": "https://github.com/commaai/openpilot"
       }
     }
   }

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-18-stars",
+  "day": "2026-12-18",
+  "kind": "stars",
+  "quote": "2026-12-05",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/thesysdev/openui\">thesysdev/openui</a> 破 2萬 星（12/5 介紹）"
+  ],
+  "image": "picks/2026-12-18-stars.jpg",
+  "repo": {
+    "full_name": "thesysdev/openui",
+    "url": "https://github.com/thesysdev/openui",
+    "description": "The Open Standard for Generative UI",
+    "description_zh": "Generative UI 的開放標準",
+    "language": "TypeScript",
+    "stars": 24319,
+    "stars_period": 231,
+    "forks": 1196,
+    "license": "MIT",
+    "categories": [
+      "Web 前端",
+      "AI Agent",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/155424887?v=4",
+    "homepage": "https://www.openui.com",
+    "image": "https://raw.githubusercontent.com/thesysdev/openui/HEAD/assets/banner.png",
+    "rank": 3
+  },
+  "tags": [
+    "#GenerativeUI",
+    "#LLM應用",
+    "#TypeScript",
+    "#前端開發",
+    "#AI智能體"
+  ],
+  "milestone": 20000
+}

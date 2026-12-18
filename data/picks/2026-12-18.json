@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-18",
+  "full_name": "shanraisshan/claude-code-best-practice",
+  "reason": "星數暴增且深入探討 Claude Agent 開發實踐，極具話題性。",
+  "repo": {
+    "full_name": "shanraisshan/claude-code-best-practice",
+    "url": "https://github.com/shanraisshan/claude-code-best-practice",
+    "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+    "description_zh": "從 vibe coding 到 agentic engineering — 實踐讓 Claude 趨於完美",
+    "language": "HTML",
+    "stars": 72497,
+    "stars_period": 1265,
+    "forks": 7099,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "自動化 / 爬蟲"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/11731897?v=4",
+    "homepage": "https://linkedin.com/in/shanraisshan",
+    "image": "https://raw.githubusercontent.com/shanraisshan/claude-code-best-practice/HEAD/!/root/boris-slider.gif",
+    "rank": 3
+  },
+  "card": {
+    "hook": "一天狂漲 1265 星！Claude 玩家必看",
+    "tagline": "從隨便寫寫到 Agentic Engineering，把 Claude Code 玩到極致的實踐指南。",
+    "points": [
+      {
+        "icon": "🔌",
+        "title": "強大 Plugin",
+        "text": "直接在 Claude Code 內用斜線指令跑其他模型。"
+      },
+      {
+        "icon": "🛠️",
+        "title": "MCP 工具化",
+        "text": "透過 Model Context Protocol 把其他模型變工具。"
+      },
+      {
+        "icon": "🔀",
+        "title": "靈活 Router",
+        "text": "隨時切換 API Endpoint 到不同的 Provider。"
+      }
+    ],
+    "audience": "想開發高效 AI Agent 的工程師",
+    "image_prompt": "A Swiss Army knife made of glowing blue energy circuits. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#ClaudeCode",
+    "#AIAgent",
+    "#MCP",
+    "#VibeCoding",
+    "#LLM實踐"
+  ],
+  "image": "picks/2026-12-18.jpg"
+}
