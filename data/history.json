@@ -128,7 +128,8 @@
         "2026-12-03",
         "2026-12-04",
         "2026-12-16",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19"
       ],
       "summary": {
         "intro": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.",
@@ -166,7 +167,7 @@
       "last": {
         "description": "An agentic skills framework & software development methodology that works.",
         "language": "Shell",
-        "stars": 339779,
+        "stars": 340436,
         "url": "https://github.com/obra/superpowers"
       }
     },
@@ -1468,7 +1469,8 @@
         "2026-12-06",
         "2026-12-16",
         "2026-12-17",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19"
       ],
       "summary": {
         "intro": "My agent skills that I use every day to do real engineering - not vibe coding.",
@@ -1497,7 +1499,7 @@
       "last": {
         "description": "Skills for Real Engineers. Straight from my .agents directory.",
         "language": "Shell",
-        "stars": 350839,
+        "stars": 352045,
         "url": "https://github.com/mattpocock/skills"
       }
     },
@@ -11277,7 +11279,8 @@
       "dates": [
         "2026-12-16",
         "2026-12-17",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19"
       ],
       "summary": {
         "intro": "This repository contains a curated collection of Codex plugin examples.",
@@ -11320,7 +11323,7 @@
       "last": {
         "description": "OpenAI Plugins",
         "language": "JavaScript",
-        "stars": 11228,
+        "stars": 12002,
         "url": "https://github.com/openai/plugins"
       }
     },
@@ -11328,7 +11331,8 @@
       "first_seen": "2026-12-17",
       "dates": [
         "2026-12-17",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19"
       ],
       "summary": {
         "intro": "Visit the How to Use section to take full advantage of this repo.",
@@ -11376,7 +11380,7 @@
       "last": {
         "description": "from vibe coding to agentic engineering - practice makes claude perfect",
         "language": "HTML",
-        "stars": 72497,
+        "stars": 73570,
         "url": "https://github.com/shanraisshan/claude-code-best-practice"
       }
     },
@@ -11497,7 +11501,8 @@
     "vllm-project/vllm-ascend": {
       "first_seen": "2026-12-17",
       "dates": [
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-19"
       ],
       "summary": {
         "intro": "vLLM Ascend ( vllm-ascend ) is a community maintained hardware plugin for running vLLM seamlessly on the Huawei Ascend NPU.",
@@ -11547,7 +11552,7 @@
       "last": {
         "description": "Community maintained hardware plugin for vLLM on Huawei Ascend",
         "language": "Python",
-        "stars": 3361,
+        "stars": 3508,
         "url": "https://github.com/vllm-project/vllm-ascend"
       }
     },
@@ -11555,7 +11560,8 @@
       "first_seen": "2026-12-17",
       "dates": [
         "2026-12-17",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19"
       ],
       "summary": {
         "intro": "Trivy ( pronunciation ) is a comprehensive and versatile security scanner. Trivy has scanners that look for security issues, and targets where it can find those issues.",
@@ -11606,7 +11612,7 @@
       "last": {
         "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
         "language": "Go",
-        "stars": 40806,
+        "stars": 41098,
         "url": "https://github.com/aquasecurity/trivy"
       }
     },
@@ -11673,7 +11679,8 @@
     "google-gemini/gemini-skills": {
       "first_seen": "2026-12-18",
       "dates": [
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19"
       ],
       "summary": {
         "intro": "A library of skills for the Gemini API, SDK and model interactions.",
@@ -11708,14 +11715,15 @@
       "last": {
         "description": "Skills for the Gemini API, SDK and model/agent interactions",
         "language": "Python",
-        "stars": 5944,
+        "stars": 6576,
         "url": "https://github.com/google-gemini/gemini-skills"
       }
     },
     "commaai/openpilot": {
       "first_seen": "2026-12-18",
       "dates": [
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19"
       ],
       "summary": {
         "intro": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system in 325+ supported cars.",
@@ -11762,8 +11770,255 @@
       "last": {
         "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
         "language": "Python",
-        "stars": 65318,
+        "stars": 65839,
         "url": "https://github.com/commaai/openpilot"
+      }
+    },
+    "Leonxlnx/cinetic": {
+      "first_seen": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ],
+      "summary": {
+        "intro": "Cinetic v3 is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film and the code to change it .",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "多媒體",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "agent-skills",
+          "claude-code",
+          "claude-skills",
+          "launch-video",
+          "motion-design",
+          "remotion"
+        ],
+        "image": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/Leonxlnx/cinetic",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-09-28T22:57:22Z",
+        "open_issues": 10,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/219127460?v=4",
+        "description_zh": "由您的 coding agent 指導，從程式碼中產生的電影級發佈影片與動態設計。",
+        "intro_zh": "Cinetic v3 是一款專為 coding agents 設計的動態設計技能。為您的 agent 提供發佈、功能演示、產品更新或解說影片的簡報（brief）。Cinetic Studio 會協助它撰寫腳本、製作藝術圖形動畫、配合音樂剪輯並檢查匯出結果。您將獲得影片以及用於修改它的程式碼。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Cinematic launch films and motion design from code, directed by your coding agent."
+      },
+      "summary_date": "2026-12-19",
+      "last": {
+        "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+        "language": "TypeScript",
+        "stars": 4009,
+        "url": "https://github.com/Leonxlnx/cinetic"
+      }
+    },
+    "php/php-src": {
+      "first_seen": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ],
+      "summary": {
+        "intro": "PHP is a popular general-purpose scripting language that is especially suited to web development. Fast, flexible and pragmatic, PHP powers everything from your blog to the most popular websites in the world.",
+        "features": [],
+        "categories": [],
+        "kind": "",
+        "topics": [],
+        "image": "https://camo.githubusercontent.com/e854612cb438b8763ebfcd0982842f2313b904f01fd987fa8aa8859080a399cc/68747470733a2f2f7777772e7068702e6e65742f696d616765732f6c6f676f732f6e65772d7068702d6c6f676f2e737667",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/php/php-src",
+        "homepage": "https://www.php.net",
+        "license": "BSD-3-Clause",
+        "created_at": "2011-06-16T01:52:25Z",
+        "open_issues": 2506,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/25158?v=4",
+        "description_zh": "PHP 解譯器",
+        "intro_zh": "PHP 是一種廣受歡迎的通用腳本語言，特別適合用於網頁開發。PHP 快速、靈活且務實，為從您的部落格到全球最受歡迎的網站提供動力。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "The PHP Interpreter"
+      },
+      "summary_date": "2026-12-19",
+      "last": {
+        "description": "The PHP Interpreter",
+        "language": "C",
+        "stars": 41982,
+        "url": "https://github.com/php/php-src"
+      }
+    },
+    "unitycatalog/unitycatalog": {
+      "first_seen": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ],
+      "summary": {
+        "intro": "Unity Catalog is the industry’s only universal governance and ontology platform for data, AI, and agents.",
+        "features": [
+          "Unified catalog for data and AI - Govern, audit and secure tabular data, unstructured assets, agents, MCPs and AI assets with a single inter…",
+          "Unity Ontology ( prototype , coming in 1.0) - An open, governed context layer for AI agents and people—combining curated business definition…",
+          "Open source API and implementation - OpenAPI spec and OSS implementation (Apache 2.0 license).",
+          "Multimodal interface supports any format, engine, and asset Multi-format support: It is extensible and supports Delta Lake, Apache Iceberg a…"
+        ],
+        "categories": [
+          "遊戲 / 圖形"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "apache-iceberg",
+          "apache-spark",
+          "catalog-managed-tables",
+          "delta-lake",
+          "iceberg-rest-catalog",
+          "unity-catalog"
+        ],
+        "image": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/HEAD/docs/assets/images/uc-logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/unitycatalog/unitycatalog",
+        "homepage": "https://unitycatalog.io/",
+        "license": "Apache-2.0",
+        "created_at": "2024-06-13T14:39:25Z",
+        "open_issues": 558,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/171874451?v=4",
+        "description_zh": "開放式、多模態的 Data & AI 目錄",
+        "intro_zh": "Unity Catalog 是業界唯一針對 data、AI 與 agents 提供通用治理與 ontology 的平台。",
+        "features_zh": [
+          "統一的 data 與 AI 目錄 — 使用單一介面來治理、稽核並保護 tabular data、unstructured assets、agents、MCPs 與 AI assets...",
+          "Unity Ontology (原型，將於 1.0 版本推出) — 為 AI agents 與人員提供一個開放且受治理的 context layer — 結合了精選的業務定義...",
+          "開源 API 與實作 — OpenAPI spec 與 OSS 實作 (Apache 2.0 license)。",
+          "多模態介面支援任何格式、引擎與 asset。多格式支援：具備可擴充性，並支援 Delta Lake、Apache Iceberg 與..."
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open, Multi-modal Catalog for Data & AI"
+      },
+      "summary_date": "2026-12-19",
+      "last": {
+        "description": "Open, Multi-modal Catalog for Data & AI",
+        "language": "Java",
+        "stars": 4012,
+        "url": "https://github.com/unitycatalog/unitycatalog"
+      }
+    },
+    "fastrepl/anarlog": {
+      "first_seen": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ],
+      "summary": {
+        "intro": "The local-first, open-source AI notepad for meetings.",
+        "features": [
+          "No bot joins your call. anarlog captures audio directly on your device. Nothing appears in the participant list.",
+          "Local when you choose it. Built-in transcription models run on-device: live on supported Apple Silicon Macs, and Whisper in batches on Apple…",
+          "Your data, in a format you can read. Notes and transcripts live in local SQLite, recordings are local files, and you can export Markdown whe…",
+          "Bring your own AI. Use your own API key with a supported provider, or any OpenAI-compatible local server.",
+          "Cloud is optional. Local recording and notes don't require an account. Hosted AI, encrypted CloudSync, and sharing are Anarlog Pro features,…",
+          "MIT-licensed. Fork it, audit it, or build it yourself."
+        ],
+        "categories": [
+          "AI Agent",
+          "資料庫 / 資料工程",
+          "資訊安全"
+        ],
+        "kind": "",
+        "topics": [
+          "ai-notetaker",
+          "byok",
+          "gpui",
+          "local-first",
+          "mcp",
+          "meeting-notes",
+          "notetaking",
+          "open-source"
+        ],
+        "image": "https://raw.githubusercontent.com/fastrepl/anarlog/HEAD/apps/desktop-gpui/packaging/icons/stable/128x128@2x.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/fastrepl/anarlog",
+        "homepage": "https://anarlog.so",
+        "license": "MIT",
+        "created_at": "2024-12-09T02:51:21Z",
+        "open_issues": 22,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/142983232?v=4",
+        "description_zh": "開源、Local-first 的 AI 會議筆記軟體，專為隱私會議設計。無 Bot 干擾、使用 local SQLite、支援 BYOK，是 Granola 的 Rust/GPUI 原生替代方案。",
+        "intro_zh": "專為會議設計的 Local-first、開源 AI 筆記軟體。",
+        "features_zh": [
+          "沒有 Bot 會加入你的會議。anarlog 直接在你的裝置上擷取音訊，參與者名單中不會出現任何異常。",
+          "可依你的需求選擇在地化執行。內建的轉錄模型在裝置上執行：在支援的 Apple Silicon Macs 上可即時執行，並在 Apple... 上以批次方式執行 Whisper。",
+          "你的資料，以你可以閱讀的格式儲存。筆記與逐字稿儲存在 local SQLite 中，錄音為本地檔案，且你可以匯出 Markdown...",
+          "自備 AI。使用你支援供應商的 API key，或是任何相容 OpenAI 的 local server。",
+          "雲端是選配的。在地錄音與筆記不需要帳號。託管式 AI、加密的 CloudSync 以及分享功能皆為 Anarlog Pro 的功能...",
+          "MIT 授權。你可以 Fork 它、稽核它，或是自行開發。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola."
+      },
+      "summary_date": "2026-12-19",
+      "last": {
+        "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+        "language": "Rust",
+        "stars": 10559,
+        "url": "https://github.com/fastrepl/anarlog"
+      }
+    },
+    "NVIDIA/physicsnemo": {
+      "first_seen": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ],
+      "summary": {
+        "intro": "Build, train, and scale physics AI models with PyTorch.",
+        "features": [
+          "PyTorch-native and composable. Use a complete architecture, a layer, a numerical operator, or a data transform without replacing your existi…",
+          "Built for scientific representations. Work with regular grids, meshes, point clouds, graphs, and nested physical fields while preserving the…",
+          "Scale the sample itself. Use ShardTensor domain parallelism to split a single high-resolution sample across GPUs, alongside PyTorch Distribu…"
+        ],
+        "categories": [
+          "機器學習 / 深度學習",
+          "學習資源 / 清單"
+        ],
+        "kind": "框架",
+        "topics": [
+          "cfd",
+          "deep-learning",
+          "machine-learning",
+          "nvidia-gpu",
+          "nvidia-warp",
+          "pde",
+          "physics",
+          "physics-ai"
+        ],
+        "image": "https://raw.githubusercontent.com/NVIDIA/physicsnemo/main/docs/img/al_shiftsuv_field_predictions.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/NVIDIA/physicsnemo",
+        "homepage": "https://developer.nvidia.com/physicsnemo",
+        "license": "Apache-2.0",
+        "created_at": "2023-01-26T20:34:45Z",
+        "open_issues": 157,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1728152?v=4",
+        "description_zh": "PhysicsNeMo 是一個開源框架，用於研究、實作、訓練與部署最先進的 Physics-AI 模型",
+        "intro_zh": "使用 PyTorch 建置、訓練並擴展物理 AI 模型。",
+        "features_zh": [
+          "PyTorch 原生且具備可組合性。無需替換您現有的...即可使用完整的架構、層、數值算子或資料轉換。",
+          "為科學表示法而設計。在處理規則網格、網格 (meshes)、點雲、圖 (graphs) 與嵌套物理場時，同時保留其...",
+          "擴展樣本本身。使用 ShardTensor 領域並行 (domain parallelism) 將單個高解析度樣本拆分到多個 GPU 上，並搭配 PyTorch Distributed..."
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models"
+      },
+      "summary_date": "2026-12-19",
+      "last": {
+        "description": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",
+        "language": "Python",
+        "stars": 3815,
+        "url": "https://github.com/NVIDIA/physicsnemo"
       }
     }
   }

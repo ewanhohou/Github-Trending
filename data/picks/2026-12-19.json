@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-19",
+  "full_name": "Leonxlnx/cinetic",
+  "reason": "讓 Coding Agent 自動生成電影級演示影片，點子極具新奇感。",
+  "repo": {
+    "full_name": "Leonxlnx/cinetic",
+    "url": "https://github.com/Leonxlnx/cinetic",
+    "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+    "description_zh": "由您的 coding agent 指導，從程式碼中產生的電影級發佈影片與動態設計。",
+    "language": "TypeScript",
+    "stars": 4009,
+    "stars_period": 677,
+    "forks": 274,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "多媒體",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/219127460?v=4",
+    "homepage": "",
+    "image": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif",
+    "rank": 2
+  },
+  "card": {
+    "hook": "讓 Coding Agent 會拍電影！",
+    "tagline": "自動幫 AI Agent 生成電影級的產品演示與動態影片。",
+    "points": [
+      {
+        "icon": "🎬",
+        "title": "全自動腳本與動畫",
+        "text": "從寫腳本、做動畫到配樂，Agent 一次搞定。"
+      },
+      {
+        "icon": "💻",
+        "title": "輸出影片與程式碼",
+        "text": "不只給你影片，還能給你修改用的原始碼。"
+      },
+      {
+        "icon": "✨",
+        "title": "電影級視覺效果",
+        "text": "把枯燥的功能介紹，變成超帥的動態設計。"
+      }
+    ],
+    "audience": "開發 AI Agent 與自動化工具的人",
+    "image_prompt": "A vintage movie projector casting a beam of liquid golden light. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AICodingAgent",
+    "#動態設計",
+    "#TypeScript",
+    "#自動化影片製作",
+    "#LLM應用"
+  ],
+  "image": "picks/2026-12-19.jpg"
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-19-model",
+  "day": "2026-12-19",
+  "kind": "model",
+  "model_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "repo": {
+    "full_name": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "categories": [
+      "大型語言模型 / LLM"
+    ]
+  },
+  "card": {
+    "hook": "單張 GPU 就能跑的頂級 AI",
+    "tagline": "Mistral 推出的 MoE 模型，能看圖也能讀超長文件",
+    "points": [
+      {
+        "icon": "👁️",
+        "title": "看圖說故事",
+        "text": "支援 Multimodal，文字與圖片都能處理"
+      },
+      {
+        "icon": "🧠",
+        "title": "推理力隨你調",
+        "text": "可切換 Low 到 Max 模式，平衡速度與準度"
+      },
+      {
+        "icon": "📚",
+        "title": "超長記憶力",
+        "text": "1M context window，一次讀完超長文件"
+      }
+    ],
+    "audience": "開發者與需要在地部署 AI 的企業",
+    "image_prompt": "A compact, glowing fusion reactor core pulsing with neural energy. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "title": "🤗 本週 AI 模型",
+  "summary": [
+    "<a href=\"https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview\">mistralai/NemoChonk-Nano-95B-A7B-Preview</a>｜看圖聊天"
+  ],
+  "image": "picks/2026-12-19-model.jpg",
+  "reply": "🔗 模型頁面：https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "ig_link": "🔗 Hugging Face：huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "tags": [
+    "#MultimodalAI",
+    "#MistralAI",
+    "#MoE架構",
+    "#視覺語言模型",
+    "#AI開發者"
+  ],
+  "brief": "這次介紹的是 Hugging Face 上這週最熱門的開源 AI 模型（不是 GitHub 專案），可以下載到自己的電腦或伺服器上跑。\n模型：mistralai/NemoChonk-Nano-95B-A7B-Preview\n作者：Mistral\n用途：看圖聊天\n授權：other\n讚數：1468，最近 30 天下載 6081 次\n建立日期：2026-12-16\n模型說明（英文，節錄）：# Mistral 5 Nano - NemoChonk 95B (Preview) Mistral 5 Nano Preview, part of the NemoChonk family, matches the frontier performance of other open-source frontier models in a mixture-of-experts package with 95.2B total parameters and 6.7B active parameters, small enough to serve on a single GPU. Key strengths: - Frontier-class intelligence with only 6.7B active parameters, which keeps inference cost low at high volume. - Small GPU footprint: runs on one H100 or H200. - 1M-token context window for long documents and extended agentic sessions. - Multimodal input: text and image in, text out. - Tunable reasoning effort (low, high, max) to trade response time for accuracy on a per-request basis. Mistral 5 Nano Preview is the first model we jointly pretrained with NVIDIA through the Nemotron Coalition. To be aware of our future releases, we encourage you to follow Mistral on Hugging Face: [ ](https://huggingface.co/mistralai) ## Specifications | Specification | Value | | --- | --- | | Total parameters | 95.2B | | Active parameters | 6.7B | | Context window | 1M tokens | | Precision | MXFP4 | | Required hardware | 1x H100 or 1x H200 (FP8) | | Tokenizer | n4-v6 (~262k vocabulary) | | Modalities | Text and image input, text output | | Reasoning effort | Low / High / Max (default: High) | | License | Mistral 5 Ecosystem Open-Weight License | ## Intended Use Mistral 5 Nano Preview is built for developers and enterprises that need frontier-class language and vision capabilities on a small GPU footprint. It fits high-volume production workloads such as chat and copilots, code generation, summarization, translation across its roughly 50 supported languages, and long-document or agentic workflows that take advantage of its 1M-token context window. It also gives researchers a frontier-class model they can run and fine-tune locally. Mistral 5 Nano Preview is not designed for medical diagnosis, legal advice, or other high-stakes decisions without human review. ## Usage Guidelines **Reasoning effort:** | Effort | Characteristics | | --- | --- | | Low | Fastest responses, suited to simple and well-defined tasks | | High (default) | Balances response time and accuracy for most workloads | | Max | Most thorough reasoning, suited to complex multi-step task | **Prompting tips:** - Give the model a clear system message that states the task, the desired format, and any constraints. - Use few-shot examples when the output needs to follow a specific structure. - For agentic workflows, decompose the task into explicit steps and define the tools the model can call. - Set reasoning effort per request: low for latency-sensitive calls, max for complex reasoning. **Recommended sampling:** `temperature=1.0`, `top_p=1.0` and `min_p=0.005`. ## Benchmarks ### Artificial Analysis Intelligence Index v5.0.2 | Benchmark | Mistral 5 Nano Preview (Max) 95.2B total, 6.7B active | Inkling 2 Small 594B total, 17B active | Qwen4 35B A3B (xhigh) 35B total, 3B active | Qwen3.8-Flash-Next 125B total, 6B active | | --- | --- | --- | --- | --- | | **Intelligence Index total** | **35.7** | 30.7 | 24.7 | 28.2 | | AA-Briefcase v1.1 | **54.6** | 51.4 | 49.4 | 53.2 | | AutomationBench-AA | **70.2** | 45.6 | 57.9 | 55.9 | | GDP.pdf | 23.6 | **25.2** | 15.6 | 15.6 | | FrontierCode 2.0-AA | **28.2** | 25.4 | 16.1 | 27.1 | | Terminal-Bench 4.1 | **32.8** | 13.6 | 21.2 | 24.2 | | Terminal-Bench-Science 0.1 | **18.1** | 5.7 | 5.2 | 7.1 | | CritPt v2 Hard | **40.0** | 35.0 | 13.5 | 24.5 | | AA-Omnisci…"
+}
