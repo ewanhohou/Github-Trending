@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-20",
+  "full_name": "0x4m4/hexstrike-ai",
+  "reason": "讓 AI 變身資安專家，自主執行百種工具進行滲透測試。",
+  "repo": {
+    "full_name": "0x4m4/hexstrike-ai",
+    "url": "https://github.com/0x4m4/hexstrike-ai",
+    "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+    "description_zh": "HexStrike AI MCP Agents 是一款進階的 MCP server，讓 AI agents（Claude、GPT、Copilot 等）能自主執行 150 多種網路安全工具，用於自動化滲透測試、漏洞發現、Bug Bounty 自動化以及安全研究。將 LLMs 與真實世界的攻擊性安全能力無縫銜接。",
+    "language": "Python",
+    "stars": 15741,
+    "stars_period": 299,
+    "forks": 3265,
+    "license": "MIT",
+    "categories": [
+      "資訊安全",
+      "大型語言模型 / LLM",
+      "AI Agent"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/127080303?v=4",
+    "homepage": "https://www.hexstrike.com/",
+    "image": "https://raw.githubusercontent.com/0x4m4/hexstrike-ai/HEAD/assets/hexstrike-logo.png",
+    "rank": 10
+  },
+  "card": {
+    "hook": "讓 AI 變身資安駭客專家",
+    "tagline": "透過 MCP 協議，讓 Claude 或 GPT 直接操控 150 多種資安工具進行自動化滲透測試。",
+    "points": [
+      {
+        "icon": "🤖",
+        "title": "自主 AI Agents",
+        "text": "內建 12 個以上的代理人，自動執行漏洞掃描。"
+      },
+      {
+        "icon": "🛠️",
+        "title": "百種工具整合",
+        "text": "支援 Web、API 與 CVE 情資，涵蓋多種攻擊面。"
+      },
+      {
+        "icon": "⚡",
+        "title": "高效執行管理",
+        "text": "具備 LRU 快取與即時程序監控，測試不卡頓。"
+      }
+    ],
+    "audience": "資安研究員、Bug Bounty 玩家",
+    "image_prompt": "A glowing digital lightning bolt striking a complex geometric hexagonal shield. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [],
+  "image": "picks/2026-12-20.jpg"
+}

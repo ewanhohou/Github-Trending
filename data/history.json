@@ -1470,7 +1470,8 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20"
       ],
       "summary": {
         "intro": "My agent skills that I use every day to do real engineering - not vibe coding.",
@@ -1499,7 +1500,7 @@
       "last": {
         "description": "Skills for Real Engineers. Straight from my .agents directory.",
         "language": "Shell",
-        "stars": 352045,
+        "stars": 353056,
         "url": "https://github.com/mattpocock/skills"
       }
     },
@@ -11680,7 +11681,8 @@
       "first_seen": "2026-12-18",
       "dates": [
         "2026-12-18",
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20"
       ],
       "summary": {
         "intro": "A library of skills for the Gemini API, SDK and model interactions.",
@@ -11715,7 +11717,7 @@
       "last": {
         "description": "Skills for the Gemini API, SDK and model/agent interactions",
         "language": "Python",
-        "stars": 6576,
+        "stars": 7091,
         "url": "https://github.com/google-gemini/gemini-skills"
       }
     },
@@ -11723,7 +11725,8 @@
       "first_seen": "2026-12-18",
       "dates": [
         "2026-12-18",
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20"
       ],
       "summary": {
         "intro": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system in 325+ supported cars.",
@@ -11770,14 +11773,15 @@
       "last": {
         "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
         "language": "Python",
-        "stars": 65839,
+        "stars": 66198,
         "url": "https://github.com/commaai/openpilot"
       }
     },
     "Leonxlnx/cinetic": {
       "first_seen": "2026-12-19",
       "dates": [
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20"
       ],
       "summary": {
         "intro": "Cinetic v3 is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film and the code to change it .",
@@ -11815,7 +11819,7 @@
       "last": {
         "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
         "language": "TypeScript",
-        "stars": 4009,
+        "stars": 5303,
         "url": "https://github.com/Leonxlnx/cinetic"
       }
     },
@@ -11909,7 +11913,8 @@
     "fastrepl/anarlog": {
       "first_seen": "2026-12-19",
       "dates": [
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20"
       ],
       "summary": {
         "intro": "The local-first, open-source AI notepad for meetings.",
@@ -11963,14 +11968,15 @@
       "last": {
         "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
         "language": "Rust",
-        "stars": 10559,
+        "stars": 11086,
         "url": "https://github.com/fastrepl/anarlog"
       }
     },
     "NVIDIA/physicsnemo": {
       "first_seen": "2026-12-19",
       "dates": [
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20"
       ],
       "summary": {
         "intro": "Build, train, and scale physics AI models with PyTorch.",
@@ -12017,8 +12023,413 @@
       "last": {
         "description": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",
         "language": "Python",
-        "stars": 3815,
+        "stars": 4125,
         "url": "https://github.com/NVIDIA/physicsnemo"
+      }
+    },
+    "google/GNM": {
+      "first_seen": "2026-12-20",
+      "dates": [
+        "2026-12-20"
+      ],
+      "summary": {
+        "intro": "3D Morphable Models (3DMMs) are widely used across computer vision, computer graphics, and generative AI for representing human geometry and appearance. GNM introduces a state-of-the-art family of parametric statistical human models and its associated perception stack.",
+        "features": [],
+        "categories": [
+          "機器學習 / 深度學習",
+          "遊戲 / 圖形"
+        ],
+        "kind": "",
+        "topics": [
+          "3dmm",
+          "digital-human",
+          "gnm",
+          "parametric-model"
+        ],
+        "image": "https://raw.githubusercontent.com/google/GNM/HEAD/assets/readme/gnm_logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/google/GNM",
+        "homepage": "https://google.github.io/GNM/",
+        "license": "Apache-2.0",
+        "created_at": "2026-03-23T14:54:38Z",
+        "open_issues": 42,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1342004?v=4",
+        "description_zh": "一個由參數化人體模型與感知堆疊組成的開放生態系統，並以 GNM Head 為開端。",
+        "intro_zh": "3D Morphable Models (3DMMs) 廣泛應用於電腦視覺、電腦圖學與生成式 AI，用於表示人體幾何結構與外觀。GNM 推出了一系列最先進的參數化統計人體模型及其相關的感知堆疊。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head."
+      },
+      "summary_date": "2026-12-20",
+      "last": {
+        "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+        "language": "Python",
+        "stars": 2944,
+        "url": "https://github.com/google/GNM"
+      }
+    },
+    "sickn33/agentic-awesome-skills": {
+      "first_seen": "2026-12-20",
+      "dates": [
+        "2026-12-20"
+      ],
+      "summary": {
+        "intro": "Agentic Awesome Skills is a library of 3,873+ installable skills for AI coding agents. Each SKILL.md file gives your agent a repeatable way to tackle a task, from reviewing a pull request to planning a database migration.",
+        "features": [
+          "Name · Agentic Awesome Skills (AAS), formerly Antigravity Awesome Skills .",
+          "Official links · GitHub repository · aaskills.tech · Workbench",
+          "Licenses · MIT for original code, CC BY 4.0 for original writing. Third-party terms apply to imported skills.",
+          "Research · Explore studies using AAS and cite the corpus .",
+          "Independence · AAS is community-run and unaffiliated with any company or organization."
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "開發者工具"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "agent-skills",
+          "agentic-skills",
+          "ai-agent-skills",
+          "ai-agents",
+          "ai-coding",
+          "ai-workflows",
+          "antigravity",
+          "antigravity-skills"
+        ],
+        "image": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/HEAD/apps/core-remote/plugin/assets/aas-logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/sickn33/agentic-awesome-skills",
+        "homepage": "https://aaskills.tech/",
+        "license": "MIT",
+        "created_at": "2026-01-14T17:48:09Z",
+        "open_issues": 9,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/184072420?v=4",
+        "description_zh": "為 Claude Code、Codex、Cursor 與 Gemini CLI 提供 3,823+ 個可重複使用的 AI agent skills。AAS Core 增加了本地目錄探索、agent 擁有的選擇功能以及計畫預覽。包含 CLI、MCP 與 plugins。",
+        "intro_zh": "Agentic Awesome Skills 是一個包含 3,873+ 個可安裝 skills 的程式庫，專為 AI coding agents 設計。每個 SKILL.md 檔案都為您的 agent 提供了一種可重複的方式來處理任務，從審查 pull request 到規劃資料庫遷移。",
+        "features_zh": [
+          "名稱 · Agentic Awesome Skills (AAS)，前身為 Antigravity Awesome Skills。",
+          "官方連結 · GitHub repository · aaskills.tech · Workbench",
+          "授權條款 · 原始程式碼使用 MIT，原始文章使用 CC BY 4.0。匯入的 skills 適用第三方條款。",
+          "研究 · 探索使用 AAS 的研究並引用該語料庫。",
+          "獨立性 · AAS 由社群營運，與任何公司或組織均無隸屬關係。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins."
+      },
+      "summary_date": "2026-12-20",
+      "last": {
+        "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+        "language": "Python",
+        "stars": 52147,
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      }
+    },
+    "HiveForensics-AI/knolo-core": {
+      "first_seen": "2026-12-20",
+      "dates": [
+        "2026-12-20"
+      ],
+      "summary": {
+        "intro": "Knolo is the open framework AI agents use to share knowledge with one another: pack it into a portable Knowledge Image, pin it by digest, mount it locally, and prove what was used.",
+        "features": [
+          "Portable knowledge — package a knowledge base as a self-contained Knowledge Image rather than a proprietary database export.",
+          "Verifiable state — every V5 image has deterministic encodings, domain-separated SHA-256 roots, bounded sections, and a commit history.",
+          "Traceable answers — preserve source, chunk, claim, citation, and evidence identity through retrieval and agent execution.",
+          "Reproducible behavior — use deterministic query plans, receipts, migration records, and runtime diagnostics to make results inspectable.",
+          "Composable infrastructure — keep storage, verification, retrieval, policy, and agent execution separate so products can adopt only what they…"
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "開發者工具"
+        ],
+        "kind": "框架",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "deterministic-search",
+          "gemini-cli-extension",
+          "knolo",
+          "knowledge-bases",
+          "knowledge-sharing",
+          "llm"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/HiveForensics-AI/knolo-core",
+        "homepage": "https://knolo.org",
+        "license": "Apache-2.0",
+        "created_at": "2025-08-24T20:27:08Z",
+        "open_issues": 1096,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/55617133?v=4",
+        "description_zh": "AI agent 用於彼此共享知識的開放框架。將知識封裝成可攜式、可驗證的 Knowledge Image，透過 digest 進行 pin，經由 MCP 在本地端 mount，並證明所使用的內容。Local-first、具備確定性（deterministic），且不需要 vector DB。",
+        "intro_zh": "Knolo 是 AI agent 用於彼此共享知識的開放框架：將其封裝成可攜式的 Knowledge Image，透過 digest 進行 pin，在本地端 mount，並證明所使用的內容。",
+        "features_zh": [
+          "可攜式知識 — 將知識庫封裝成自包含的 Knowledge Image，而非專有的資料庫匯出檔。",
+          "可驗證狀態 — 每個 V5 image 都具有確定性的編碼（deterministic encodings）、領域分離的 SHA-256 roots、有界區段（bounded sections）以及 commit history。",
+          "可追溯答案 — 在檢索與 agent 執行過程中，保留來源（source）、區塊（chunk）、主張（claim）、引用（citation）與證據（evidence）的識別資訊。",
+          "可重現行為 — 使用確定性的查詢計畫（query plans）、收據（receipts）、遷移紀錄（migration records）與執行期診斷（runtime diagnostics）來使結果可供檢查。",
+          "可組合式基礎設施 — 將儲存、驗證、檢索、策略與 agent 執行保持分離，以便產品僅採用它們所……"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required."
+      },
+      "summary_date": "2026-12-20",
+      "last": {
+        "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+        "language": "JavaScript",
+        "stars": 454,
+        "url": "https://github.com/HiveForensics-AI/knolo-core"
+      }
+    },
+    "antirez/ds4": {
+      "first_seen": "2026-12-20",
+      "dates": [
+        "2026-12-20"
+      ],
+      "summary": {
+        "intro": "DwarfStar aims to be the best way to run a few excellent large language models on consumer hardware (that is, hardware that people can actually own). To reach this goal, we are building a small native inference engine optimized first for DeepSeek V4 Flash (including the experimental vision model), DeepSeek V4.1 Flash (…",
+        "features": [
+          "Metal , the primary target, on Macs with 64 GB (for Qwen Flash next) and 96 GB or more (for DeepSeek and GLM).",
+          "NVIDIA CUDA , the DGX Spark is our main gaol. DwarfStar also supports multi-GPU systems that are not supported by other backends, for instan…",
+          "ROCm on Strix Halo systems such as the Framework Desktop."
+        ],
+        "categories": [
+          "大型語言模型 / LLM",
+          "機器學習 / 深度學習"
+        ],
+        "kind": "",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/antirez/ds4/HEAD/logo.svg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/antirez/ds4",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-05-06T17:17:05Z",
+        "open_issues": 955,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/65632?v=4",
+        "description_zh": "適用於 Metal、CUDA 與 ROCm 的 DeepSeek 4 Flash 與 PRO 本地推論引擎",
+        "intro_zh": "DwarfStar 旨在成為在消費級硬體（即人們實際擁有的硬體）上執行少數優秀大型語言模型的最佳方式。為了達成這個目標，我們正在開發一個小型原生推論引擎，首先針對 DeepSeek V4 Flash（包含實驗性的視覺模型）、DeepSeek V4.1 Flash（…進行優化",
+        "features_zh": [
+          "Metal 為主要目標，適用於配備 64 GB（接下來將支援 Qwen Flash）以及 96 GB 或更多記憶體的 Mac（用於 DeepSeek 與 GLM）。",
+          "NVIDIA CUDA，DGX Spark 是我們的主要目標。DwarfStar 也支援其他後端不支援的多 GPU 系統，例如…",
+          "在 Strix Halo 系統（例如 Framework Desktop）上的 ROCm。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm"
+      },
+      "summary_date": "2026-12-20",
+      "last": {
+        "description": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+        "language": "C",
+        "stars": 24856,
+        "url": "https://github.com/antirez/ds4"
+      }
+    },
+    "0x4m4/hexstrike-ai": {
+      "first_seen": "2026-12-20",
+      "dates": [
+        "2026-12-20"
+      ],
+      "summary": {
+        "intro": "Advanced AI-powered penetration testing MCP framework with 150+ security tools and 12+ autonomous AI agents",
+        "features": [
+          "Smart Caching System - Intelligent result caching with LRU eviction",
+          "Real-time Process Management - Live command control and monitoring",
+          "Vulnerability Intelligence - CVE monitoring and exploit analysis",
+          "Browser Agent - Headless Chrome automation for web testing",
+          "API Security Testing - GraphQL, JWT, REST API security assessment",
+          "Modern Visual Engine - Real-time dashboards and progress tracking"
+        ],
+        "categories": [
+          "資訊安全",
+          "大型語言模型 / LLM",
+          "AI Agent"
+        ],
+        "kind": "框架",
+        "topics": [
+          "0x4m4",
+          "ai",
+          "ai-agents",
+          "ai-cybersecurity",
+          "ai-hacking",
+          "ai-penetration-testing",
+          "ai-security-tool",
+          "artificial-intelligence"
+        ],
+        "image": "https://raw.githubusercontent.com/0x4m4/hexstrike-ai/HEAD/assets/hexstrike-logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/0x4m4/hexstrike-ai",
+        "homepage": "https://www.hexstrike.com/",
+        "license": "MIT",
+        "created_at": "2025-07-10T17:53:18Z",
+        "open_issues": 138,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/127080303?v=4",
+        "description_zh": "HexStrike AI MCP Agents 是一款進階的 MCP server，讓 AI agents（Claude、GPT、Copilot 等）能自主執行 150 多種網路安全工具，用於自動化滲透測試、漏洞發現、Bug Bounty 自動化以及安全研究。將 LLMs 與真實世界的攻擊性安全能力無縫銜接。",
+        "intro_zh": "進階 AI 驅動的滲透測試 MCP framework，內建 150 多種安全工具與 12 個以上的自主 AI agents",
+        "features_zh": [
+          "智慧快取系統 - 具備 LRU 汰換機制的高效率結果快取",
+          "即時程序管理 - 即時指令控制與監控",
+          "漏洞情資 - CVE 監控與漏洞利用分析",
+          "瀏覽器 Agent - 用於 Web 測試的 Headless Chrome 自動化",
+          "API 安全測試 - GraphQL、JWT、REST API 安全評估",
+          "現代化視覺引擎 - 即時儀表板與進度追蹤"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities."
+      },
+      "summary_date": "2026-12-20",
+      "last": {
+        "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+        "language": "Python",
+        "stars": 15741,
+        "url": "https://github.com/0x4m4/hexstrike-ai"
+      }
+    },
+    "seemoo-lab/openhaystack": {
+      "first_seen": "2026-12-20",
+      "dates": [
+        "2026-12-20"
+      ],
+      "summary": {
+        "intro": "OpenHaystack is a framework for tracking personal Bluetooth devices via Apple's massive Find My network. Use it to create your own tracking tags that you can append to physical objects (keyrings, backpacks, ...) or integrate it into other Bluetooth-capable devices such as notebooks.",
+        "features": [],
+        "categories": [
+          "資訊安全"
+        ],
+        "kind": "框架",
+        "topics": [
+          "airtag",
+          "apple",
+          "bluetooth",
+          "find-my",
+          "location-tracker",
+          "macos",
+          "microbit",
+          "offline-finding"
+        ],
+        "image": "https://raw.githubusercontent.com/seemoo-lab/openhaystack/HEAD/Resources/OpenHaystack-Screenshot.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/seemoo-lab/openhaystack",
+        "homepage": "https://owlink.org",
+        "license": "AGPL-3.0",
+        "created_at": "2021-02-22T13:23:06Z",
+        "open_issues": 146,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/7370084?v=4",
+        "description_zh": "今天就打造你專屬的「AirTags」🏷！透過 Apple 龐大的 Find My network 來追蹤個人 Bluetooth 裝置的框架。",
+        "intro_zh": "OpenHaystack 是一個透過 Apple 龐大的 Find My network 來追蹤個人 Bluetooth 裝置的框架。使用它可以建立你自己的追蹤標籤，並將其附加到實體物品（鑰匙圈、背包...）上，或是將其整合到其他具備 Bluetooth 功能的裝置（例如筆記型電腦）中。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Build your own 'AirTags' 🏷 today! Framework for tracking personal Bluetooth devices via Apple's massive Find My network."
+      },
+      "summary_date": "2026-12-20",
+      "last": {
+        "description": "Build your own 'AirTags' 🏷 today! Framework for tracking personal Bluetooth devices via Apple's massive Find My network.",
+        "language": "Swift",
+        "stars": 14950,
+        "url": "https://github.com/seemoo-lab/openhaystack"
+      }
+    },
+    "immich-app/immich": {
+      "first_seen": "2026-12-20",
+      "dates": [
+        "2026-12-20"
+      ],
+      "summary": {
+        "intro": "You can find the main documentation, including installation guides, at https://immich.app/ .",
+        "features": [],
+        "categories": [
+          "行動開發",
+          "Web 前端",
+          "自架服務"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "backup-tool",
+          "flutter",
+          "google-photos",
+          "google-photos-alternative",
+          "javascript",
+          "mobile-app",
+          "nestjs",
+          "nodejs"
+        ],
+        "image": "https://raw.githubusercontent.com/immich-app/immich/HEAD/design/immich-screenshots.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/immich-app/immich",
+        "homepage": "https://immich.app",
+        "license": "AGPL-3.0",
+        "created_at": "2022-02-03T15:56:27Z",
+        "open_issues": 648,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/109746326?v=4",
+        "description_zh": "高效能的自託管相片與影片管理解決方案。",
+        "intro_zh": "您可以在 https://immich.app/ 找到主要的說明文件，包含安裝指南。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "High performance self-hosted photo and video management solution."
+      },
+      "summary_date": "2026-12-20",
+      "last": {
+        "description": "High performance self-hosted photo and video management solution.",
+        "language": "TypeScript",
+        "stars": 122315,
+        "url": "https://github.com/immich-app/immich"
+      }
+    },
+    "HKUDS/Vibe-Trading": {
+      "first_seen": "2026-12-20",
+      "dates": [
+        "2026-12-20"
+      ],
+      "summary": {
+        "intro": "One Command to Empower Your Agent with Comprehensive Trading Capabilities",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "金融 / 量化",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "",
+        "topics": [
+          "ai-agent",
+          "algorithmic-trading",
+          "backtesting",
+          "fintech",
+          "llm",
+          "mcp",
+          "multi-agent",
+          "python"
+        ],
+        "image": "https://raw.githubusercontent.com/HKUDS/Vibe-Trading/HEAD/assets/icon.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/HKUDS/Vibe-Trading",
+        "homepage": "https://vibetrading.wiki/",
+        "license": "MIT",
+        "created_at": "2026-04-01T09:52:20Z",
+        "open_issues": 26,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/118165258?v=4",
+        "description_zh": "\"Vibe-Trading：您的個人交易代理人\"",
+        "intro_zh": "只需一個指令，即可賦予您的 Agent 全面的交易能力",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "\"Vibe-Trading: Your Personal Trading Agent\""
+      },
+      "summary_date": "2026-12-20",
+      "last": {
+        "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+        "language": "Python",
+        "stars": 40703,
+        "url": "https://github.com/HKUDS/Vibe-Trading"
       }
     }
   }
