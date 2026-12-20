@@ -18,7 +18,7 @@ from datetime import date, timedelta
 import requests
 
 from . import config, github, translate
-from .pick import (PICKS_DOCS, _clip, _fetch_image, _fit, _parse_json, card_content, daily_files,
+from .pick import (PICKS_DOCS, _clip, _fetch_image, _fit, _parse_json, card_content, casual, daily_files,
                    generate_background, pick_file, post_file, render_card, screenshot, write_post, write_tags)
 from .report import latest_report, save_json, today_local
 
@@ -106,11 +106,11 @@ def _weekly_lines(repos: list[dict]) -> tuple[str, list[str | None]]:
 def _weekly_text(repos: list[dict], hook: str, lines: list[str | None]) -> str:
     name = lambda r: r["full_name"].split("/")[1]
     short_desc = lambda r: _fit(r.get("description_zh") or r.get("description") or "", WEEKLY_LINE)
-    return "\n".join([
+    return casual("\n".join([
         hook or "這週 GitHub 上最多人按星的 5 個開源專案 👇", "",
         *(f"{NUMBERS[i]} {name(r)}：{line or short_desc(r)}" for i, (r, line) in enumerate(zip(repos, lines))), "",
         "往左滑看每一個，連結放在留言 👇",
-    ])
+    ]))
 
 
 def build_weekly(day: date) -> dict | None:
@@ -143,8 +143,8 @@ def build_weekly(day: date) -> dict | None:
         "title": f"{KIND_TITLES['weekly']}（{short(start)}～{short(end)}）",
         "summary": [f"{i}. {r['full_name']}" for i, r in enumerate(repos, start=1)],
         "image": f"picks/{paths[0].name}", "images": [f"picks/{p.name}" for p in paths],
-        "reply": f"🔗 這週的 {len(repos)} 個專案：\n{links}\n\n📊 完整週報：{config.PAGES_URL}weekly/{post_id}.html",
-        "ig_link": f"🔗 GitHub：\n{links}",
+        "reply": f"🔗 這週的 {len(repos)} 個專案\n{links}\n\n📊 完整週報 {config.PAGES_URL}weekly/{post_id}.html",
+        "ig_link": f"🔗 GitHub\n{links}",
         "tags": WEEKLY_TAGS,
         # 圖上本來就有這些字；存下來，貼文不見時（見 restore_text）才能照原樣重組
         "hook": hook, "lines": lines, "repos": repos,
@@ -271,8 +271,8 @@ def build_model(day: date) -> dict | None:
         "title": KIND_TITLES["model"],
         "summary": [f'<a href="{HF}/{model_id}">{model_id}</a>' + (f"｜{task}" if task else "")],
         "image": f"picks/{image.name}",
-        "reply": f"🔗 模型頁面：{HF}/{model_id}",
-        "ig_link": f"🔗 Hugging Face：huggingface.co/{model_id}",
+        "reply": f"🔗 模型頁面 {HF}/{model_id}",
+        "ig_link": f"🔗 Hugging Face huggingface.co/{model_id}",
         "tags": tags,
         "brief": brief,
     }
@@ -338,7 +338,7 @@ def _stars_text(pick: dict, threshold: int, now: int, day: date) -> str:
              f"介紹那天 ⭐ {_stars_label(old)}，現在 ⭐ {_stars_label(now)}，{_growth(old, now)}。"]
     if tagline:
         lines += ["", tagline]
-    return "\n".join(lines)
+    return casual("\n".join(lines))
 
 
 def build_stars(day: date) -> dict | None:

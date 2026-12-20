@@ -115,7 +115,7 @@ assert.equal(threadsPosts().length, 2); // 貼文 + 連結回覆
 const media = igCalls();
 assert.equal(media.length, 1);
 assert.equal(media[0].body.image_url, "https://pages.example/picks/2026-11-27.jpg");
-assert.equal(media[0].body.caption, "寫爬蟲最痛苦的就是洗雜訊。\n\n🚀 重點\n\n你們怎麼處理？\n\n🔗 GitHub：github.com/owner/proj\n\n#A #B #C #D #E");
+assert.equal(media[0].body.caption, "寫爬蟲最痛苦的就是洗雜訊。\n\n🚀 重點\n\n你們怎麼處理？\n\n🔗 GitHub github.com/owner/proj\n\n#A #B #C #D #E");
 kb = sent("editMessageReplyMarkup").at(-1).reply_markup.inline_keyboard;
 assert.equal(kb[1][0].text, "📸 已發到 IG");
 assert.match(kb[1][0].url, /instagram\.com\/p\/igm/);
@@ -200,7 +200,7 @@ const t = Math.ceil(Date.now() / 900000) * 900000; // 補發 IG 只在 15 分鐘
 calls = [];
 await worker.scheduled({ scheduledTime: t }, env);
 assert.equal(igCalls().length, 1);
-assert.equal(igCalls()[0].body.caption, "舊貼文 old1\n\n🔗 GitHub：github.com/owner/proj\n\n#A #B #C #D #E");
+assert.equal(igCalls()[0].body.caption, "舊貼文 old1\n\n🔗 GitHub github.com/owner/proj\n\n#A #B #C #D #E");
 assert.ok(JSON.parse(store.get("post:2026-11-01")).ig.id);
 calls = [];
 await worker.scheduled({ scheduledTime: t + 15 * 60000 }, env); // 還沒到一小時

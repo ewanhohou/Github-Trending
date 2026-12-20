@@ -521,10 +521,10 @@ async function publish(env, day, text, topic) {
     fresh = true;
   }
   if (!done.replied) {
-    let reply = pick.reply || `🔗 留言區連結：${pick.repo.url}`;
+    let reply = pick.reply || `🔗 留言區連結 ${pick.repo.url}`;
     // 里程碑：當天那篇精選有透過按鈕發過，就在留言附上連結
     const original = pick.quote ? (await getJSON(env, `post:${pick.quote}`, {})).permalink : null;
-    if (original) reply += `\n👇 當時的介紹：${original}`;
+    if (original) reply += `\n👇 當時的介紹 ${original}`;
     await createAndPublish(auth, { media_type: "TEXT", text: reply, reply_to_id: done.postId });
     done.replied = true;
     await env.KV.put(`post:${day}`, JSON.stringify(done));
@@ -551,6 +551,16 @@ async function loadPick(env, day) {
   return res.json();
 }
 
+// 口語的標點，讀起來比較不像 AI 寫的：句尾的句號、驚嘆號拿掉，句中的逗號、分號、冒號、句號和破折號換成空白。
+// 問號、頓號、括號、引號照留，半形標點不動。要跟 trending/pick.py 的 casual 一致
+function casual(text) {
+  return text.split("\n").map((line) => line
+    .replace(/[，；：。！]+(?=\s*$)/u, "")
+    .replace(/\s*(?:[，；：。！]+|——|—)\s*/gu, " ")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim()).join("\n").trim();
+}
+
 // 拿掉最後面只有標籤的那幾行（跟 trending/pick.py 的 strip_tags 一樣）
 function stripTags(text) {
   const lines = text.trimEnd().split("\n");
@@ -563,7 +573,7 @@ function stripTags(text) {
 // IG 的圖說：同一篇貼文，連結在 IG 點不了，所以寫成文字（ig_link 那行），最後接上標籤
 function instagramCaption(pick, text) {
   const tags = (pick.tags || []).slice(0, IG_TAG_LIMIT).join(" ");
-  const link = pick.ig_link ?? `🔗 GitHub：github.com/${pick.repo.full_name}`;
+  const link = pick.ig_link ?? `🔗 GitHub github.com/${pick.repo.full_name}`;
   return [text, link, tags].filter(Boolean).join("\n\n");
 }
 
@@ -969,6 +979,8 @@ async function draftReply(env, c) {
     "- 用留言的語言回；中文一律用台灣繁體中文和台灣用語",
     "- 1～3 句，像朋友聊天，直接回應對方說的內容；可以補一個具體的資訊",
     "- 不要用問句結尾，也不要反問對方，最後一句用肯定句收尾",
+    "- 少用標點符號：句子中間的停頓用一個半形空白，不用逗號；句尾不加句號、不用驚嘆號；不用破折號和冒號",
+    "- 寫得像真人隨手回的，不要像 AI：不用「確實」「其實這個問題很好」「希望對你有幫助」這類套話",
     "- 不要用「感謝留言」「謝謝分享」這類客套開頭",
     "- 不確定的事不要編，不知道就老實說",
     "- 不放網址（連結已經在第一則留言），不加主題標籤",
@@ -1006,8 +1018,8 @@ async function draftReply(env, c) {
     const text = raw.replace(/<think>[\s\S]*?<\/think>/g, "").trim().replace(/^["「『]|["」』]$/g, "").trim();
     if (!text) return null;
     if (/^SKIP\b/i.test(text)) return "SKIP";
-    // 模型偶爾會混進簡體字，統一轉成繁體與台灣用語
-    return toTraditional(text).slice(0, 500);
+    // 模型偶爾會混進簡體字，統一轉成繁體與台灣用語；標點換成口語的（見 casual）
+    return casual(toTraditional(text)).slice(0, 500);
   } catch (e) {
     console.log(`draft failed: ${e.message}`);
     return null;

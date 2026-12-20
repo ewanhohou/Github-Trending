@@ -26,6 +26,7 @@ Every day this scans [GitHub Trending](https://github.com/trending) and sums up 
   - Telegram: the daily report ends with the pick and why it was picked; the pick comes as the card plus a comment. The card's caption is the full post with no # tags (Threads counts only one topic tag per post, and the topic button sets it); the next message is the "🔗 留言區連結" line for the first comment. Copy either one and paste it straight into Threads
   - Once [posting to Threads](#posting-to-threads-optional) is set up, the card gets posting buttons: read the post, then tap "⏰ 排到最佳時段" (schedule for the best time) or "🚀 現在發" (post now), and the link is added as the first reply. The time slot adapts to your own engagement data, and a weekly report arrives every Monday
   - The voice comes from the `VOICE_PROMPT` secret, then a local `voice.local.md`, then the generic `templates/voice.md` (see [Your own voice](#your-own-voice))
+  - Posts and comment-reply drafts get casual punctuation: commas, colons and semicolons mid-sentence become spaces, and full stops and exclamation marks at the end of a line are dropped, so they read less like AI (`casual` in `pick.py` and `worker/src/index.js`)
   - Shown at the top of that day's report and on the home page, with the card ready to download
 - Other kinds of posts (`trending/extras.py`), sent to Telegram and posted with the same buttons, at most one extra a day:
   - Sundays: a carousel of the week's Top 5 (a cover plus one card per repo), posted as multiple images on Threads and Instagram, with the 5 links and the weekly report in the reply
@@ -120,7 +121,7 @@ The site deploy sometimes fails on GitHub's side. The workflow retries once and,
 
 ### Cross-posting to Instagram (optional)
 
-Once set up, every post sent to Threads also goes to Instagram with the same card. The Instagram caption is the same post, followed by "🔗 GitHub：github.com/…" (links in Instagram captions aren't clickable) and up to 5 tags about the repo. If Instagram fails, Threads is unaffected; Telegram tells you why and the button turns into "📸 retry". No Facebook Page is needed; if you want your Facebook Page to get the posts too, turn on sharing to Facebook in Instagram's Accounts Center, with no code involved.
+Once set up, every post sent to Threads also goes to Instagram with the same card. The Instagram caption is the same post, followed by "🔗 GitHub github.com/…" (links in Instagram captions aren't clickable) and up to 5 tags about the repo. If Instagram fails, Threads is unaffected; Telegram tells you why and the button turns into "📸 retry". No Facebook Page is needed; if you want your Facebook Page to get the posts too, turn on sharing to Facebook in Instagram's Accounts Center, with no code involved.
 
 To copy posts that went to Threads before Instagram was set up, send `/ig_backfill` to the bot on Telegram. It posts them oldest first, one per hour, using the text of the Threads post; only posts published through the buttons are included. Send `/ig_backfill stop` to stop; sending `/ig_backfill` again picks up the ones not posted yet.
 

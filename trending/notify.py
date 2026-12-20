@@ -72,7 +72,7 @@ def build_pick_message(pick: dict) -> str:
 
 def build_comment_message(pick: dict) -> str:
     """留言區要貼的那句，另外一則訊息，一樣按「複製」就好。要跟 worker 發的留言一致。"""
-    reply = pick.get("reply") or f"🔗 留言區連結：{pick['repo']['url']}"
+    reply = pick.get("reply") or f"🔗 留言區連結 {pick['repo']['url']}"
     return f"<pre>{html.escape(reply, quote=False)}</pre>"
 
 

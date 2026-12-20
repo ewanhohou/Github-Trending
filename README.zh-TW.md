@@ -26,6 +26,7 @@
   - Telegram：日報那則最後附上精選的 repo 和推薦理由；精選是說明圖加一則留言。圖說是完整貼文，不放 # 標籤（Threads 一篇只算一個主題標籤，由發文按鈕選的頻道決定）；留言那則是「🔗 留言區連結」。兩則都按「複製」就能直接貼
   - 設定好 [發到 Threads](#發到-threads選用) 之後，說明圖下面會有發文按鈕：看過貼文，按「⏰ 排到最佳時段」或「🚀 現在發」，發完會把連結貼在第一則回覆。發文時段會依你自己的成效數據調整，每週一送週報
   - 口吻依序用 `VOICE_PROMPT` Secret、本機的 `voice.local.md`、通用範本 `templates/voice.md`（見[設定自己的口吻](#設定自己的口吻)）
+  - 貼文和留言回覆草稿的標點會改成口語的：句中的逗號、冒號、分號換成空白，句尾的句號和驚嘆號拿掉，讀起來比較不像 AI 寫的（`pick.py` 和 `worker/src/index.js` 的 `casual`）
   - 當天日報最上方與首頁都會顯示，說明圖可以直接下載
 - 其他類型的貼文（`trending/extras.py`），一樣送到 Telegram、用按鈕發，一天最多多一篇：
   - 每週日：這週 Top 5 的輪播（封面加每個 repo 一張），Threads 和 IG 都發成多張圖，留言放 5 個連結和完整週報
@@ -120,7 +121,7 @@ Worker 開了 Workers Logs（免費方案每天 20 萬筆、保留 3 天），�
 
 ### 同步發到 Instagram（選用）
 
-設定好之後，每篇發到 Threads 時，同一張說明圖也會發到 IG。IG 的圖說是同一篇貼文，接上「🔗 GitHub：github.com/…」（IG 的圖說連結點不了）和最多 5 個跟這個專案有關的標籤。IG 沒發成功不影響 Threads，Telegram 會說原因，按鈕會變成「📸 重試」。不需要 Facebook 粉專；想讓 FB 粉專也跟著發，到 IG 的帳號管理中心打開「分享到 Facebook」就好，不用改程式。
+設定好之後，每篇發到 Threads 時，同一張說明圖也會發到 IG。IG 的圖說是同一篇貼文，接上「🔗 GitHub github.com/…」（IG 的圖說連結點不了）和最多 5 個跟這個專案有關的標籤。IG 沒發成功不影響 Threads，Telegram 會說原因，按鈕會變成「📸 重試」。不需要 Facebook 粉專；想讓 FB 粉專也跟著發，到 IG 的帳號管理中心打開「分享到 Facebook」就好，不用改程式。
 
 要把設定 IG 之前就發到 Threads 的貼文補發到 IG，在 Telegram 傳 `/ig_backfill` 給機器人。它會從最舊的開始，每小時發一篇，圖說用 Threads 上那篇的文字；只有透過按鈕發的貼文會補。傳 `/ig_backfill stop` 可以停掉，再傳一次 `/ig_backfill` 會從沒發的接著補。
 

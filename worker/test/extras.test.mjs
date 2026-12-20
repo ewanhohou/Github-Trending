@@ -19,7 +19,7 @@ const env = {
 const picks = {
   "2026-W48": {
     date: "2026-W48", kind: "weekly", images: ["picks/2026-W48-0.jpg", "picks/2026-W48-1.jpg", "picks/2026-W48-2.jpg"],
-    image: "picks/2026-W48-0.jpg", reply: "🔗 這週的 5 個專案：\n1. github.com/a/b", ig_link: "📈 每週整理", tags: ["#GitHub"],
+    image: "picks/2026-W48-0.jpg", reply: "🔗 這週的 5 個專案\n1. github.com/a/b", ig_link: "📈 每週整理", tags: ["#GitHub"],
   },
   "2026-12-01-stars": {
     date: "2026-12-01-stars", kind: "stars", quote: "2026-11-03", image: "picks/2026-11-03.jpg",
@@ -76,7 +76,7 @@ assert.equal(threads.filter((b) => b.is_carousel_item === "true").length, 3);
 const carousel = threads.find((b) => b.media_type === "CAROUSEL");
 assert.equal(carousel.children.split(",").length, 3);
 assert.equal(carousel.text, "本週 Top 5\n\n1️⃣ a/b：好用");
-assert.equal(threads.at(-1).text, "🔗 這週的 5 個專案：\n1. github.com/a/b");
+assert.equal(threads.at(-1).text, "🔗 這週的 5 個專案\n1. github.com/a/b");
 const ig = posts("graph.facebook.com");
 assert.equal(ig.filter((b) => b.is_carousel_item === "true").length, 3);
 assert.equal(ig.find((b) => b.media_type === "CAROUSEL").caption, "本週 Top 5\n\n1️⃣ a/b：好用\n\n📈 每週整理\n\n#GitHub");
@@ -93,7 +93,7 @@ await tick();
 let t = posts("graph.threads.com");
 assert.deepEqual([t[0].media_type, t[0].quote_post_id, t[0].image_url, t[0].text],
   ["IMAGE", undefined, "https://pages.example/picks/2026-11-03.jpg", "🎉 破 1 萬星"]);
-assert.equal(t[1].text, "🔗 留言區連結：https://github.com/o/r\n👇 當時的介紹：https://threads.com/p/orig3");
+assert.equal(t[1].text, "🔗 留言區連結 https://github.com/o/r\n👇 當時的介紹 https://threads.com/p/orig3");
 assert.equal(posts("graph.facebook.com")[0].image_url, "https://pages.example/picks/2026-11-03.jpg");
 // 那天精選沒透過按鈕發過：留言只有 repo 連結
 calls = [];
@@ -101,7 +101,7 @@ await press("post:2026-12-02-stars", "🎉 破 5 萬星");
 await tick();
 t = posts("graph.threads.com");
 assert.deepEqual([t[0].media_type, t[0].image_url], ["IMAGE", "https://pages.example/picks/2026-11-09.jpg"]);
-assert.equal(t[1].text, "🔗 留言區連結：https://github.com/o/s");
+assert.equal(t[1].text, "🔗 留言區連結 https://github.com/o/s");
 console.log("milestone image + original link ok");
 
 // 3. 排程：同一天第二篇跟第一篇隔至少 3 小時

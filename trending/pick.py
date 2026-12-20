@@ -342,6 +342,20 @@ def card_content(r: dict, reason: str, brief: str | None = None) -> dict:
     return best
 
 
+_PAUSE = "，；：。！"
+
+
+def casual(text: str) -> str:
+    """口語的標點，讀起來比較不像 AI 寫的：句尾的句號、驚嘆號拿掉，句中的逗號、分號、冒號、句號換成空白，
+    破折號也換成空白。問號、頓號、括號、引號照留，半形標點（網址、數字）不動。要跟 worker/src/index.js 的 casual 一致。"""
+    lines = []
+    for line in text.splitlines():
+        line = re.sub(f"[{_PAUSE}]+(?=\\s*$)", "", line)
+        line = re.sub(f"\\s*(?:[{_PAUSE}]+|——|—)\\s*", " ", line)
+        lines.append(re.sub(r"[ \t]{2,}", " ", line).strip())
+    return "\n".join(lines).strip()
+
+
 def voice_prompt() -> str:
     if config.VOICE_PROMPT:
         return config.VOICE_PROMPT
@@ -357,7 +371,7 @@ def write_post(r: dict, reason: str, card: dict, brief: str | None = None) -> st
         brief += "\n說明圖上的重點：" + "；".join(f"{p['title']} {p['text']}" for p in card["points"])
     post = translate.chat(voice_prompt(), brief, temperature=0.8, max_tokens=900) or ""
     post = re.sub(r"https?://\S+", "", post)
-    post = re.sub(r"[ \t]{2,}", " ", post).strip().strip("「」\"")
+    post = casual(re.sub(r"[ \t]{2,}", " ", post).strip().strip("「」\""))
     return post[:480]
 
 
