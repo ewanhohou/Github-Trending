@@ -1,0 +1,657 @@
+{
+  "kind": "weekly",
+  "id": "2026-W51",
+  "title": "GitHub Trending 週報 2026-W51",
+  "date": "2026-12-20",
+  "range": "2026-12-14 ~ 2026-12-20",
+  "generated_at": "2026-12-20T09:02:12+08:00",
+  "source": "trending",
+  "repos": [
+    {
+      "rank": 1,
+      "full_name": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 20581,
+      "forks": 3448,
+      "stars_period": 9188,
+      "intro": "Project status: We’re porting all of Decepticon to Rust. We’re also building a desktop app for Windows, Linux, and macOS.",
+      "features": [],
+      "categories": [
+        "資訊安全",
+        "AI Agent",
+        "大型語言模型 / LLM"
+      ],
+      "kind": "應用程式",
+      "topics": [
+        "agent",
+        "ai",
+        "ai-penetration-testing",
+        "autonomous-exploit-testing",
+        "cybersecurity",
+        "generative-ai",
+        "hacking",
+        "langchain"
+      ],
+      "image": "https://raw.githubusercontent.com/BitterSecurity/Decepticon/HEAD/assets/logo_banner.png",
+      "image_is_og": false,
+      "og_image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+      "homepage": "https://decepticon.red",
+      "license": "Apache-2.0",
+      "created_at": "2025-06-06T12:55:02Z",
+      "open_issues": 50,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/211282590?v=4",
+      "description_zh": "用於 Red Team 的自主駭客代理 (Autonomous Hacking Agent)",
+      "intro_zh": "專案狀態：我們正在將 Decepticon 全部移植到 Rust。我們也正在為 Windows、Linux 和 macOS 開發桌面應用程式。",
+      "features_zh": [],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "Autonomous Hacking Agent for Red Team",
+      "first_time": false,
+      "streak": 0,
+      "appearances": 7,
+      "days_this_week": 3,
+      "is_new_repo": false
+    },
+    {
+      "rank": 2,
+      "full_name": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "language": "TypeScript",
+      "stars": 20432,
+      "forks": 2071,
+      "stars_period": 11441,
+      "intro": "汇聚本子、里番、JAV、写真、视频、小说与游戏，跨站检索与内容管理贯穿阅读、观看和收藏。",
+      "features": [
+        "Android 手机、Android 平板 ：均可安装 Android 7.0+ APK，多数设备选 arm64-v8a 。平板的大屏布局与交互仍在验证中。",
+        "iPhone、iPad ：iOS 或 iPadOS 15 及以上可试用，IPA 需签名后安装。",
+        "Windows ：按设备选择 x64 或 ARM64 安装程序或便携 ZIP。",
+        "macOS ：原生客户端仍在开发，当前发布页暂无 macOS 安装包。",
+        "Linux 可在 Ubuntu 26.04 x86_64 上 本地构建和安装 原生预览版，发布页暂未提供安装包。",
+        "Web ：可 自行部署 供一人使用，远程访问需要实例凭据，建议使用 HTTPS，可信私网也可用 HTTP 直连。各端之间没有自动同步。"
+      ],
+      "categories": [
+        "資訊安全",
+        "學習資源 / 清單",
+        "遊戲 / 圖形"
+      ],
+      "kind": "應用程式",
+      "topics": [],
+      "image": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/HEAD/docs/images/banner.svg",
+      "image_is_og": false,
+      "og_image": "https://opengraph.githubassets.com/1/twobirdsfly/Hentai-Park",
+      "homepage": "",
+      "license": "AGPL-3.0",
+      "created_at": "2026-10-11T04:00:54Z",
+      "open_issues": 40,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/96719161?v=4",
+      "description_zh": "跨平台成人內容聚合用戶端：圖集、影片、音聲、小說與遊戲資源，支援聚合搜尋、排行榜、閱讀播放、訂閱追更、離線下載與隱私保護 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "intro_zh": "匯集本子、里番、JAV、寫真、影片、小說與遊戲，跨站檢索與內容管理貫穿閱讀、觀看和收藏。",
+      "features_zh": [
+        "Android 手機、Android 平板：均可安裝 Android 7.0+ APK，多數裝置選擇 arm64-v8a 。平板的大螢幕佈局與互動仍在驗證中。",
+        "iPhone、iPad：iOS 或 iPadOS 15 及以上可試用，IPA 需簽名後安裝。",
+        "Windows：按裝置選擇 x64 或 ARM64 安裝程式或便攜 ZIP。",
+        "macOS：原生用戶端仍在開發中，目前發佈頁暫無 macOS 安裝包。",
+        "Linux 可在 Ubuntu 26.04 x86_64 上 本地建置與安裝 原生預覽版，發佈頁暫未提供安裝包。",
+        "Web：可 自行部署 供一人使用，遠端存取需要實例憑據，建議使用 HTTPS，可信私網也可以使用 HTTP 直連。各端之間沒有自動同步。"
+      ],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "first_time": false,
+      "streak": 0,
+      "appearances": 4,
+      "days_this_week": 3,
+      "is_new_repo": false
+    },
+    {
+      "rank": 3,
+      "full_name": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "description": "OpenAI Plugins",
+      "language": "JavaScript",
+      "stars": 12276,
+      "forks": 1441,
+      "stars_period": 3634,
+      "intro": "This repository contains a curated collection of Codex plugin examples.",
+      "features": [
+        "plugins/figma for use_figma , Code to Canvas, Code Connect, and design system rules",
+        "plugins/notion for planning, research, meetings, and knowledge capture",
+        "plugins/build-ios-apps for SwiftUI implementation, refactors, performance, and debugging",
+        "plugins/build-macos-apps for macOS SwiftUI/AppKit workflows, build/run/debug loops, and packaging guidance",
+        "plugins/build-web-apps for deployment, UI, payments, and database workflows",
+        "plugins/expo for Expo and React Native apps, SDK upgrades, EAS workflows, and Codex Run actions"
+      ],
+      "categories": [
+        "大型語言模型 / LLM"
+      ],
+      "kind": "外掛 / 擴充套件",
+      "topics": [],
+      "image": "",
+      "image_is_og": true,
+      "og_image": "https://opengraph.githubassets.com/1/openai/plugins",
+      "homepage": "",
+      "license": "",
+      "created_at": "2026-03-04T21:52:32Z",
+      "open_issues": 71,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/14957082?v=4",
+      "description_zh": "OpenAI Plugins",
+      "intro_zh": "此 repository 包含精選的 Codex plugin 範例集合。",
+      "features_zh": [
+        "plugins/figma 用於 use_figma、Code to Canvas、Code Connect 以及設計系統規則 (design system rules)",
+        "plugins/notion 用於規劃、研究、會議以及知識擷取 (knowledge capture)",
+        "plugins/build-ios-apps 用於 SwiftUI 實作、重構 (refactors)、效能優化與除錯 (debugging)",
+        "plugins/build-macos-apps 用於 macOS SwiftUI/AppKit 工作流、建置/執行/除錯迴圈 (build/run/debug loops) 以及打包指南 (packaging guidance)",
+        "plugins/build-web-apps 用於部署、UI、支付以及資料庫工作流",
+        "plugins/expo 用於 Expo 與 React Native 應用程式、SDK 升級、EAS 工作流以及 Codex Run actions"
+      ],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "OpenAI Plugins",
+      "first_time": false,
+      "streak": 0,
+      "appearances": 4,
+      "days_this_week": 4,
+      "is_new_repo": false
+    },
+    {
+      "rank": 4,
+      "full_name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 42911,
+      "forks": 2826,
+      "stars_period": 5515,
+      "intro": "A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.",
+      "features": [
+        "The plugin is free forever. Use it at home and at work, free of charge, under a source-available license.",
+        "Runs on your machine. The hooks, the sandbox and search run as local processes next to your agent.",
+        "The plugin keeps your data on your machine. Every index lives in ~/.context-mode : one context.db per project.",
+        "Zero telemetry. The plugin keeps all usage data on your machine. Security and privacy lists each network call it makes.",
+        "Works offline after install. Sandbox runs, file indexing and search use local SQLite and your own runtimes.",
+        "Code Mode. The agent writes a short script instead of reading the data, and only what the script prints reaches the context: see How it work…"
+      ],
+      "categories": [
+        "AI Agent",
+        "大型語言模型 / LLM",
+        "資料庫 / 資料工程"
+      ],
+      "kind": "命令列工具",
+      "topics": [
+        "antigravity",
+        "claude",
+        "claude-code",
+        "claude-code-hooks",
+        "claude-code-plugins",
+        "claude-code-skill",
+        "codex",
+        "codex-cli"
+      ],
+      "image": "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/hero-light.png",
+      "image_is_og": false,
+      "og_image": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "homepage": "https://contextmode.ai/engine",
+      "license": "NOASSERTION",
+      "created_at": "2026-02-23T05:56:28Z",
+      "open_issues": 33,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/6067714?v=4",
+      "description_zh": "免費的本地端 plugin，可避免工具輸出佔用 coding agent 的 context window。具備 Sandbox 與 SQLite FTS5 搜尋功能，可減少 99% 的 context 位元組。支援 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 以及另外 4 種 agents。零 telemetry。",
+      "intro_zh": "適用於 11 種 coding agents 的免費本地端 plugin。它能避免工具輸出佔用 agent 的 context window，並將所有使用數據保留在您的機器上。此 plugin 永久免費。",
+      "features_zh": [
+        "此 plugin 永久免費。您可以在家中或工作中使用，且在 source-available license 下無需支付費用。",
+        "在您的機器上執行。Hooks、sandbox 與搜尋功能皆作為 local processes 在您的 agent 旁執行。",
+        "此 plugin 將您的數據保留在您的機器上。每個 index 都儲存在 ~/.context-mode：每個 project 擁有一個 context.db。",
+        "零 telemetry。此 plugin 將所有使用數據保留在您的機器上。Security 與 privacy 部分列出了它所進行的每一次 network call。",
+        "安裝後可離線使用。Sandbox 會執行，檔案 indexing 與搜尋使用本地的 SQLite 以及您自己的 runtimes。",
+        "Code Mode。Agent 會寫一段短小的 script 而不是直接讀取數據，且只有 script 印出的內容會進入 context：請參閱 How it work…"
+      ],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "first_time": false,
+      "streak": 0,
+      "appearances": 7,
+      "days_this_week": 3,
+      "is_new_repo": false
+    },
+    {
+      "rank": 5,
+      "full_name": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "language": "HTML",
+      "stars": 74098,
+      "forks": 7175,
+      "stars_period": 4166,
+      "intro": "Visit the How to Use section to take full advantage of this repo.",
+      "features": [
+        "Plugin — another model's CLI runs inside Claude Code (slash commands like /codex:review )",
+        "MCP — Claude Code calls another model as a tool through Model Context Protocol",
+        "Router — Claude Code's API endpoint is swapped to a different provider"
+      ],
+      "categories": [
+        "AI Agent",
+        "大型語言模型 / LLM",
+        "自動化 / 爬蟲"
+      ],
+      "kind": "Agent Skills / 提示詞",
+      "topics": [
+        "agentic-ai",
+        "agentic-coding",
+        "agentic-engineering",
+        "agentic-workflow",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "best-practices"
+      ],
+      "image": "https://raw.githubusercontent.com/shanraisshan/claude-code-best-practice/HEAD/!/root/boris-slider.gif",
+      "image_is_og": false,
+      "og_image": "https://opengraph.githubassets.com/1/shanraisshan/claude-code-best-practice",
+      "homepage": "https://linkedin.com/in/shanraisshan",
+      "license": "MIT",
+      "created_at": "2025-10-31T14:15:28Z",
+      "open_issues": 59,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/11731897?v=4",
+      "description_zh": "從 vibe coding 到 agentic engineering — 實踐讓 Claude 趨於完美",
+      "intro_zh": "請造訪 How to Use 章節，以充分利用此 repo。",
+      "features_zh": [
+        "Plugin — 在 Claude Code 內部執行另一個模型的 CLI（例如 /codex:review 等斜線指令）",
+        "MCP — Claude Code 透過 Model Context Protocol 將另一個模型作為 tool 進行呼叫",
+        "Router — 將 Claude Code 的 API endpoint 切換至不同的 provider"
+      ],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "first_time": false,
+      "streak": 0,
+      "appearances": 3,
+      "days_this_week": 3,
+      "is_new_repo": false
+    },
+    {
+      "rank": 6,
+      "full_name": "Ray-lea/Argus",
+      "url": "https://github.com/Ray-lea/Argus",
+      "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+      "language": "Rust",
+      "stars": 27661,
+      "forks": 927,
+      "stars_period": 11610,
+      "intro": "Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。",
+      "features": [
+        "Rust stable-x86_64-pc-windows-msvc 或 stable-aarch64-pc-windows-msvc 工具链（1.100.0 及以上）",
+        "Node.js 26.15.0 及以上的 26.x 版本（亦支持 24.24.0 及以上的 24.x LTS）与 pnpm 12.29.0",
+        "Visual Studio Build Tools（勾选“使用 C++ 的桌面开发”工作负载）"
+      ],
+      "categories": [],
+      "kind": "",
+      "topics": [
+        "gpui",
+        "process-manager",
+        "rust",
+        "system-monitor",
+        "task-manager",
+        "windows",
+        "windows-11"
+      ],
+      "image": "https://raw.githubusercontent.com/Ray-lea/Argus/HEAD/docs/images/screenshot-light.png",
+      "image_is_og": false,
+      "og_image": "https://opengraph.githubassets.com/1/Ray-lea/Argus",
+      "homepage": "https://argustask.com",
+      "license": "AGPL-3.0",
+      "created_at": "2026-10-12T12:11:07Z",
+      "open_issues": 202,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/101520596?v=4",
+      "description_zh": "現代 Windows 工作管理員 · 一款為 Windows 設計的現代工作管理員，使用 Rust 與 GPUI Kit 建置。",
+      "intro_zh": "Argus 採用 Rust 直接呼叫 Windows 原生介面，基於 GPUI Kit 原生元件建置介面，圖表曲線隨螢幕更新率連續流動。專案名稱取自希臘神話中的百眼巨人 Argus Panoptes。",
+      "features_zh": [
+        "Rust stable-x86_64-pc-windows-msvc 或 stable-aarch64-pc-windows-msvc 工具鏈（1.100.0 及以上）",
+        "Node.js 26.15.0 及以上的 26.x 版本（亦支援 24.24.0 及以上的 24.x LTS）與 pnpm 12.29.0",
+        "Visual Studio Build Tools（勾選「使用 C++ 的桌面開發」工作負載）"
+      ],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+      "first_time": true,
+      "streak": 0,
+      "appearances": 0,
+      "days_this_week": 0,
+      "is_new_repo": false
+    },
+    {
+      "rank": 7,
+      "full_name": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "language": "Python",
+      "stars": 26091,
+      "forks": 2434,
+      "stars_period": 2531,
+      "intro": "Getting started takes three steps: pick a chat app, choose an AI, and send a test message.",
+      "features": [
+        "In the chat apps people already use : Nobody has to switch tools or install a new app, and you manage all chat apps from one dashboard.",
+        "Works with the AI you already have : Choose a model directly, connect an existing Dify, Coze or n8n app, or load your own documents into a k…",
+        "Workflows for repeatable tasks : Tell the Workspace assistant what you want to automate, and it builds the flow on the canvas, runs a test a…"
+      ],
+      "categories": [
+        "大型語言模型 / LLM",
+        "AI Agent",
+        "自動化 / 爬蟲"
+      ],
+      "kind": "應用程式",
+      "topics": [
+        "agent",
+        "coze",
+        "deepseek",
+        "dify",
+        "dingtalk",
+        "discord",
+        "feishu",
+        "kook"
+      ],
+      "image": "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/res/logo-blue.png",
+      "image_is_og": false,
+      "og_image": "https://opengraph.githubassets.com/1/langbot-app/LangBot",
+      "homepage": "https://space.langbot.app/cloud",
+      "license": "Apache-2.0",
+      "created_at": "2022-12-07T08:48:02Z",
+      "open_issues": 98,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/189527454?v=4",
+      "description_zh": "在您的聊天室中工作的 AI agents - 讓 AI 在對話中執行任務 / Workflow、Agent、Knowledge、Plugins / Discord / Slack / LINE / Telegram / WeChat (企業微信, 企微智能機器人, 公眾號) / 飛書 / 釘釘 / QQ / WhatsApp / Matrix 等，例如整合 ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "intro_zh": "開始使用只需三個步驟：選擇一個聊天 App、選擇一個 AI，然後發送一則測試訊息。",
+      "features_zh": [
+        "在人們已經使用的聊天 App 中：無需切換工具或安裝新的 App，您可以在一個 dashboard 中管理所有的聊天 App。",
+        "與您現有的 AI 配合使用：直接選擇一個 model，連接現有的 Dify, Coze 或 n8n app，或者將您自己的文件載入到 k…",
+        "用於重複性任務的 Workflows：告訴 Workspace assistant 您想要自動化什麼，它就會在 canvas 上建立流程、執行測試 a…"
+      ],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "first_time": false,
+      "streak": 0,
+      "appearances": 4,
+      "days_this_week": 0,
+      "is_new_repo": false
+    },
+    {
+      "rank": 8,
+      "full_name": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "language": "Rust",
+      "stars": 22947,
+      "forks": 1909,
+      "stars_period": 4755,
+      "intro": "Run powerful open models on the hardware you already own",
+      "features": [
+        "Use your whole machine: streams experts from RAM and SSD, not just your GPU",
+        "Tuned to your chip: compiles and optimizes kernels per model on your exact hardware",
+        "Works out of the box: configures itself for your machine, no flags or manual tuning",
+        "Built for concurrent agents: flexing KV memory and shared prefix caches",
+        "Works with your agent: one click connects Pi, OpenCode, Hermes, Codex, and more",
+        "Free, private, open source: no token costs, nothing leaves your machine, Apache 2.0"
+      ],
+      "categories": [
+        "大型語言模型 / LLM"
+      ],
+      "kind": "",
+      "topics": [],
+      "image": "https://raw.githubusercontent.com/magnitudedev/magnitude/HEAD/assets/brand/icon-light.svg",
+      "image_is_og": false,
+      "og_image": "https://opengraph.githubassets.com/1/magnitudedev/magnitude",
+      "homepage": "https://magnitude.dev",
+      "license": "Apache-2.0",
+      "created_at": "2026-06-12T09:06:26Z",
+      "open_issues": 129,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/199500616?v=4",
+      "description_zh": "開源推論引擎，可將模型分散到您的 GPU、RAM 與 SSD，讓它們能在一般的 Mac 與 PC 上執行。支援 Apple Silicon、NVIDIA、AMD、Intel 或僅使用 CPU。",
+      "intro_zh": "在您現有的硬體上執行強大的開源模型",
+      "features_zh": [
+        "利用您的整台機器：從 RAM 與 SSD 串流專家模型（experts），而不僅僅是您的 GPU",
+        "針對您的晶片進行調優：根據您的確切硬體，針對每個模型編譯並優化 kernels",
+        "開箱即用：自動為您的機器進行配置，無需 flags 或手動調優",
+        "為並行代理（concurrent agents）而生：靈活運用 KV memory 與 shared prefix caches",
+        "與您的代理協作：一鍵連接 Pi、OpenCode、Hermes、Codex 等模型",
+        "免費、隱私、開源：無 token 成本，任何資料都不會離開您的機器，採用 Apache 2.0 授權"
+      ],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "first_time": false,
+      "streak": 0,
+      "appearances": 4,
+      "days_this_week": 0,
+      "is_new_repo": false
+    },
+    {
+      "rank": 9,
+      "full_name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "language": "Python",
+      "stars": 274596,
+      "forks": 62732,
+      "stars_period": 3944,
+      "intro": "The self-improving AI agent built by Nous Research . It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.",
+      "features": [
+        "300+ models — pick any of them with /model <name>",
+        "Tool Gateway — web search, image generation (FAL), text-to-speech (OpenAI), cloud browser (Browser Use), all routed through your sub."
+      ],
+      "categories": [
+        "AI Agent",
+        "大型語言模型 / LLM"
+      ],
+      "kind": "Agent Skills / 提示詞",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex"
+      ],
+      "image": "https://raw.githubusercontent.com/NousResearch/hermes-agent/HEAD/assets/banner.png",
+      "image_is_og": false,
+      "og_image": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
+      "homepage": "https://hermesagent.com",
+      "license": "NOASSERTION",
+      "created_at": "2025-07-22T22:22:28Z",
+      "open_issues": 57704,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/134168893?v=4",
+      "description_zh": "與你一同成長的 Agent",
+      "intro_zh": "由 Nous Research 開發的自我改進 AI Agent。它是唯一內建學習迴圈的 Agent —— 它能從經驗中創造技能、在使用過程中進行改進、促使自己持久化知識、搜尋過去的對話紀錄，並在不同對話階段中建立起對你個人特質日益深入的模型。",
+      "features_zh": [
+        "300+ 個模型 —— 使用 /model <name> 即可挑選任何模型",
+        "工具閘道 (Tool Gateway) —— 網頁搜尋、圖像生成 (FAL)、文字轉語音 (OpenAI)、雲端瀏覽器 (Browser Use)，全部透過你的訂閱進行路由。"
+      ],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "The agent that grows with you",
+      "first_time": false,
+      "streak": 0,
+      "appearances": 5,
+      "days_this_week": 3,
+      "is_new_repo": false
+    },
+    {
+      "rank": 10,
+      "full_name": "shiyu-coder/Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "description": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "language": "Python",
+      "stars": 50308,
+      "forks": 8259,
+      "stars_period": 1443,
+      "intro": "Kronos is the first open-source foundation model for financial candlesticks (K-lines), trained on data from over 45 global exchanges .",
+      "features": [
+        "🚩 [2025.11.10] Kronos has been accpeted by AAAI 2026.",
+        "🚩 [2025.08.17] We have released the scripts for fine-tuning! Check them out to adapt Kronos to your own tasks.",
+        "🚩 [2025.08.02] Our paper is now available on arXiv !"
+      ],
+      "categories": [],
+      "kind": "",
+      "topics": [],
+      "image": "https://raw.githubusercontent.com/shiyu-coder/Kronos/HEAD/figures/logo.png",
+      "image_is_og": false,
+      "og_image": "https://opengraph.githubassets.com/1/shiyu-coder/Kronos",
+      "homepage": "",
+      "license": "MIT",
+      "created_at": "2025-07-01T02:54:32Z",
+      "open_issues": 303,
+      "owner_avatar": "https://avatars.githubusercontent.com/u/65760973?v=4",
+      "description_zh": "Kronos：金融市場語言的基礎模型",
+      "intro_zh": "Kronos 是第一個針對金融 K 線圖（candlesticks）開發的開源基礎模型，是在來自全球超過 45 個交易所的數據上進行訓練。",
+      "features_zh": [
+        "🚩 [2025.11.10] Kronos 已被 AAAI 2026 接收。",
+        "🚩 [2025.08.17] 我們已經發佈了微調（fine-tuning）腳本！快來查看如何將 Kronos 應用於您自己的任務。",
+        "🚩 [2025.08.02] 我們的論文現在已在 arXiv 上發佈！"
+      ],
+      "translated": true,
+      "translation_version": 2,
+      "description_src": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "first_time": false,
+      "streak": 0,
+      "appearances": 5,
+      "days_this_week": 2,
+      "is_new_repo": false
+    }
+  ],
+  "frequent": [
+    {
+      "full_name": "mattpocock/skills",
+      "days": 5,
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 353056,
+      "url": "https://github.com/mattpocock/skills",
+      "description_zh": "真實工程師所需的技能。直接取自我的 .agents 目錄。",
+      "categories": [
+        "AI Agent"
+      ]
+    },
+    {
+      "full_name": "openai/plugins",
+      "days": 4,
+      "description": "OpenAI Plugins",
+      "language": "JavaScript",
+      "stars": 12276,
+      "url": "https://github.com/openai/plugins",
+      "description_zh": "OpenAI Plugins",
+      "categories": [
+        "大型語言模型 / LLM"
+      ]
+    },
+    {
+      "full_name": "obra/superpowers",
+      "days": 3,
+      "description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "stars": 340436,
+      "url": "https://github.com/obra/superpowers",
+      "description_zh": "一套行之有效的 Agentic skills 框架與軟體開發方法論。",
+      "categories": [
+        "AI Agent"
+      ]
+    },
+    {
+      "full_name": "NousResearch/hermes-agent",
+      "days": 3,
+      "description": "The agent that grows with you",
+      "language": "Python",
+      "stars": 274596,
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description_zh": "與你一同成長的 Agent",
+      "categories": [
+        "AI Agent",
+        "大型語言模型 / LLM"
+      ]
+    },
+    {
+      "full_name": "heygen-com/hyperframes",
+      "days": 3,
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "language": "TypeScript",
+      "stars": 108549,
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description_zh": "開源 AI 影片編輯器：編輯您自己的素材，或使用 Claude Code、Codex 或免費的 Studio app 來建立與重製任何影片。撰寫 HTML，渲染 MP4。由 HeyGen 提供。",
+      "categories": [
+        "AI Agent",
+        "多媒體",
+        "遊戲 / 圖形"
+      ]
+    },
+    {
+      "full_name": "shanraisshan/claude-code-best-practice",
+      "days": 3,
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "language": "HTML",
+      "stars": 74098,
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "description_zh": "從 vibe coding 到 agentic engineering — 實踐讓 Claude 趨於完美",
+      "categories": [
+        "AI Agent",
+        "大型語言模型 / LLM",
+        "自動化 / 爬蟲"
+      ]
+    },
+    {
+      "full_name": "commaai/openpilot",
+      "days": 3,
+      "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+      "language": "Python",
+      "stars": 66198,
+      "url": "https://github.com/commaai/openpilot",
+      "description_zh": "openpilot 是一個機器人作業系統。目前，它為 300 多款支援的車型升級駕駛輔助系統。",
+      "categories": [
+        "系統 / 底層"
+      ]
+    },
+    {
+      "full_name": "mksglu/context-mode",
+      "days": 3,
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 42911,
+      "url": "https://github.com/mksglu/context-mode",
+      "description_zh": "免費的本地端 plugin，可避免工具輸出佔用 coding agent 的 context window。具備 Sandbox 與 SQLite FTS5 搜尋功能，可減少 99% 的 context 位元組。支援 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 以及另外 4 種 agents。零 telemetry。",
+      "categories": [
+        "AI Agent",
+        "大型語言模型 / LLM",
+        "資料庫 / 資料工程"
+      ]
+    },
+    {
+      "full_name": "aquasecurity/trivy",
+      "days": 3,
+      "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+      "language": "Go",
+      "stars": 41098,
+      "url": "https://github.com/aquasecurity/trivy",
+      "description_zh": "在容器、Kubernetes、程式碼儲存庫、雲端等環境中尋找漏洞、錯誤配置、機密資訊、SBOM 等",
+      "categories": [
+        "DevOps / 雲端",
+        "資訊安全"
+      ]
+    },
+    {
+      "full_name": "BitterSecurity/Decepticon",
+      "days": 3,
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 20581,
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description_zh": "用於 Red Team 的自主駭客代理 (Autonomous Hacking Agent)",
+      "categories": [
+        "資訊安全",
+        "AI Agent",
+        "大型語言模型 / LLM"
+      ]
+    }
+  ]
+}

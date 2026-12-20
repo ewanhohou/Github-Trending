@@ -1957,7 +1957,7 @@
       "last": {
         "description": "Kronos: A Foundation Model for the Language of Financial Markets",
         "language": "Python",
-        "stars": 49401,
+        "stars": 50308,
         "url": "https://github.com/shiyu-coder/Kronos"
       }
     },
@@ -8947,7 +8947,7 @@
       "last": {
         "description": "Autonomous Hacking Agent for Red Team",
         "language": "Python",
-        "stars": 19172,
+        "stars": 20581,
         "url": "https://github.com/BitterSecurity/Decepticon"
       }
     },
@@ -8980,27 +8980,27 @@
         "homepage": "https://magnitude.dev",
         "license": "Apache-2.0",
         "created_at": "2026-06-12T09:06:26Z",
-        "open_issues": 69,
+        "open_issues": 129,
         "owner_avatar": "https://avatars.githubusercontent.com/u/199500616?v=4",
         "description_zh": "開源推論引擎，可將模型分散到您的 GPU、RAM 與 SSD，讓它們能在一般的 Mac 與 PC 上執行。支援 Apple Silicon、NVIDIA、AMD、Intel 或僅使用 CPU。",
         "intro_zh": "在您現有的硬體上執行強大的開源模型",
         "features_zh": [
-          "利用您的整台機器：從 RAM 與 SSD 串流專家模型，而不僅僅是您的 GPU",
-          "針對您的晶片進行調優：根據您的確切硬體，針對每個模型編譯並優化 kernel",
-          "開箱即用：自動為您的機器進行配置，無需 flag 或手動調優",
-          "為並行 agents 而生：靈活運用 KV memory 與 shared prefix caches",
-          "與您的 agent 協作：一鍵連接 Pi、OpenCode、Hermes、Codex 等模型",
-          "免費、隱私、開源：無需 token 費用，任何資料都不會離開您的機器，採用 Apache 2.0 授權"
+          "利用您的整台機器：從 RAM 與 SSD 串流專家模型（experts），而不僅僅是您的 GPU",
+          "針對您的晶片進行調優：根據您的確切硬體，針對每個模型編譯並優化 kernels",
+          "開箱即用：自動為您的機器進行配置，無需 flags 或手動調優",
+          "為並行代理（concurrent agents）而生：靈活運用 KV memory 與 shared prefix caches",
+          "與您的代理協作：一鍵連接 Pi、OpenCode、Hermes、Codex 等模型",
+          "免費、隱私、開源：無 token 成本，任何資料都不會離開您的機器，採用 Apache 2.0 授權"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU."
       },
-      "summary_date": "2026-12-08",
+      "summary_date": "2026-12-20",
       "last": {
         "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
         "language": "Rust",
-        "stars": 18407,
+        "stars": 22947,
         "url": "https://github.com/magnitudedev/magnitude"
       }
     },
@@ -9790,30 +9790,30 @@
         "image": "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/hero-light.png",
         "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/mksglu/context-mode",
-        "homepage": "https://contextmode.ai",
+        "homepage": "https://contextmode.ai/engine",
         "license": "NOASSERTION",
         "created_at": "2026-02-23T05:56:28Z",
-        "open_issues": 12,
+        "open_issues": 33,
         "owner_avatar": "https://avatars.githubusercontent.com/u/6067714?v=4",
-        "description_zh": "免費的在地端 plugin，能將工具輸出排除在你的 coding agent 的 context window 之外。具備 Sandbox 與 SQLite FTS5 搜尋功能，可減少 99% 的 context 位元組。支援 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 以及另外 4 個 agent。零 telemetry。",
-        "intro_zh": "一款適用於 11 種 coding agents 的免費在地端 plugin。它能將工具輸出排除在你的 agent 的 context window 之外，並將所有使用數據保留在你的機器上。此 plugin 永久免費。",
+        "description_zh": "免費的本地端 plugin，可避免工具輸出佔用 coding agent 的 context window。具備 Sandbox 與 SQLite FTS5 搜尋功能，可減少 99% 的 context 位元組。支援 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 以及另外 4 種 agents。零 telemetry。",
+        "intro_zh": "適用於 11 種 coding agents 的免費本地端 plugin。它能避免工具輸出佔用 agent 的 context window，並將所有使用數據保留在您的機器上。此 plugin 永久免費。",
         "features_zh": [
-          "此 plugin 永久免費。在 source-available license 下，你可以免費於居家或工作環境中使用。",
-          "在你的機器上執行。Hooks、sandbox 與搜尋功能皆作為 local processes 在你的 agent 旁邊執行。",
-          "此 plugin 將你的數據保留在你的機器上。每個 index 都儲存在 ~/.context-mode：每個 project 有一個 context.db。",
-          "零 telemetry。此 plugin 將所有使用數據保留在你的機器上。Security 與 privacy 頁面列出了它所進行的每一次 network call。",
-          "安裝後可離線使用。Sandbox 會執行，檔案 indexing 與搜尋使用 local SQLite 以及你自己的 runtimes。",
+          "此 plugin 永久免費。您可以在家中或工作中使用，且在 source-available license 下無需支付費用。",
+          "在您的機器上執行。Hooks、sandbox 與搜尋功能皆作為 local processes 在您的 agent 旁執行。",
+          "此 plugin 將您的數據保留在您的機器上。每個 index 都儲存在 ~/.context-mode：每個 project 擁有一個 context.db。",
+          "零 telemetry。此 plugin 將所有使用數據保留在您的機器上。Security 與 privacy 部分列出了它所進行的每一次 network call。",
+          "安裝後可離線使用。Sandbox 會執行，檔案 indexing 與搜尋使用本地的 SQLite 以及您自己的 runtimes。",
           "Code Mode。Agent 會寫一段短小的 script 而不是直接讀取數據，且只有 script 印出的內容會進入 context：請參閱 How it work…"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry."
       },
-      "summary_date": "2026-12-10",
+      "summary_date": "2026-12-20",
       "last": {
         "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
         "language": "JavaScript",
-        "stars": 41060,
+        "stars": 42911,
         "url": "https://github.com/mksglu/context-mode"
       }
     },
@@ -9886,14 +9886,11 @@
         "2026-12-13"
       ],
       "summary": {
-        "intro": "LangBot is an open-source, production-grade platform for building AI-powered instant messaging bots. It connects Large Language Models (LLMs) to any chat platform, enabling you to create intelligent agents that can converse, execute tasks, and integrate with your existing workflows.",
+        "intro": "Getting started takes three steps: pick a chat app, choose an AI, and send a test message.",
         "features": [
-          "AI Conversations & Agents — Multi-turn dialogues, tool calling, multi-modal support, streaming output.",
-          "Workflows (Beta) — Arrange fixed steps on a visual canvas: start from a message, command, schedule, platform event or webhook, then classify…",
-          "Universal IM Platform Support — One codebase for Discord, Telegram, Slack, LINE, QQ, WeChat, WeCom, Lark, DingTalk, KOOK.",
-          "Production-Ready — Access control, rate limiting, sensitive word filtering, comprehensive monitoring, and exception handling.",
-          "Plugin Ecosystem — Hundreds of plugins, event-driven architecture, component extensions, and MCP protocol support.",
-          "Web Management Panel — Configure, manage, and monitor your bots through an intuitive browser interface. No YAML editing required."
+          "In the chat apps people already use : Nobody has to switch tools or install a new app, and you manage all chat apps from one dashboard.",
+          "Works with the AI you already have : Choose a model directly, connect an existing Dify, Coze or n8n app, or load your own documents into a k…",
+          "Workflows for repeatable tasks : Tell the Workspace assistant what you want to automate, and it builds the flow on the canvas, runs a test a…"
         ],
         "categories": [
           "大型語言模型 / LLM",
@@ -9917,27 +9914,24 @@
         "homepage": "https://space.langbot.app/cloud",
         "license": "Apache-2.0",
         "created_at": "2022-12-07T08:48:02Z",
-        "open_issues": 74,
+        "open_issues": 98,
         "owner_avatar": "https://avatars.githubusercontent.com/u/189527454?v=4",
-        "description_zh": "在您的聊天中工作的 AI agents - 讓 AI 在對話中幹活 / Workflow、Agent、知識庫編排、外掛系統 / Bots for Discord / Slack / LINE / Telegram / WeChat(企業微信, 企微智能機器人, 公眾號) / 飛書 / 釘釘 / QQ / WhatsApp / Matrix 例如：整合 ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
-        "intro_zh": "LangBot 是一個開源、生產等級的平台，用於構建 AI 驅動的即時通訊機器人。它將大型語言模型 (LLMs) 連接到任何聊天平台，讓您能夠建立可以對話、執行任務並與您現有 workflow 整合的智慧 agents。",
+        "description_zh": "在您的聊天室中工作的 AI agents - 讓 AI 在對話中執行任務 / Workflow、Agent、Knowledge、Plugins / Discord / Slack / LINE / Telegram / WeChat (企業微信, 企微智能機器人, 公眾號) / 飛書 / 釘釘 / QQ / WhatsApp / Matrix 等，例如整合 ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+        "intro_zh": "開始使用只需三個步驟：選擇一個聊天 App、選擇一個 AI，然後發送一則測試訊息。",
         "features_zh": [
-          "AI Conversations & Agents — 多輪對話、tool calling、多模態支援、串流輸出。",
-          "Workflows (Beta) — 在視覺化畫布上安排固定步驟：從訊息、指令、排程、平台事件或 webhook 開始，然後進行分類…",
-          "通用 IM Platform 支援 — 一套程式碼支援 Discord, Telegram, Slack, LINE, QQ, WeChat, WeCom, Lark, DingTalk, KOOK。",
-          "生產就緒 — 存取控制、速率限制 (rate limiting)、敏感詞過濾、全面監控以及異常處理。",
-          "Plugin 生態系統 — 數百種外掛、事件驅動架構、組件擴充以及 MCP protocol 支援。",
-          "Web 管理面板 — 透過直觀的瀏覽器介面來配置、管理與監控您的機器人。無需編輯 YAML。"
+          "在人們已經使用的聊天 App 中：無需切換工具或安裝新的 App，您可以在一個 dashboard 中管理所有的聊天 App。",
+          "與您現有的 AI 配合使用：直接選擇一個 model，連接現有的 Dify, Coze 或 n8n app，或者將您自己的文件載入到 k…",
+          "用於重複性任務的 Workflows：告訴 Workspace assistant 您想要自動化什麼，它就會在 canvas 上建立流程、執行測試 a…"
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica"
+        "description_src": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica"
       },
-      "summary_date": "2026-12-10",
+      "summary_date": "2026-12-20",
       "last": {
-        "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+        "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
         "language": "Python",
-        "stars": 23910,
+        "stars": 26091,
         "url": "https://github.com/langbot-app/LangBot"
       }
     },
@@ -10112,10 +10106,10 @@
         "homepage": "https://hermesagent.com",
         "license": "NOASSERTION",
         "created_at": "2025-07-22T22:22:28Z",
-        "open_issues": 55282,
+        "open_issues": 57704,
         "owner_avatar": "https://avatars.githubusercontent.com/u/134168893?v=4",
         "description_zh": "與你一同成長的 Agent",
-        "intro_zh": "由 Nous Research 開發的自我改進 AI Agent。它是唯一內建學習迴圈的 Agent —— 它能從經驗中創造技能、在使用過程中改進技能、促使自己持久化知識、搜尋過去的對話，並在不同對話階段中建立一個關於你特質的深度模型。",
+        "intro_zh": "由 Nous Research 開發的自我改進 AI Agent。它是唯一內建學習迴圈的 Agent —— 它能從經驗中創造技能、在使用過程中進行改進、促使自己持久化知識、搜尋過去的對話紀錄，並在不同對話階段中建立起對你個人特質日益深入的模型。",
         "features_zh": [
           "300+ 個模型 —— 使用 /model <name> 即可挑選任何模型",
           "工具閘道 (Tool Gateway) —— 網頁搜尋、圖像生成 (FAL)、文字轉語音 (OpenAI)、雲端瀏覽器 (Browser Use)，全部透過你的訂閱進行路由。"
@@ -10124,11 +10118,11 @@
         "translation_version": 2,
         "description_src": "The agent that grows with you"
       },
-      "summary_date": "2026-12-11",
+      "summary_date": "2026-12-20",
       "last": {
         "description": "The agent that grows with you",
         "language": "Python",
-        "stars": 272895,
+        "stars": 274596,
         "url": "https://github.com/NousResearch/hermes-agent"
       }
     },
@@ -10659,7 +10653,8 @@
           "iPhone、iPad ：iOS 或 iPadOS 15 及以上可试用，IPA 需签名后安装。",
           "Windows ：按设备选择 x64 或 ARM64 安装程序或便携 ZIP。",
           "macOS ：原生客户端仍在开发，当前发布页暂无 macOS 安装包。",
-          "Web ：可 自行部署 供一人使用，远程访问需要 HTTPS 和实例凭据。各端之间没有自动同步。"
+          "Linux 可在 Ubuntu 26.04 x86_64 上 本地构建和安装 原生预览版，发布页暂未提供安装包。",
+          "Web ：可 自行部署 供一人使用，远程访问需要实例凭据，建议使用 HTTPS，可信私网也可用 HTTP 直连。各端之间没有自动同步。"
         ],
         "categories": [
           "資訊安全",
@@ -10674,7 +10669,7 @@
         "homepage": "",
         "license": "AGPL-3.0",
         "created_at": "2026-10-11T04:00:54Z",
-        "open_issues": 32,
+        "open_issues": 40,
         "owner_avatar": "https://avatars.githubusercontent.com/u/96719161?v=4",
         "description_zh": "跨平台成人內容聚合用戶端：圖集、影片、音聲、小說與遊戲資源，支援聚合搜尋、排行榜、閱讀播放、訂閱追更、離線下載與隱私保護 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
         "intro_zh": "匯集本子、里番、JAV、寫真、影片、小說與遊戲，跨站檢索與內容管理貫穿閱讀、觀看和收藏。",
@@ -10683,17 +10678,18 @@
           "iPhone、iPad：iOS 或 iPadOS 15 及以上可試用，IPA 需簽名後安裝。",
           "Windows：按裝置選擇 x64 或 ARM64 安裝程式或便攜 ZIP。",
           "macOS：原生用戶端仍在開發中，目前發佈頁暫無 macOS 安裝包。",
-          "Web：可自行部署供一人使用，遠端存取需要 HTTPS 和實例憑證。各端之間沒有自動同步。"
+          "Linux 可在 Ubuntu 26.04 x86_64 上 本地建置與安裝 原生預覽版，發佈頁暫未提供安裝包。",
+          "Web：可 自行部署 供一人使用，遠端存取需要實例憑據，建議使用 HTTPS，可信私網也可以使用 HTTP 直連。各端之間沒有自動同步。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls"
       },
-      "summary_date": "2026-12-13",
+      "summary_date": "2026-12-20",
       "last": {
         "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
         "language": "TypeScript",
-        "stars": 17215,
+        "stars": 20432,
         "url": "https://github.com/twobirdsfly/Hentai-Park"
       }
     },
@@ -11324,7 +11320,7 @@
       "last": {
         "description": "OpenAI Plugins",
         "language": "JavaScript",
-        "stars": 12002,
+        "stars": 12276,
         "url": "https://github.com/openai/plugins"
       }
     },
@@ -11381,7 +11377,7 @@
       "last": {
         "description": "from vibe coding to agentic engineering - practice makes claude perfect",
         "language": "HTML",
-        "stars": 73570,
+        "stars": 74098,
         "url": "https://github.com/shanraisshan/claude-code-best-practice"
       }
     },
@@ -12430,6 +12426,54 @@
         "language": "Python",
         "stars": 40703,
         "url": "https://github.com/HKUDS/Vibe-Trading"
+      }
+    },
+    "Ray-lea/Argus": {
+      "first_seen": "2026-12-20",
+      "dates": [],
+      "summary": {
+        "intro": "Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。",
+        "features": [
+          "Rust stable-x86_64-pc-windows-msvc 或 stable-aarch64-pc-windows-msvc 工具链（1.100.0 及以上）",
+          "Node.js 26.15.0 及以上的 26.x 版本（亦支持 24.24.0 及以上的 24.x LTS）与 pnpm 12.29.0",
+          "Visual Studio Build Tools（勾选“使用 C++ 的桌面开发”工作负载）"
+        ],
+        "categories": [],
+        "kind": "",
+        "topics": [
+          "gpui",
+          "process-manager",
+          "rust",
+          "system-monitor",
+          "task-manager",
+          "windows",
+          "windows-11"
+        ],
+        "image": "https://raw.githubusercontent.com/Ray-lea/Argus/HEAD/docs/images/screenshot-light.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/Ray-lea/Argus",
+        "homepage": "https://argustask.com",
+        "license": "AGPL-3.0",
+        "created_at": "2026-10-12T12:11:07Z",
+        "open_issues": 202,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/101520596?v=4",
+        "description_zh": "現代 Windows 工作管理員 · 一款為 Windows 設計的現代工作管理員，使用 Rust 與 GPUI Kit 建置。",
+        "intro_zh": "Argus 採用 Rust 直接呼叫 Windows 原生介面，基於 GPUI Kit 原生元件建置介面，圖表曲線隨螢幕更新率連續流動。專案名稱取自希臘神話中的百眼巨人 Argus Panoptes。",
+        "features_zh": [
+          "Rust stable-x86_64-pc-windows-msvc 或 stable-aarch64-pc-windows-msvc 工具鏈（1.100.0 及以上）",
+          "Node.js 26.15.0 及以上的 26.x 版本（亦支援 24.24.0 及以上的 24.x LTS）與 pnpm 12.29.0",
+          "Visual Studio Build Tools（勾選「使用 C++ 的桌面開發」工作負載）"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit."
+      },
+      "summary_date": "2026-12-20",
+      "last": {
+        "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+        "language": "Rust",
+        "stars": 27661,
+        "url": "https://github.com/Ray-lea/Argus"
       }
     }
   }
