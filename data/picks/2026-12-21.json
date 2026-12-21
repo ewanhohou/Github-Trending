@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-21",
+  "full_name": "google/GNM",
+  "reason": "Google 出品且星數暴增，打造參數化人體模型的 AI 生態系。",
+  "repo": {
+    "full_name": "google/GNM",
+    "url": "https://github.com/google/GNM",
+    "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+    "description_zh": "一個由參數化人體模型與感知堆疊組成的開放生態系統，並以 GNM Head 為開端。",
+    "language": "Python",
+    "stars": 4210,
+    "stars_period": 1240,
+    "forks": 388,
+    "license": "Apache-2.0",
+    "categories": [
+      "機器學習 / 深度學習",
+      "遊戲 / 圖形"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/1342004?v=4",
+    "homepage": "https://google.github.io/GNM/",
+    "image": "https://raw.githubusercontent.com/google/GNM/HEAD/assets/readme/gnm_logo.png",
+    "rank": 1
+  },
+  "card": {
+    "hook": "Google 神作！一天狂漲 1240 星",
+    "tagline": "打造 3D 人體模型的 AI 生態系，精準掌握幾何與外觀。",
+    "points": [
+      {
+        "icon": "🧬",
+        "title": "參數化模型",
+        "text": "用 3DMMs 精準定義人體結構。"
+      },
+      {
+        "icon": "🏗️",
+        "title": "感知堆疊",
+        "text": "整合感知層，讓 AI 更懂人體。"
+      },
+      {
+        "icon": "🌐",
+        "title": "開放生態系",
+        "text": "從 GNM Head 擴展各種應用。"
+      }
+    ],
+    "audience": "電腦視覺與 3D 生成開發者",
+    "image_prompt": "A translucent, glowing anatomical mannequin made of interconnected digital particles and neural networks. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#3DMMs",
+    "#GoogleAI",
+    "#人體建模",
+    "#電腦視覺",
+    "#生成式AI"
+  ],
+  "image": "picks/2026-12-21.jpg"
+}

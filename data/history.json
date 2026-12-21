@@ -5983,7 +5983,8 @@
         "2026-11-15",
         "2026-11-16",
         "2026-11-17",
-        "2026-11-18"
+        "2026-11-18",
+        "2026-12-21"
       ],
       "summary": {
         "intro": "AG-UI is an open, lightweight, event-based protocol that standardizes how AI agents connect to user-facing applications.",
@@ -6007,7 +6008,7 @@
         "homepage": "https://ag-ui.com",
         "license": "MIT",
         "created_at": "2025-05-07T12:49:37Z",
-        "open_issues": 633,
+        "open_issues": 749,
         "owner_avatar": "https://avatars.githubusercontent.com/u/209775067?v=4",
         "description_zh": "AG-UI：Agent-User Interaction Protocol。將 Agents 引入 Frontend Applications。",
         "intro_zh": "AG-UI 是一個開放、輕量化且基於事件（event-based）的協定，旨在將 AI agents 連接到面向使用者的應用程式的方式標準化。",
@@ -6016,11 +6017,11 @@
         "translation_version": 2,
         "description_src": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications."
       },
-      "summary_date": "2026-11-29",
+      "summary_date": "2026-12-21",
       "last": {
         "description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
         "language": "TypeScript",
-        "stars": 22102,
+        "stars": 23339,
         "url": "https://github.com/ag-ui-protocol/ag-ui"
       }
     },
@@ -11777,7 +11778,8 @@
       "first_seen": "2026-12-19",
       "dates": [
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "summary": {
         "intro": "Cinetic v3 is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film and the code to change it .",
@@ -11815,7 +11817,7 @@
       "last": {
         "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
         "language": "TypeScript",
-        "stars": 5303,
+        "stars": 6853,
         "url": "https://github.com/Leonxlnx/cinetic"
       }
     },
@@ -11910,7 +11912,8 @@
       "first_seen": "2026-12-19",
       "dates": [
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "summary": {
         "intro": "The local-first, open-source AI notepad for meetings.",
@@ -11964,7 +11967,7 @@
       "last": {
         "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
         "language": "Rust",
-        "stars": 11086,
+        "stars": 11763,
         "url": "https://github.com/fastrepl/anarlog"
       }
     },
@@ -12026,7 +12029,8 @@
     "google/GNM": {
       "first_seen": "2026-12-20",
       "dates": [
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "summary": {
         "intro": "3D Morphable Models (3DMMs) are widely used across computer vision, computer graphics, and generative AI for representing human geometry and appearance. GNM introduces a state-of-the-art family of parametric statistical human models and its associated perception stack.",
@@ -12061,14 +12065,15 @@
       "last": {
         "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
         "language": "Python",
-        "stars": 2944,
+        "stars": 4210,
         "url": "https://github.com/google/GNM"
       }
     },
     "sickn33/agentic-awesome-skills": {
       "first_seen": "2026-12-20",
       "dates": [
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "summary": {
         "intro": "Agentic Awesome Skills is a library of 3,873+ installable skills for AI coding agents. Each SKILL.md file gives your agent a repeatable way to tackle a task, from reviewing a pull request to planning a database migration.",
@@ -12120,14 +12125,15 @@
       "last": {
         "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
         "language": "Python",
-        "stars": 52147,
+        "stars": 52765,
         "url": "https://github.com/sickn33/agentic-awesome-skills"
       }
     },
     "HiveForensics-AI/knolo-core": {
       "first_seen": "2026-12-20",
       "dates": [
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "summary": {
         "intro": "Knolo is the open framework AI agents use to share knowledge with one another: pack it into a portable Knowledge Image, pin it by digest, mount it locally, and prove what was used.",
@@ -12179,14 +12185,15 @@
       "last": {
         "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
         "language": "JavaScript",
-        "stars": 454,
+        "stars": 804,
         "url": "https://github.com/HiveForensics-AI/knolo-core"
       }
     },
     "antirez/ds4": {
       "first_seen": "2026-12-20",
       "dates": [
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "summary": {
         "intro": "DwarfStar aims to be the best way to run a few excellent large language models on consumer hardware (that is, hardware that people can actually own). To reach this goal, we are building a small native inference engine optimized first for DeepSeek V4 Flash (including the experimental vision model), DeepSeek V4.1 Flash (…",
@@ -12224,7 +12231,7 @@
       "last": {
         "description": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
         "language": "C",
-        "stars": 24856,
+        "stars": 25045,
         "url": "https://github.com/antirez/ds4"
       }
     },
@@ -12337,7 +12344,8 @@
     "immich-app/immich": {
       "first_seen": "2026-12-20",
       "dates": [
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "summary": {
         "intro": "You can find the main documentation, including installation guides, at https://immich.app/ .",
@@ -12377,7 +12385,7 @@
       "last": {
         "description": "High performance self-hosted photo and video management solution.",
         "language": "TypeScript",
-        "stars": 122315,
+        "stars": 122962,
         "url": "https://github.com/immich-app/immich"
       }
     },
@@ -12474,6 +12482,291 @@
         "language": "Rust",
         "stars": 27661,
         "url": "https://github.com/Ray-lea/Argus"
+      }
+    },
+    "1jehuang/jcode": {
+      "first_seen": "2026-12-21",
+      "dates": [
+        "2026-12-21"
+      ],
+      "summary": {
+        "intro": "High-performance coding agents. Run agents in parallel with one shared background process.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "開發者工具"
+        ],
+        "kind": "命令列工具",
+        "topics": [
+          "ai",
+          "ai-agent",
+          "ai-coding-agent",
+          "claude",
+          "cli",
+          "coding-agent",
+          "llm",
+          "mcp"
+        ],
+        "image": "https://raw.githubusercontent.com/1jehuang/jcode/HEAD/assets/brand/jcode-mark.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/1jehuang/jcode",
+        "homepage": "https://jcode.sh",
+        "license": "MIT",
+        "created_at": "2026-01-05T09:43:36Z",
+        "open_issues": 1174,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/94247773?v=4",
+        "description_zh": "以 Rust 編寫的高效能 coding agent harness，專為重度多 agent 開發工作流而設計",
+        "intro_zh": "高效能 coding agents。透過一個共享的背景程序來平行執行 agents。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows"
+      },
+      "summary_date": "2026-12-21",
+      "last": {
+        "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+        "language": "Rust",
+        "stars": 23050,
+        "url": "https://github.com/1jehuang/jcode"
+      }
+    },
+    "google-research/harness2": {
+      "first_seen": "2026-12-21",
+      "dates": [
+        "2026-12-21"
+      ],
+      "summary": {
+        "intro": "A harness is the system around a model that enables it to act as an agent: prompts, tools, memory, skills, orchestration, and more. Harnessing is the process of optimizing that system.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/google-research/harness2/HEAD/assets/Harness2-wordmark.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/google-research/harness2",
+        "homepage": "",
+        "license": "Apache-2.0",
+        "created_at": "2026-10-06T21:48:11Z",
+        "open_issues": 233,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/43830688?v=4",
+        "description_zh": "",
+        "intro_zh": "Harness 是圍繞著模型、使其能夠作為 Agent 運作的系統：包含 prompts、tools、memory、skills、orchestration 等。Harnessing 則是優化該系統的過程。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": ""
+      },
+      "summary_date": "2026-12-21",
+      "last": {
+        "description": "",
+        "language": "Python",
+        "stars": 30899,
+        "url": "https://github.com/google-research/harness2"
+      }
+    },
+    "SnailSploit/Claude-Red": {
+      "first_seen": "2026-12-21",
+      "dates": [
+        "2026-12-21"
+      ],
+      "summary": {
+        "intro": "Offensive security skills for Claude — drop-in SKILL.md files that turn Claude into a context-aware red team operator.",
+        "features": [],
+        "categories": [
+          "資訊安全",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "claude-ai",
+          "claude-pt",
+          "claude-skills",
+          "redteam",
+          "redteam-tools",
+          "skills"
+        ],
+        "image": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/HEAD/assets/banner.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/SnailSploit/Claude-Red",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-03-04T05:52:35Z",
+        "open_issues": 50,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/95986478?v=4",
+        "description_zh": "claude-red 是一個為 Claude skills system 量身打造的精選攻擊性安全技能庫。每個技能都是一個結構化的 SKILL.md 檔案，能為 Claude 提供針對特定攻擊面的專家級方法論 —— 從 SQLi 到 shellcode，從 EDR evasion 到 exploit development。",
+        "intro_zh": "適用於 Claude 的攻擊性安全技能 —— 直接套用的 SKILL.md 檔案，能將 Claude 轉變為具備上下文感知能力的 red team operator。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface — from SQLi to shellcode, EDR evasion to exploit development."
+      },
+      "summary_date": "2026-12-21",
+      "last": {
+        "description": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface — from SQLi to shellcode, EDR evasion to exploit development.",
+        "language": "Python",
+        "stars": 12954,
+        "url": "https://github.com/SnailSploit/Claude-Red"
+      }
+    },
+    "openhackai/OpenHack": {
+      "first_seen": "2026-12-21",
+      "dates": [
+        "2026-12-21"
+      ],
+      "summary": {
+        "intro": "OpenHack is a local AI security scanner. It reviews source code, and it pentests running web apps you are authorized to test. Pick a project or a target, connect your AI provider, and review findings in a browser dashboard or your terminal.",
+        "features": [],
+        "categories": [
+          "資訊安全",
+          "AI Agent",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "命令列工具",
+        "topics": [
+          "agents",
+          "ai",
+          "cybersecurity",
+          "hacking",
+          "llm",
+          "pentest",
+          "sast",
+          "security"
+        ],
+        "image": "https://raw.githubusercontent.com/openhackai/OpenHack/HEAD/docs/assets/openhack-v2-demo.gif",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/openhackai/OpenHack",
+        "homepage": "https://openhack.com",
+        "license": "AGPL-3.0",
+        "created_at": "2026-05-23T06:52:21Z",
+        "open_issues": 56,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/244944567?v=4",
+        "description_zh": "第一名開源滲透測試測試框架 (Pentest Harness)",
+        "intro_zh": "OpenHack 是一款本地端 AI 安全掃描器。它可以審查原始碼，並對您獲得授權測試的執行中 Web App 進行滲透測試。選擇一個專案或目標，連接您的 AI 提供商，並在瀏覽器儀表板或您的終端機中查看發現的結果。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "The #1 Open Source Pentest Harness"
+      },
+      "summary_date": "2026-12-21",
+      "last": {
+        "description": "The #1 Open Source Pentest Harness",
+        "language": "TypeScript",
+        "stars": 2941,
+        "url": "https://github.com/openhackai/OpenHack"
+      }
+    },
+    "ZigZagBoi1/V14.00-v14.23-Research": {
+      "first_seen": "2026-12-21",
+      "dates": [
+        "2026-12-21"
+      ],
+      "summary": {
+        "intro": "Open, evidence-graded research toward a tethered PlayStation 5 jailbreak on firmware 14.00 to 14.23.",
+        "features": [
+          "[PROVEN] Kernel read/write and ELF proof on retail 14.00. The integrated probe730 run reached P730F hit=1024 , GPU physical write with match…",
+          "[PROVEN] Fat PS5 (CFI-1000) support. Launch model consoles hit with two calibration fixes: winner_anchor=43 (WebKit heap layout differs from…",
+          "[PROVEN] WebKit code execution on retail 14.00. The chain fired six separate times in one 15 minute window with real getpid verdicts (PIDs 9…",
+          "[PROVEN] Forged-vtable RIP control on 14.00. A six-part plant walks oracle to client to self to vtable and returns cleanly through an attack…",
+          "[PROVEN] In-process arbitrary read on 14.00 via the CSS style-read oracle, used to read live function pointers out of .data.rel.ro vtables.",
+          "[PROVEN] Real syscalls executing from the ROP chain on 14.00: shm_open(SHM_ANON) , mmap(RW) , mmap(PROT_RWX) , socket(AF_INET, SOCK_DGRAM) ,…"
+        ],
+        "categories": [
+          "系統 / 底層"
+        ],
+        "kind": "",
+        "topics": [
+          "ps5",
+          "ps5-homebrew",
+          "ps5-jailbreak",
+          "ps5-tools"
+        ],
+        "image": "https://raw.githubusercontent.com/ZigZagBoi1/V14.00-v14.23-Research/HEAD/findings/images/research_progress.svg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/ZigZagBoi1/V14.00-v14.23-Research",
+        "homepage": "http://paypal.me/salwanstudios",
+        "license": "NOASSERTION",
+        "created_at": "2026-10-16T00:46:59Z",
+        "open_issues": 5,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/66926735?v=4",
+        "description_zh": "開源 PS5 14.00 Kernel R/W V14.00-14.23 jailbreak 研究。Kernel R/W 已完成。請 Clone 並建立您自己的版本。",
+        "intro_zh": "針對韌體 14.00 至 14.23 的 tethered PlayStation 5 jailbreak 所進行的公開、具證據分級的研究。",
+        "features_zh": [
+          "[已證實] 在零售版 14.00 上的 Kernel read/write 與 ELF 證明。整合的 probe730 執行達到 P730F hit=1024，GPU 實體寫入且符合預期……",
+          "[已證實] 支援 Fat PS5 (CFI-1000)。首發機型透過兩個校準修正成功觸發：winner_anchor=43 (WebKit heap layout 與……不同)",
+          "[已證實] 在零售版 14.00 上的 WebKit 程式碼執行。該 exploit chain 在 15 分鐘的窗口內分別觸發了六次，並獲得真實的 getpid 判定 (PIDs 9…",
+          "[已證實] 在 14.00 上的 Forged-vtable RIP 控制。一個包含六個部分的 plant 從 oracle 走到 client，再到 self，最後到 vtable，並透過攻擊路徑乾淨地返回……",
+          "[已證實] 在 14.00 透過 CSS style-read oracle 實現的進程內 (In-process) 任意讀取，用於從 .data.rel.ro vtables 中讀取即時的 function pointers。",
+          "[已證實] 在 14.00 上從 ROP chain 執行真實的 syscalls：shm_open(SHM_ANON) , mmap(RW) , mmap(PROT_RWX) , socket(AF_INET, SOCK_DGRAM) ,…"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open-source PS5 14.00 Kernal R/W V14.00-14.23 jailbreak research. Kernel R/W Is Complete. Clone it and build your own."
+      },
+      "summary_date": "2026-12-21",
+      "last": {
+        "description": "Open-source PS5 14.00 Kernal R/W V14.00-14.23 jailbreak research. Kernel R/W Is Complete. Clone it and build your own.",
+        "language": "Assembly",
+        "stars": 933,
+        "url": "https://github.com/ZigZagBoi1/V14.00-v14.23-Research"
+      }
+    },
+    "debpalash/VoiceStudio": {
+      "first_seen": "2026-12-21",
+      "dates": [
+        "2026-12-21"
+      ],
+      "summary": {
+        "intro": "Runs on your laptop, desktop, servers, phone, tablets and more",
+        "features": [
+          "Dictate & transcribe — A floating dictation widget and local transcription",
+          "Narrate & batch — Stories, audiobooks and queued jobs",
+          "Connect & automate — Local API, MCP, reusable recipes and watch folders"
+        ],
+        "categories": [
+          "機器學習 / 深度學習",
+          "自動化 / 爬蟲",
+          "多媒體"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "ai",
+          "audiobook",
+          "cuda",
+          "dubbing",
+          "elevenlabs-alternative",
+          "huggingface",
+          "local-first",
+          "mlx"
+        ],
+        "image": "https://raw.githubusercontent.com/debpalash/VoiceStudio/HEAD/docs/media/electron/voicestudio.gif",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/debpalash/VoiceStudio",
+        "homepage": "https://voicestudio.sh",
+        "license": "AGPL-3.0",
+        "created_at": "2026-04-09T21:40:26Z",
+        "open_issues": 70,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/4178343?v=4",
+        "description_zh": "VoiceStudio 是開源且完全本地化的 ElevenLabs 替代方案 —— 提供 646 種語言的聲音複製、聲音設計、影片配音、聽寫、逐字稿轉錄及有聲書製作。",
+        "intro_zh": "可在您的筆記型電腦、桌上型電腦、伺服器、手機、平板電腦等裝置上執行",
+        "features_zh": [
+          "聽寫與轉錄 —— 提供懸浮聽寫小工具與本地端逐字稿轉錄",
+          "旁白與批次處理 —— 故事、有聲書與排隊作業",
+          "連接與自動化 —— 本地 API、MCP、可重複使用的 recipes 與監控資料夾 (watch folders)"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages."
+      },
+      "summary_date": "2026-12-21",
+      "last": {
+        "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+        "language": "Python",
+        "stars": 131489,
+        "url": "https://github.com/debpalash/VoiceStudio"
       }
     }
   }

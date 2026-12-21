@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-21-stars",
+  "day": "2026-12-21",
+  "kind": "stars",
+  "quote": "2026-12-16",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/BitterSecurity/Decepticon\">BitterSecurity/Decepticon</a> 破 2萬 星（12/16 介紹）"
+  ],
+  "image": "picks/2026-12-21-stars.jpg",
+  "repo": {
+    "full_name": "BitterSecurity/Decepticon",
+    "url": "https://github.com/BitterSecurity/Decepticon",
+    "description": "Autonomous Hacking Agent for Red Team",
+    "description_zh": "用於 Red Team 的自主駭客代理 (Autonomous Hacking Agent)",
+    "language": "Python",
+    "stars": 21114,
+    "stars_period": 1689,
+    "forks": 2798,
+    "license": "Apache-2.0",
+    "categories": [
+      "資訊安全",
+      "AI Agent",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/211282590?v=4",
+    "homepage": "https://decepticon.red",
+    "image": "https://raw.githubusercontent.com/BitterSecurity/Decepticon/HEAD/assets/logo_banner.png",
+    "rank": 1
+  },
+  "tags": [
+    "#RedTeam",
+    "#AIagent",
+    "#LLM",
+    "#Rust",
+    "#資安攻防"
+  ],
+  "milestone": 20000
+}
