@@ -29,7 +29,7 @@ Every day this scans [GitHub Trending](https://github.com/trending) and sums up 
   - Posts and comment-reply drafts get casual punctuation: commas, colons and semicolons mid-sentence become spaces, and full stops and exclamation marks at the end of a line are dropped, so they read less like AI (`casual` in `pick.py` and `worker/src/index.js`)
   - Shown at the top of that day's report and on the home page, with the card ready to download
 - Other kinds of posts (`trending/extras.py`), sent to Telegram and posted with the same buttons, at most one extra a day:
-  - Sundays: a carousel of the week's Top 5 (a cover plus one card per repo), posted as multiple images on Threads and Instagram, with the 5 links and the weekly report in the reply
+  - Sundays: a carousel of the week's Top 5 (a cover plus one card per repo), posted as multiple images on Threads and Instagram, with the 5 GitHub links in the reply (Threads allows at most 5 links per post)
   - Wednesdays and Saturdays: the week's most popular open AI model on Hugging Face (skipping re-uploads of other people's models, no repeats within 60 days), using the same card and post style as the daily pick
   - Other weekdays: when a repo featured earlier crosses 1,000, 5,000, 10,000… stars and has grown at least 30% since, a milestone post (with the redrawn card, linking that day's pick in the reply); recorded in `data/milestones.json` so a milestone is only posted once
   - Two posts on the same day scheduled with "⏰ best time" are kept at least 3 hours apart; `/stats` compares how each kind performs

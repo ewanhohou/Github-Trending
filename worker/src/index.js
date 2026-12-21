@@ -485,7 +485,7 @@ function hourStats(posts) {
 
 async function publish(env, day, text, topic) {
   // 舊訊息的圖說最後還有一排標籤；Threads 只算一個主題標籤（由頻道決定），其他 # 只是文字
-  text = stripTags(text);
+  text = limitLinks(stripTags(text));
   if (!text) throw new Error("這則訊息沒有貼文內容");
   const pick = await loadPick(env, day);
   const auth = await loadAuth(env);
@@ -525,7 +525,7 @@ async function publish(env, day, text, topic) {
     // 里程碑：當天那篇精選有透過按鈕發過，就在留言附上連結
     const original = pick.quote ? (await getJSON(env, `post:${pick.quote}`, {})).permalink : null;
     if (original) reply += `\n👇 當時的介紹 ${original}`;
-    await createAndPublish(auth, { media_type: "TEXT", text: reply, reply_to_id: done.postId });
+    await createAndPublish(auth, { media_type: "TEXT", text: limitLinks(reply), reply_to_id: done.postId });
     done.replied = true;
     await env.KV.put(`post:${day}`, JSON.stringify(done));
   }
@@ -562,6 +562,23 @@ function casual(text) {
 }
 
 // 拿掉最後面只有標籤的那幾行（跟 trending/pick.py 的 strip_tags 一樣）
+// Threads 一篇最多 5 個不同的連結（github.com/... 這種沒有 https 的也算），超過整篇發不出去。
+// 超過的那幾行拿掉，舊的精選資料（例如週報留言多了完整週報的連結）也發得出去
+const MAX_LINKS = 5;
+const LINK = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s]*)?/gi;
+
+function limitLinks(text, max = MAX_LINKS) {
+  const seen = new Set();
+  const kept = text.split("\n").filter((line) => {
+    const links = (line.match(LINK) || []).map((l) => l.replace(/^https?:\/\//i, "").replace(/\/+$/, "").toLowerCase());
+    const added = links.filter((l) => !seen.has(l));
+    if (seen.size + new Set(added).size > max) return false;
+    added.forEach((l) => seen.add(l));
+    return true;
+  });
+  return kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 function stripTags(text) {
   const lines = text.trimEnd().split("\n");
   while (lines.length && (!lines.at(-1).trim() || /^\s*(#\S+\s*)+$/.test(lines.at(-1)))) lines.pop();

@@ -143,7 +143,8 @@ def build_weekly(day: date) -> dict | None:
         "title": f"{KIND_TITLES['weekly']}（{short(start)}～{short(end)}）",
         "summary": [f"{i}. {r['full_name']}" for i, r in enumerate(repos, start=1)],
         "image": f"picks/{paths[0].name}", "images": [f"picks/{p.name}" for p in paths],
-        "reply": f"🔗 這週的 {len(repos)} 個專案\n{links}\n\n📊 完整週報 {config.PAGES_URL}weekly/{post_id}.html",
+        # Threads 一篇最多 5 個不同的連結，5 個專案就用完了，完整週報的連結不放
+        "reply": f"🔗 這週的 {len(repos)} 個專案\n{links}",
         "ig_link": f"🔗 GitHub\n{links}",
         "tags": WEEKLY_TAGS,
         # 圖上本來就有這些字；存下來，貼文不見時（見 restore_text）才能照原樣重組
