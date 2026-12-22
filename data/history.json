@@ -3381,7 +3381,8 @@
       "first_seen": "2026-11-05",
       "dates": [
         "2026-11-05",
-        "2026-11-06"
+        "2026-11-06",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "Agent Skills that teach AI coding agents (Claude Code, Cursor, Codex, Copilot, and 70+ others) how to create production-ready content with Scenario through the Scenario MCP server : images, video, audio, textures, skyboxes, 3D assets, and custom-trained models, for games, entertainment, and any creative vertical.",
@@ -3408,20 +3409,20 @@
         "homepage": "https://www.skills.sh/scenario-labs/skills",
         "license": "MIT",
         "created_at": "2026-08-12T10:08:49Z",
-        "open_issues": 40,
+        "open_issues": 61,
         "owner_avatar": "https://avatars.githubusercontent.com/u/71755875?v=4",
-        "description_zh": "從任何 AI agent 獲取可直接用於生產環境的圖像、影片、音訊與 3D 內容：具備能挑選正確模型、在花錢前評估價格，並透過 Scenario MCP 保持角色與品牌一致性的技能，此外還有能驅動 Blender、Maya、ZBrush、Unreal 與 Unity 的專家團隊。",
-        "intro_zh": "Agent Skills 能教導 AI coding agents（Claude Code、Cursor、Codex、Copilot 及其他 70 多種工具）如何透過 Scenario MCP server 使用 Scenario 建立可直接用於生產環境的內容：包含圖像、影片、音訊、紋理、skyboxes、3D 資產以及自定義訓練的模型，適用於遊戲、娛樂及任何創意垂直領域。",
+        "description_zh": "從任何 AI agent 取得可直接用於生產環境的圖像、影片、音訊與 3D 內容：具備能挑選正確模型、在花錢前評估價格，並透過 Scenario MCP 保持角色與品牌一致性的技能，此外還有能驅動 Blender、Maya、ZBrush、Unreal 與 Unity 的專家團隊。",
+        "intro_zh": "Agent Skills 能教導 AI coding agents（Claude Code、Cursor、Codex、Copilot 以及其他 70 多種工具）如何透過 Scenario MCP server 使用 Scenario 建立可直接用於生產環境的內容：包含圖像、影片、音訊、紋理、skyboxes、3D assets 以及自定義訓練的模型，適用於遊戲、娛樂及任何創意垂直領域。",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity."
       },
-      "summary_date": "2026-11-05",
+      "summary_date": "2026-12-22",
       "last": {
         "description": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity.",
         "language": "Python",
-        "stars": 3245,
+        "stars": 5671,
         "url": "https://github.com/scenario-labs/skills"
       }
     },
@@ -4742,25 +4743,27 @@
       "dates": [
         "2026-11-10",
         "2026-11-12",
-        "2026-11-14"
+        "2026-11-14",
+        "2026-12-22"
       ],
       "summary": {
-        "intro": "🤖 基于 AI 大模型的 A股/港股/美股/日股/韩股/台股自选股智能分析系统，每日自动分析并推送「决策仪表盘」到企业微信/飞书/Telegram/Discord/Slack/邮箱",
+        "intro": "🤖 基于 AI 大模型的 A股/港股/美股/日股/韩股/台股/澳股自选股智能分析系统，每日自动分析并推送「决策仪表盘」到企业微信/飞书/Telegram/Discord/Slack/邮箱",
         "features": [],
         "categories": [
           "金融 / 量化",
           "AI Agent",
           "大型語言模型 / LLM"
         ],
-        "kind": "",
+        "kind": "應用程式",
         "topics": [
           "a-stock",
           "ai-agent",
           "aigc",
-          "llm",
-          "quant",
-          "quantitative-finance",
-          "quantitative-trading"
+          "desktop-app",
+          "electron",
+          "equity-research",
+          "hk-stock",
+          "llm"
         ],
         "image": "https://raw.githubusercontent.com/ZhuLinsen/daily_stock_analysis/HEAD/docs/assets/modelflare_banner_zh.png",
         "image_is_og": false,
@@ -4768,20 +4771,20 @@
         "homepage": "https://dsa.zhulinsen.tech",
         "license": "MIT",
         "created_at": "2026-01-10T06:43:20Z",
-        "open_issues": 39,
+        "open_issues": 62,
         "owner_avatar": "https://avatars.githubusercontent.com/u/42829555?v=4",
         "description_zh": "LLM 驅動的多市場股票智能分析系統：多源行情、即時新聞、決策看板與自動推送，支援零成本定時執行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
-        "intro_zh": "🤖 基於 AI 大模型的 A股/港股/美股/日股/韓股/台股自選股智能分析系統，每日自動分析並推送「決策儀表板」到企業微信/飛書/Telegram/Discord/Slack/電子郵件",
+        "intro_zh": "🤖 基於 AI 大模型的 A股/港股/美股/日股/韓股/台股/澳股自選股智能分析系統，每日自動分析並推送「決策儀表板」到企業微信/飛書/Telegram/Discord/Slack/Email",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs."
       },
-      "summary_date": "2026-11-10",
+      "summary_date": "2026-12-22",
       "last": {
         "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
         "language": "Python",
-        "stars": 72317,
+        "stars": 78127,
         "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
       }
     },
@@ -6831,7 +6834,8 @@
       "first_seen": "2026-11-18",
       "dates": [
         "2026-11-18",
-        "2026-11-19"
+        "2026-11-19",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "Official sources only. Install ECC only from verified channels: the GitHub repository github.com/affaan-m/ECC , the npm packages ecc-universal and ecc-agentshield , the GitHub App , the plugin slug ecc@ecc , and the project website ecc.tools .",
@@ -6863,10 +6867,10 @@
         "homepage": "https://ecc.tools",
         "license": "MIT",
         "created_at": "2026-01-18T00:51:51Z",
-        "open_issues": 162,
+        "open_issues": 202,
         "owner_avatar": "https://avatars.githubusercontent.com/u/124439313?v=4",
         "description_zh": "Agent harness 效能優化系統。針對 Claude Code、Codex、Opencode、Cursor 及更多工具，提供技能、直覺、記憶、安全性與研究優先的開發模式。",
-        "intro_zh": "僅限官方來源。請僅透過已驗證的管道安裝 ECC：GitHub repository github.com/affaan-m/ECC 、npm packages ecc-universal 與 ecc-agentshield 、GitHub App、plugin slug ecc@ecc 以及專案網站 ecc.tools 。",
+        "intro_zh": "僅限官方來源。請僅透過經過驗證的管道安裝 ECC：GitHub repository github.com/affaan-m/ECC 、npm packages ecc-universal 與 ecc-agentshield 、GitHub App、plugin slug ecc@ecc 以及專案網站 ecc.tools 。",
         "features_zh": [
           "根目錄下的 AGENTS.md 是通用的跨工具檔案（可由 Claude Code、Cursor、Codex 與 OpenCode 讀取；GitHub Copilot 使用 .github/copilot-in…",
           "DRY adapter pattern 讓 Cursor 能夠重複使用 Claude Code 的 hook scripts 而無需重複撰寫。",
@@ -6877,11 +6881,11 @@
         "translation_version": 2,
         "description_src": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond."
       },
-      "summary_date": "2026-11-18",
+      "summary_date": "2026-12-22",
       "last": {
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
         "language": "JavaScript",
-        "stars": 306784,
+        "stars": 326307,
         "url": "https://github.com/affaan-m/ECC"
       }
     },
@@ -11779,7 +11783,8 @@
       "dates": [
         "2026-12-19",
         "2026-12-20",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "Cinetic v3 is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film and the code to change it .",
@@ -11817,7 +11822,7 @@
       "last": {
         "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
         "language": "TypeScript",
-        "stars": 6853,
+        "stars": 8814,
         "url": "https://github.com/Leonxlnx/cinetic"
       }
     },
@@ -11913,7 +11918,8 @@
       "dates": [
         "2026-12-19",
         "2026-12-20",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "The local-first, open-source AI notepad for meetings.",
@@ -11967,7 +11973,7 @@
       "last": {
         "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
         "language": "Rust",
-        "stars": 11763,
+        "stars": 12529,
         "url": "https://github.com/fastrepl/anarlog"
       }
     },
@@ -12030,7 +12036,8 @@
       "first_seen": "2026-12-20",
       "dates": [
         "2026-12-20",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "3D Morphable Models (3DMMs) are widely used across computer vision, computer graphics, and generative AI for representing human geometry and appearance. GNM introduces a state-of-the-art family of parametric statistical human models and its associated perception stack.",
@@ -12065,7 +12072,7 @@
       "last": {
         "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
         "language": "Python",
-        "stars": 4210,
+        "stars": 6608,
         "url": "https://github.com/google/GNM"
       }
     },
@@ -12133,7 +12140,8 @@
       "first_seen": "2026-12-20",
       "dates": [
         "2026-12-20",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "Knolo is the open framework AI agents use to share knowledge with one another: pack it into a portable Knowledge Image, pin it by digest, mount it locally, and prove what was used.",
@@ -12185,7 +12193,7 @@
       "last": {
         "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
         "language": "JavaScript",
-        "stars": 804,
+        "stars": 1189,
         "url": "https://github.com/HiveForensics-AI/knolo-core"
       }
     },
@@ -12392,7 +12400,8 @@
     "HKUDS/Vibe-Trading": {
       "first_seen": "2026-12-20",
       "dates": [
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "One Command to Empower Your Agent with Comprehensive Trading Capabilities",
@@ -12432,7 +12441,7 @@
       "last": {
         "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
         "language": "Python",
-        "stars": 40703,
+        "stars": 41686,
         "url": "https://github.com/HKUDS/Vibe-Trading"
       }
     },
@@ -12487,7 +12496,8 @@
     "1jehuang/jcode": {
       "first_seen": "2026-12-21",
       "dates": [
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "High-performance coding agents. Run agents in parallel with one shared background process.",
@@ -12527,7 +12537,7 @@
       "last": {
         "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
         "language": "Rust",
-        "stars": 23050,
+        "stars": 23431,
         "url": "https://github.com/1jehuang/jcode"
       }
     },
@@ -12615,7 +12625,8 @@
     "openhackai/OpenHack": {
       "first_seen": "2026-12-21",
       "dates": [
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "OpenHack is a local AI security scanner. It reviews source code, and it pentests running web apps you are authorized to test. Pick a project or a target, connect your AI provider, and review findings in a browser dashboard or your terminal.",
@@ -12655,7 +12666,7 @@
       "last": {
         "description": "The #1 Open Source Pentest Harness",
         "language": "TypeScript",
-        "stars": 2941,
+        "stars": 4072,
         "url": "https://github.com/openhackai/OpenHack"
       }
     },
@@ -12717,7 +12728,8 @@
     "debpalash/VoiceStudio": {
       "first_seen": "2026-12-21",
       "dates": [
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "summary": {
         "intro": "Runs on your laptop, desktop, servers, phone, tablets and more",
@@ -12765,8 +12777,204 @@
       "last": {
         "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
         "language": "Python",
-        "stars": 131489,
+        "stars": 133133,
         "url": "https://github.com/debpalash/VoiceStudio"
+      }
+    },
+    "NVIDIA/garak": {
+      "first_seen": "2026-12-22",
+      "dates": [
+        "2026-12-22"
+      ],
+      "summary": {
+        "intro": "garak checks if an LLM-backed application can be made to fail in a way we don't want. It has more than 190 probes and growing, covering hallucination, data leakage, prompt injection, misinformation, toxicity generation, jailbreaks, and many other weaknesses.",
+        "features": [
+          "generators connect garak to the system you're testing",
+          "probes send prompts designed to make it fail",
+          "detectors check each response for the failure a probe is looking for",
+          "buffs change prompts before they're sent, for example by encoding, paraphrasing or translating them",
+          "harnesses run probes and detectors together, and evaluators score the results"
+        ],
+        "categories": [
+          "資訊安全",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "ai",
+          "llm-evaluation",
+          "llm-security",
+          "security-scanners",
+          "vulnerability-assessment"
+        ],
+        "image": "https://camo.githubusercontent.com/5627153e9301c078010c2691074cef32877d94f145b9f6eb52a384826482c396/68747470733a2f2f692e696d6775722e636f6d2f3844786634354e2e706e67",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/NVIDIA/garak",
+        "homepage": "https://discord.gg/uVch4puUCs",
+        "license": "Apache-2.0",
+        "created_at": "2023-05-10T18:52:16Z",
+        "open_issues": 726,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1728152?v=4",
+        "description_zh": "LLM 漏洞掃描器",
+        "intro_zh": "garak 會檢查以 LLM 為後端的應用程式是否會以我們不希望的方式發生故障。它擁有超過 190 種探針且持續增加中，涵蓋了幻覺 (hallucination)、資料外洩 (data leakage)、提示詞注入 (prompt injection)、錯誤資訊 (misinformation)、毒性生成 (toxicity generation)、越獄 (jailbreaks) 以及許多其他弱點。",
+        "features_zh": [
+          "generators 將 garak 連接到您正在測試的系統",
+          "probes 發送旨在使其發生故障的提示詞",
+          "detectors 檢查每個回應是否包含 probe 所尋找的故障",
+          "buffs 在提示詞發送前對其進行修改，例如透過編碼、改寫或翻譯",
+          "harnesses 同時執行 probes 與 detectors，並由 evaluators 對結果進行評分"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "the LLM vulnerability scanner"
+      },
+      "summary_date": "2026-12-22",
+      "last": {
+        "description": "the LLM vulnerability scanner",
+        "language": "Python",
+        "stars": 11879,
+        "url": "https://github.com/NVIDIA/garak"
+      }
+    },
+    "HuskerMinion/techo5": {
+      "first_seen": "2026-12-22",
+      "dates": [
+        "2026-12-22"
+      ],
+      "summary": {
+        "intro": "TECHO5 turns Amazon Echos and a few other smart displays into fast, private Home Assistant devices. It replaces Fire OS and Alexa with a small Alpine Linux system and one program that runs the whole device. Your voice goes to your own Home Assistant, not to Amazon.",
+        "features": [
+          "A Home Assistant voice satellite. Two wake words at once, each with its own assistant.",
+          "No Amazon. No Alexa, no Amazon account, no Amazon cloud. Voice and control keep working with the internet down, as long as your Home Assista…",
+          "A useful screen. Clock and weather, now playing with cover art and lyrics, your Home Assistant dashboards, cameras, a calendar, timers and a…",
+          "Music. Music Assistant (Sendspin), AirPlay 2, Spotify Connect, DLNA, Bluetooth and internet radio. Plus sleep sounds made on the device.",
+          "Your photos behind the clock or as a screensaver, from Home Assistant, Immich or the device itself. ( Photos )",
+          "Alarms that ring on their own , even with Home Assistant down, with an optional sunrise on the screen before the sound."
+        ],
+        "categories": [
+          "系統 / 底層",
+          "資訊安全",
+          "行動開發"
+        ],
+        "kind": "",
+        "topics": [
+          "alexa-alternative",
+          "alpine-linux",
+          "checkers",
+          "cronos",
+          "echo-show",
+          "echo-show-5",
+          "esphome",
+          "firmware"
+        ],
+        "image": "https://raw.githubusercontent.com/HuskerMinion/techo5/HEAD/logo/TECHO5_logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/HuskerMinion/techo5",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-09-14T23:30:01Z",
+        "open_issues": 48,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/28571744?v=4",
+        "description_zh": "Echo Show 5 第 1 代與第 2 代的開源韌體：使用 Alpine Linux 取代 Android，且沒有 Alexa。這是一個具備獨立觸控螢幕、裝置端喚醒詞、SSH 以及 A/B OTA 更新功能的本地 Home Assistant 語音衛星。",
+        "intro_zh": "TECHO5 將 Amazon Echo 與其他幾款智慧顯示器轉變為快速且私密的 Home Assistant 裝置。它使用一個小型 Alpine Linux 系統與一個執行整個裝置的程式來取代 Fire OS 與 Alexa。您的語音會傳送到您自己的 Home Assistant，而不是 Amazon。",
+        "features_zh": [
+          "一個 Home Assistant 語音衛星。可同時支援兩個喚醒詞，且各自對應不同的助理。",
+          "沒有 Amazon。沒有 Alexa、沒有 Amazon 帳號、沒有 Amazon 雲端。只要您的 Home Assista… 在線，即使斷網，語音與控制功能仍能持續運作。",
+          "一個實用的螢幕。時鐘與天氣、正在播放的音樂（含封面與歌詞）、您的 Home Assistant 儀表板、攝影機、行事曆、計時器以及…",
+          "音樂。Music Assistant (Sendspin)、AirPlay 2、Spotify Connect、DLNA、Bluetooth 與網路廣播。此外還有在裝置上製作的睡眠音效。",
+          "您的照片可以作為時鐘背景或螢幕保護程式，來源可來自 Home Assistant、Immich 或裝置本身。（ Photos ）",
+          "即使在 Home Assistant 停止運作時，鬧鐘仍能獨立響起，並可在聲音響起前於螢幕上提供選用的日出效果。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates."
+      },
+      "summary_date": "2026-12-22",
+      "last": {
+        "description": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.",
+        "language": "Go",
+        "stars": 1714,
+        "url": "https://github.com/HuskerMinion/techo5"
+      }
+    },
+    "deepseek-ai/3FS": {
+      "first_seen": "2026-12-22",
+      "dates": [
+        "2026-12-22"
+      ],
+      "summary": {
+        "intro": "Compared with main , this vnext branch adds erasure coding (EC) support and a dedicated KVCache client . Whereas KVCache was previously stored as regular files, the new client accesses the storage service directly via its chunk API.",
+        "features": [],
+        "categories": [
+          "大型語言模型 / LLM"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "ai-infra",
+          "distributed-file-system",
+          "erasure-coding",
+          "kvcache",
+          "rdma"
+        ],
+        "image": "https://raw.githubusercontent.com/deepseek-ai/3FS/HEAD/docs/images/3fs_architecture.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/deepseek-ai/3FS",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2025-02-27T13:36:53Z",
+        "open_issues": 225,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/148330874?v=4",
+        "description_zh": "一款專為應對 AI 訓練與推論工作負載挑戰而設計的高效能分散式檔案系統。",
+        "intro_zh": "與 main 分支相比，此 vnext 分支增加了 erasure coding (EC) 支援與專用的 KVCache client。過去 KVCache 是以一般檔案形式儲存，而新的 client 則透過其 chunk API 直接存取儲存服務。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads."
+      },
+      "summary_date": "2026-12-22",
+      "last": {
+        "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+        "language": "C++",
+        "stars": 11591,
+        "url": "https://github.com/deepseek-ai/3FS"
+      }
+    },
+    "MengTo/Skills": {
+      "first_seen": "2026-12-22",
+      "dates": [
+        "2026-12-22"
+      ],
+      "summary": {
+        "intro": "These are the skills I open sourced from my landing pages, games and films. Give a linked SKILL.md to Codex, Claude Code or Cursor with the page or scene you want to build.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "遊戲 / 圖形"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/MengTo/Skills/HEAD/assets/landing-page-skills.gif",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/MengTo/Skills",
+        "homepage": "https://designcode.io",
+        "license": "MIT",
+        "created_at": "2026-02-03T10:10:55Z",
+        "open_issues": 24,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1065452?v=4",
+        "description_zh": "針對使用 Codex、Claude、Cursor 及其他 AI coding agents 的設計師與開發者所提供的 Agent skills。在 DesignCode，我教授如何使用 AI 工具來開發 App 與遊戲。",
+        "intro_zh": "這些是我從我的 landing pages、遊戲與電影中開源的 skills。將連結至 SKILL.md 的檔案提供給 Codex、Claude Code 或 Cursor，並附上你想要建立的頁面或場景。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games."
+      },
+      "summary_date": "2026-12-22",
+      "last": {
+        "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+        "language": "HTML",
+        "stars": 12432,
+        "url": "https://github.com/MengTo/Skills"
       }
     }
   }

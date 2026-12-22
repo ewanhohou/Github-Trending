@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-22-stars",
+  "day": "2026-12-22",
+  "kind": "stars",
+  "quote": "2026-11-17",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/kajisho5/ffmpeg-skill\">kajisho5/ffmpeg-skill</a> 破 1萬 星（11/17 介紹）"
+  ],
+  "image": "picks/2026-12-22-stars.jpg",
+  "repo": {
+    "full_name": "kajisho5/ffmpeg-skill",
+    "url": "https://github.com/kajisho5/ffmpeg-skill",
+    "description": "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+    "description_zh": "適用於 coding agents 的本地影片編輯器：包含 42 種具有機器可讀合約（machine-readable contract）與 MCP server 的 FFmpeg 工具，支援 Claude Code、Cursor 與 Codex。提供剪輯、字幕、重新構圖、音量標準化及平台匯出功能。無需雲端，無需 API keys。",
+    "language": "Python",
+    "stars": 18390,
+    "stars_period": 367,
+    "forks": 661,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "多媒體",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/20648875?v=4",
+    "homepage": "https://www.npmjs.com/package/ffmpeg-skill",
+    "image": "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/brand/og.png",
+    "rank": 15
+  },
+  "tags": [
+    "#AIagent",
+    "#FFmpeg",
+    "#MCPserver",
+    "#影片編輯",
+    "#ClaudeCode",
+    "#Cursor"
+  ],
+  "milestone": 10000
+}

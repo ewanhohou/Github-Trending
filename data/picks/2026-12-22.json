@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-22",
+  "full_name": "NVIDIA/garak",
+  "reason": "NVIDIA 出品，針對 LLM 漏洞與安全性進行全面掃描的強大工具。",
+  "repo": {
+    "full_name": "NVIDIA/garak",
+    "url": "https://github.com/NVIDIA/garak",
+    "description": "the LLM vulnerability scanner",
+    "description_zh": "LLM 漏洞掃描器",
+    "language": "Python",
+    "stars": 11879,
+    "stars_period": 678,
+    "forks": 1820,
+    "license": "Apache-2.0",
+    "categories": [
+      "資訊安全",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/1728152?v=4",
+    "homepage": "https://discord.gg/uVch4puUCs",
+    "image": "https://camo.githubusercontent.com/5627153e9301c078010c2691074cef32877d94f145b9f6eb52a384826482c396/68747470733a2f2f692e696d6775722e636f6d2f3844786634354e2e706e67",
+    "rank": 7
+  },
+  "card": {
+    "hook": "NVIDIA 出品！LLM 安全性檢查神器",
+    "tagline": "專門用來測試大型語言模型有沒有漏洞的自動化掃描工具",
+    "points": [
+      {
+        "icon": "🛡️",
+        "title": "全面漏洞掃描",
+        "text": "涵蓋 Prompt Injection 與 Jailbreak 等 190 種攻擊"
+      },
+      {
+        "icon": "🧪",
+        "title": "自動化測試流程",
+        "text": "從發送測試指令到偵測回應，全部自動完成"
+      },
+      {
+        "icon": "🧬",
+        "title": "強大變形攻擊",
+        "text": "透過 Buffs 功能改寫提示詞，測試防禦極限"
+      }
+    ],
+    "audience": "AI 開發者與資安研究員",
+    "image_prompt": "A heavy-duty industrial metal scanner beam penetrating a swirling cloud of digital smoke. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#LLM安全性",
+    "#PromptInjection",
+    "#漏洞掃描",
+    "#NVIDIA工具",
+    "#AI紅隊測試"
+  ],
+  "image": "picks/2026-12-22.jpg"
+}
