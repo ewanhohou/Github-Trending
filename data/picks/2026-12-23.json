@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-23",
+  "full_name": "NVIDIA/NOCA",
+  "reason": "NVIDIA 出品且星數暴增，研究 AI 安全操作桌面的重量級工具。",
+  "repo": {
+    "full_name": "NVIDIA/NOCA",
+    "url": "https://github.com/NVIDIA/NOCA",
+    "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+    "description_zh": "NVIDIA Open Computer Agent (NOCA)：一個用於隔離目標機器上的桌面、瀏覽器與終端機工作流程的電腦使用代理（computer-use agent）與 CLI。",
+    "language": "Python",
+    "stars": 8726,
+    "stars_period": 2518,
+    "forks": 775,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent",
+      "開發者工具",
+      "自動化 / 爬蟲"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/1728152?v=4",
+    "homepage": "https://docs.nvidia.com/noca/docs/overview",
+    "image": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/docs/readme/noca-light.svg",
+    "rank": 1
+  },
+  "card": {
+    "hook": "NVIDIA 出品！GitHub 爆紅工具",
+    "tagline": "讓 AI Agent 安全地操作桌面、瀏覽器與終端機的實驗工具包",
+    "points": [
+      {
+        "icon": "🛡️",
+        "title": "安全沙盒機制",
+        "text": "在隔離環境執行任務，研究權限控管與安全性"
+      },
+      {
+        "icon": "🤖",
+        "title": "跨應用執行",
+        "text": "把自然語言指令，轉化為跨軟體與 Shell 的動作"
+      },
+      {
+        "icon": "🔍",
+        "title": "行為深度分析",
+        "text": "完整記錄 Agent 的動作與中間狀態，方便除錯"
+      }
+    ],
+    "audience": "AI Agent 研究員與開發者",
+    "image_prompt": "A transparent glass cube containing a miniature glowing digital workstation, isolated in a void. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#NVIDIA",
+    "#AIAgent",
+    "#ComputerUse",
+    "#AI安全",
+    "#Python"
+  ],
+  "image": "picks/2026-12-23.jpg"
+}

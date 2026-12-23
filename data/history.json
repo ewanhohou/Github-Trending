@@ -3470,7 +3470,8 @@
       "dates": [
         "2026-11-06",
         "2026-11-07",
-        "2026-11-08"
+        "2026-11-08",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "This repository contains Agent Skills for Google products and technologies, including Google Cloud .",
@@ -3490,7 +3491,7 @@
         "homepage": "",
         "license": "Apache-2.0",
         "created_at": "2026-03-31T19:02:20Z",
-        "open_issues": 25,
+        "open_issues": 57,
         "owner_avatar": "https://avatars.githubusercontent.com/u/1342004?v=4",
         "description_zh": "Google 產品與技術的 Agent Skills",
         "intro_zh": "此 repository 包含 Google 產品與技術的 Agent Skills，包括 Google Cloud。",
@@ -3499,11 +3500,11 @@
         "translation_version": 2,
         "description_src": "Agent Skills for Google products and technologies"
       },
-      "summary_date": "2026-11-06",
+      "summary_date": "2026-12-23",
       "last": {
         "description": "Agent Skills for Google products and technologies",
         "language": "Python",
-        "stars": 23525,
+        "stars": 26720,
         "url": "https://github.com/google/skills"
       }
     },
@@ -5515,7 +5516,8 @@
         "2026-11-15",
         "2026-11-16",
         "2026-11-17",
-        "2026-11-18"
+        "2026-11-18",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects.",
@@ -5544,24 +5546,24 @@
         "homepage": "https://open-codereview.ai",
         "license": "Apache-2.0",
         "created_at": "2026-05-18T02:16:36Z",
-        "open_issues": 369,
+        "open_issues": 315,
         "owner_avatar": "https://avatars.githubusercontent.com/u/1961952?v=4",
         "description_zh": "安全、快速、高效，並在 Alibaba 的規模下經過實戰測試。混合架構程式碼審查工具：確定性 pipeline + LLM Agent，精確的行級註解，內建多語言規則集（NPE、thread-safety、XSS、SQL injection），相容 OpenAI 與 Anthropic。",
-        "intro_zh": "Open Code Review 是一款 AI 驅動的程式碼審查 CLI 工具。它起源於 Alibaba Group 的內部官方 AI code review 助手 —— 在過去兩年中，它已為數萬名開發者提供服務，並識別出數百萬個程式碼缺陷。",
+        "intro_zh": "Open Code Review 是一款由 AI 驅動的程式碼審查 CLI 工具。它起源於 Alibaba Group 的內部官方 AI 程式碼審查助手 —— 在過去兩年中，它已為數萬名開發者提供服務，並識別出數百萬個程式碼缺陷。",
         "features_zh": [
           "覆蓋率不完整 —— 在較大的 changeset 上，agent 往往會「偷工減料」，選擇性地僅審查部分檔案而遺漏其他檔案。",
           "位置偏移 —— 回報的問題經常與實際程式碼位置不符，行號或檔案引用會發生偏移。",
-          "品質不穩定 —— 自然語言驅動的 Skills 難以除錯，且審查品質會隨著微小的 prompt 變化而大幅波動……"
+          "品質不穩定 —— 由自然語言驅動的 Skills 難以除錯，且審查品質會隨著微小的 prompt 變化而大幅波動……"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible."
       },
-      "summary_date": "2026-11-29",
+      "summary_date": "2026-12-23",
       "last": {
         "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
         "language": "Go",
-        "stars": 57124,
+        "stars": 59985,
         "url": "https://github.com/alibaba/open-code-review"
       }
     },
@@ -11784,7 +11786,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "Cinetic v3 is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film and the code to change it .",
@@ -11822,7 +11825,7 @@
       "last": {
         "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
         "language": "TypeScript",
-        "stars": 8814,
+        "stars": 10427,
         "url": "https://github.com/Leonxlnx/cinetic"
       }
     },
@@ -11919,7 +11922,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "The local-first, open-source AI notepad for meetings.",
@@ -11973,7 +11977,7 @@
       "last": {
         "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
         "language": "Rust",
-        "stars": 12529,
+        "stars": 13260,
         "url": "https://github.com/fastrepl/anarlog"
       }
     },
@@ -12037,7 +12041,8 @@
       "dates": [
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "3D Morphable Models (3DMMs) are widely used across computer vision, computer graphics, and generative AI for representing human geometry and appearance. GNM introduces a state-of-the-art family of parametric statistical human models and its associated perception stack.",
@@ -12072,7 +12077,7 @@
       "last": {
         "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
         "language": "Python",
-        "stars": 6608,
+        "stars": 8196,
         "url": "https://github.com/google/GNM"
       }
     },
@@ -12401,7 +12406,8 @@
       "first_seen": "2026-12-20",
       "dates": [
         "2026-12-20",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "One Command to Empower Your Agent with Comprehensive Trading Capabilities",
@@ -12441,7 +12447,7 @@
       "last": {
         "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
         "language": "Python",
-        "stars": 41686,
+        "stars": 42410,
         "url": "https://github.com/HKUDS/Vibe-Trading"
       }
     },
@@ -12497,7 +12503,8 @@
       "first_seen": "2026-12-21",
       "dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "High-performance coding agents. Run agents in parallel with one shared background process.",
@@ -12537,14 +12544,15 @@
       "last": {
         "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
         "language": "Rust",
-        "stars": 23431,
+        "stars": 23739,
         "url": "https://github.com/1jehuang/jcode"
       }
     },
     "google-research/harness2": {
       "first_seen": "2026-12-21",
       "dates": [
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "A harness is the system around a model that enables it to act as an agent: prompts, tools, memory, skills, orchestration, and more. Harnessing is the process of optimizing that system.",
@@ -12574,7 +12582,7 @@
       "last": {
         "description": "",
         "language": "Python",
-        "stars": 30899,
+        "stars": 32423,
         "url": "https://github.com/google-research/harness2"
       }
     },
@@ -12626,7 +12634,8 @@
       "first_seen": "2026-12-21",
       "dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "OpenHack is a local AI security scanner. It reviews source code, and it pentests running web apps you are authorized to test. Pick a project or a target, connect your AI provider, and review findings in a browser dashboard or your terminal.",
@@ -12666,7 +12675,7 @@
       "last": {
         "description": "The #1 Open Source Pentest Harness",
         "language": "TypeScript",
-        "stars": 4072,
+        "stars": 4983,
         "url": "https://github.com/openhackai/OpenHack"
       }
     },
@@ -12784,7 +12793,8 @@
     "NVIDIA/garak": {
       "first_seen": "2026-12-22",
       "dates": [
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "garak checks if an LLM-backed application can be made to fail in a way we don't want. It has more than 190 probes and growing, covering hallucination, data leakage, prompt injection, misinformation, toxicity generation, jailbreaks, and many other weaknesses.",
@@ -12832,7 +12842,7 @@
       "last": {
         "description": "the LLM vulnerability scanner",
         "language": "Python",
-        "stars": 11879,
+        "stars": 12516,
         "url": "https://github.com/NVIDIA/garak"
       }
     },
@@ -12900,7 +12910,8 @@
     "deepseek-ai/3FS": {
       "first_seen": "2026-12-22",
       "dates": [
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "Compared with main , this vnext branch adds erasure coding (EC) support and a dedicated KVCache client . Whereas KVCache was previously stored as regular files, the new client accesses the storage service directly via its chunk API.",
@@ -12935,14 +12946,15 @@
       "last": {
         "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
         "language": "C++",
-        "stars": 11591,
+        "stars": 12123,
         "url": "https://github.com/deepseek-ai/3FS"
       }
     },
     "MengTo/Skills": {
       "first_seen": "2026-12-22",
       "dates": [
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "summary": {
         "intro": "These are the skills I open sourced from my landing pages, games and films. Give a linked SKILL.md to Codex, Claude Code or Cursor with the page or scene you want to build.",
@@ -12973,8 +12985,397 @@
       "last": {
         "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
         "language": "HTML",
-        "stars": 12432,
+        "stars": 13151,
         "url": "https://github.com/MengTo/Skills"
+      }
+    },
+    "NVIDIA/NOCA": {
+      "first_seen": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ],
+      "summary": {
+        "intro": "NOCA is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes.",
+        "features": [
+          "Security controls: study how sandbox policies, credential separation and tool approvals constrain agent access and actions.",
+          "Planning and execution: investigate how agents turn natural-language goals into actions across graphical applications, browsers and shells.",
+          "Model configurations: compare models used for planning, execution and assessment.",
+          "Task analysis: inspect recorded actions, intermediate state and outcomes to study agent behavior and failure cases."
+        ],
+        "categories": [
+          "AI Agent",
+          "開發者工具",
+          "自動化 / 爬蟲"
+        ],
+        "kind": "命令列工具",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/docs/readme/noca-light.svg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/NVIDIA/NOCA",
+        "homepage": "https://docs.nvidia.com/noca/docs/overview",
+        "license": "Apache-2.0",
+        "created_at": "2026-07-21T22:04:12Z",
+        "open_issues": 57,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1728152?v=4",
+        "description_zh": "NVIDIA Open Computer Agent (NOCA)：一個用於隔離目標機器上的桌面、瀏覽器與終端機工作流程的電腦使用代理（computer-use agent）與 CLI。",
+        "intro_zh": "NOCA 是一個實驗性工具包，供研究人員研究 AI agent 在桌面應用程式、瀏覽器與終端機中進行安全電腦使用的行為。使用它可以於隔離的目標機器上執行任務、更換用於規劃與執行的模型，並檢查工具核准（tool approvals）、記錄的動作與結果。",
+        "features_zh": [
+          "安全控制：研究沙盒政策（sandbox policies）、憑證隔離（credential separation）與工具核准如何限制 agent 的存取與動作。",
+          "規劃與執行：調查 agent 如何將自然語言目標轉化為跨圖形化應用程式、瀏覽器與 shell 的動作。",
+          "模型配置：比較用於規劃、執行與評估的模型。",
+          "任務分析：檢查記錄的動作、中間狀態與結果，以研究 agent 行為與失敗案例。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines."
+      },
+      "summary_date": "2026-12-23",
+      "last": {
+        "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+        "language": "Python",
+        "stars": 8726,
+        "url": "https://github.com/NVIDIA/NOCA"
+      }
+    },
+    "kalil0321/reverse-api-engineer": {
+      "first_seen": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ],
+      "summary": {
+        "intro": "Turn websites into APIs. Browse (or let an agent browse), and get a clean, typed client for the endpoints the site actually uses.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "後端 / API"
+        ],
+        "kind": "應用程式",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/kalil0321/reverse-api-engineer",
+        "homepage": "https://reverseapi.dev",
+        "license": "MIT",
+        "created_at": "2025-12-23T14:04:45Z",
+        "open_issues": 7,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/92564081?v=4",
+        "description_zh": "將任何網站反向工程為具備型別的 API client。支援 Claude Code、Codex、Cursor 與 OpenCode。",
+        "intro_zh": "將網站轉換為 APIs。透過瀏覽（或讓 agent 進行瀏覽），並針對該網站實際使用的 endpoints 取得乾淨且具備型別的 client。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
+      },
+      "summary_date": "2026-12-23",
+      "last": {
+        "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+        "language": "Python",
+        "stars": 7804,
+        "url": "https://github.com/kalil0321/reverse-api-engineer"
+      }
+    },
+    "twbs/bootstrap": {
+      "first_seen": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ],
+      "summary": {
+        "intro": "Sleek, intuitive, and powerful front-end framework for faster and easier web development. Explore Bootstrap docs » Report bug · Request feature · Blog",
+        "features": [],
+        "categories": [
+          "Web 前端",
+          "行動開發"
+        ],
+        "kind": "框架",
+        "topics": [
+          "bootstrap",
+          "css",
+          "css-framework",
+          "html",
+          "javascript",
+          "sass",
+          "scss"
+        ],
+        "image": "https://raw.githubusercontent.com/twbs/bootstrap/HEAD/site/static/docs/%5Bversion%5D/assets/brand/bootstrap-logo.svg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/twbs/bootstrap",
+        "homepage": "https://getbootstrap.com",
+        "license": "MIT",
+        "created_at": "2011-07-29T21:19:00Z",
+        "open_issues": 337,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/2918581?v=4",
+        "description_zh": "用於開發響應式、行動優先（mobile first）網頁專案最受歡迎的 HTML、CSS 與 JavaScript 框架。",
+        "intro_zh": "流暢、直覺且強大的前端框架，讓網頁開發更快速、更輕鬆。探索 Bootstrap docs » 回報 bug · 需求建議 · 部落格",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web."
+      },
+      "summary_date": "2026-12-23",
+      "last": {
+        "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+        "language": "JavaScript",
+        "stars": 175387,
+        "url": "https://github.com/twbs/bootstrap"
+      }
+    },
+    "nextlevelbuilder/ui-ux-pro-max-skill": {
+      "first_seen": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ],
+      "summary": {
+        "intro": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks.",
+        "features": [
+          "80 Searchable UI Styles (51 active) - Glassmorphism, Claymorphism, Minimalism, Brutalism, Neumorphism, Bento Grid, Dark Mode, AI-Native UI,…",
+          "194 Color Palettes - Industry-specific palettes aligned 1:1 with the 194 product types",
+          "74 Font Pairings - Curated typography combinations with Google Fonts imports",
+          "25 Chart Types - Recommendations for dashboards and analytics",
+          "22 Tech Stacks - React, Next.js, Astro, Vue, Nuxt.js, Nuxt UI, Svelte, SwiftUI, React Native, Flutter, HTML+Tailwind, shadcn/ui, Jetpack Com…",
+          "141 UX Guidelines - Best practices, anti-patterns, accessibility rules, resilient text layout, compact labels, cancellable interactions, web…"
+        ],
+        "categories": [
+          "AI Agent",
+          "Web 前端",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "ai-skills",
+          "antigravity",
+          "claude",
+          "claude-code",
+          "codex",
+          "command-line",
+          "copilot",
+          "cursor-ai"
+        ],
+        "image": "https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/HEAD/screenshots/website.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/nextlevelbuilder/ui-ux-pro-max-skill",
+        "homepage": "https://www.uupm.cc/",
+        "license": "MIT",
+        "created_at": "2025-11-30T11:36:31Z",
+        "open_issues": 101,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/246974152?v=4",
+        "description_zh": "一項提供設計智慧的 AI 能力，可用於跨多個平台建構專業的 UI/UX。",
+        "intro_zh": "一項提供設計智慧的 AI 能力，可用於跨多個平台與 framework 建構專業的 UI/UX。",
+        "features_zh": [
+          "80 種可搜尋的 UI Styles（51 種啟用中）- Glassmorphism、Claymorphism、Minimalism、Brutalism、Neumorphism、Bento Grid、Dark Mode、AI-Native UI,…",
+          "194 種 Color Palettes - 與 194 種產品類型 1:1 對應的產業特定配色方案",
+          "74 種 Font Pairings - 包含 Google Fonts 匯入的精選字體組合",
+          "25 種 Chart Types - 用於 dashboard 與 analytics 的建議",
+          "22 種 Tech Stacks - React、Next.js、Astro、Vue、Nuxt.js、Nuxt UI、Svelte、SwiftUI、React Native、Flutter、HTML+Tailwind、shadcn/ui、Jetpack Com…",
+          "141 種 UX Guidelines - 最佳實踐、anti-patterns、無障礙規則、具韌性的文字佈局、精簡標籤、可取消的互動、web…"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+      },
+      "summary_date": "2026-12-23",
+      "last": {
+        "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "language": "Python",
+        "stars": 167316,
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "earendil-works/pi": {
+      "first_seen": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ],
+      "summary": {
+        "intro": "Pi is a minimal, extensible agent harness that you can make your own.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "後端 / API"
+        ],
+        "kind": "命令列工具",
+        "topics": [],
+        "image": "https://camo.githubusercontent.com/8357e866897144c3046851d5fa4fb551cd9c29915edb4ee2d06544c70987ddda/68747470733a2f2f70692e6465762f6c6f676f2d6175746f2e737667",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/earendil-works/pi",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2025-08-09T14:03:50Z",
+        "open_issues": 340,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/207902832?v=4",
+        "description_zh": "AI agent toolkit：統一的 LLM API、agent loop、TUI、coding agent CLI",
+        "intro_zh": "Pi 是一個極簡且可擴展的 agent harness，讓你可以打造屬於自己的工具。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI"
+      },
+      "summary_date": "2026-12-23",
+      "last": {
+        "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+        "language": "TypeScript",
+        "stars": 128526,
+        "url": "https://github.com/earendil-works/pi"
+      }
+    },
+    "Jakubantalik/transitions.dev": {
+      "first_seen": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ],
+      "summary": {
+        "intro": "Transitions.dev is an interactive collection of reusable CSS transitions. Each card on the index page demonstrates a different interaction pattern and ships a copy-ready, portable CSS snippet for each.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "Web 前端",
+          "自動化 / 爬蟲"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "design",
+          "motion",
+          "motionskill",
+          "product",
+          "skill",
+          "ui-design",
+          "ux",
+          "ux-design"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/Jakubantalik/transitions.dev",
+        "homepage": "https://transitions.dev/",
+        "license": "NOASSERTION",
+        "created_at": "2026-04-21T21:01:08Z",
+        "open_issues": 22,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/14873517?v=4",
+        "description_zh": "UI motion agent，包含 43 種以上精心設計的轉場效果，是一項能完美融入您工作流程的技能。",
+        "intro_zh": "Transitions.dev 是一個可重複使用的 CSS transition 互動式集合。索引頁面上的每個卡片都展示了不同的互動模式，並為每個模式提供可直接複製、具可攜性的 CSS 程式碼片段。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow."
+      },
+      "summary_date": "2026-12-23",
+      "last": {
+        "description": "UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.",
+        "language": "HTML",
+        "stars": 7450,
+        "url": "https://github.com/Jakubantalik/transitions.dev"
+      }
+    },
+    "vitejs/vite": {
+      "first_seen": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ],
+      "summary": {
+        "intro": "Vite (French word for \"quick\", pronounced /viːt/ , like \"veet\") is a build tool that aims to provide a faster and leaner development experience for modern web projects. It consists of two major parts:",
+        "features": [
+          "💡 Instant Server Start",
+          "⚡️ Lightning Fast HMR",
+          "🛠️ Rich Features",
+          "📦 Optimized Build",
+          "🔩 Universal Plugin Interface",
+          "🔑 Fully Typed APIs"
+        ],
+        "categories": [
+          "Web 前端",
+          "開發者工具"
+        ],
+        "kind": "",
+        "topics": [
+          "build-tool",
+          "dev-server",
+          "frontend",
+          "hmr",
+          "vite"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/vitejs/vite",
+        "homepage": "http://vite.dev",
+        "license": "MIT",
+        "created_at": "2020-04-21T05:03:57Z",
+        "open_issues": 908,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/65625612?v=4",
+        "description_zh": "下一代前端工具鏈。它非常快！",
+        "intro_zh": "Vite（法文中的「快速」，發音為 /viːt/，類似 \"veet\"）是一個建置工具，旨在為現代 Web 專案提供更快、更精簡的開發體驗。它由兩個主要部分組成：",
+        "features_zh": [
+          "💡 即時伺服器啟動",
+          "⚡️ 極速 HMR",
+          "🛠️ 豐富的功能",
+          "📦 優化的 Build",
+          "🔩 通用的 Plugin 介面",
+          "🔑 完全型別化的 APIs"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Next generation frontend tooling. It's fast!"
+      },
+      "summary_date": "2026-12-23",
+      "last": {
+        "description": "Next generation frontend tooling. It's fast!",
+        "language": "TypeScript",
+        "stars": 84780,
+        "url": "https://github.com/vitejs/vite"
+      }
+    },
+    "hacksider/Deep-Live-Cam": {
+      "first_seen": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ],
+      "summary": {
+        "intro": "Real-time face swap and video deepfake with a single click and only a single image.",
+        "features": [
+          "Ethical Use: Users are expected to use this software responsibly and legally.",
+          "Content Restrictions: The software includes built-in checks to prevent processing inappropriate media, such as nudity, graphic content, or s…",
+          "Legal Compliance: We adhere to all relevant laws and ethical guidelines.",
+          "User Responsibility: We are not responsible for end-user actions. Users must ensure their use of the software aligns with ethical standards…"
+        ],
+        "categories": [
+          "多媒體"
+        ],
+        "kind": "",
+        "topics": [
+          "ai",
+          "ai-deep-fake",
+          "ai-face",
+          "ai-webcam",
+          "artificial-intelligence",
+          "deep-fake",
+          "deepfake",
+          "deepfake-webcam"
+        ],
+        "image": "https://raw.githubusercontent.com/hacksider/Deep-Live-Cam/HEAD/media/demo.gif",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/hacksider/Deep-Live-Cam",
+        "homepage": "https://deeplivecam.net/",
+        "license": "AGPL-3.0",
+        "created_at": "2023-09-24T13:19:31Z",
+        "open_issues": 54,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1267200?v=4",
+        "description_zh": "僅需單張圖片即可進行即時換臉與一鍵式影片 deepfake",
+        "intro_zh": "僅需單張圖片即可進行一鍵式即時換臉與影片 deepfake。",
+        "features_zh": [
+          "倫理使用：使用者應負責任且合法地使用本軟體。",
+          "內容限制：本軟體包含內建檢查機制，以防止處理不當媒體，例如裸露、暴力內容或…",
+          "法律合規：我們遵守所有相關法律與倫理準則。",
+          "使用者責任：我們不對終端使用者的行為負責。使用者必須確保其軟體使用行為符合倫理標準…"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "real time face swap and one-click video deepfake with only a single image"
+      },
+      "summary_date": "2026-12-23",
+      "last": {
+        "description": "real time face swap and one-click video deepfake with only a single image",
+        "language": "Python",
+        "stars": 100638,
+        "url": "https://github.com/hacksider/Deep-Live-Cam"
       }
     }
   }
