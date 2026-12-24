@@ -1,6 +1,7 @@
 // 每日精選發到 Threads：Telegram 說明圖下面的按鈕可以排到最佳時段或馬上發，發完再把留言區連結貼成第一則回覆。
 // 也會記錄每篇貼文的成效，用你自己的數據算出最佳發文時段，每週一早上在 Telegram 送週報。
 // 有新留言時送到 Telegram，附上 AI 草擬的回覆，你按「用這個回」或直接回覆那則訊息才會送出。
+// 發文前可以在 Telegram 改稿：換一版、換開頭、打字說要怎麼改，或用 /text 換成自己寫的全文。
 // 設定了 INSTAGRAM_TOKEN 的話，發 Threads 時同一張圖也會發到 IG。
 // 除了每日精選，也發每週 Top 5 輪播、AI 模型、星數里程碑（trending/extras.py 產生）：
 // 資料一樣在 PICKS_URL/<id>.json，images 有好幾張就發輪播，quote 是介紹過它的那天精選（連結放在留言），reply 是留言區那句。
@@ -63,6 +64,25 @@ const MIN_GAP = 3 * 3600 * 1000;
 const QUOTE_LINE = /\n+👇 當時的介紹$/;
 // 一天最多發幾篇（排程用；「現在發」不受限）。同一天第三篇的觀看只有前兩篇的零頭
 const MAX_POSTS_PER_DAY = 2;
+// 開始發文超過這麼久還沒做完，就是 Worker 中途被中斷了
+const STUCK_AFTER = 10 * 60 * 1000;
+// 中斷的貼文最多自動接著做幾次
+const MAX_RESUMES = 2;
+const THREADS_LIMIT = 500;
+// 改稿的紀錄保留多久、最多可以退回幾版
+const DRAFT_TTL = 14 * 24 * 3600;
+const DRAFT_VERSIONS = 5;
+// Workers AI 免費額度：每天 10,000 Neurons，UTC 0 點（台北 8 點）重置。Gemma 4 每百萬 token 的 Neurons
+const FREE_NEURONS = 10000;
+const NEURONS_IN = 9091 / 1e6;
+const NEURONS_OUT = 27273 / 1e6;
+// 要跟 trending/pick.py 的 FACT_RULES 一致
+const FACT_RULES = [
+  "事實（比口吻說明優先）",
+  "- 功能、數字、支援的平台、價格、授權、比較結果，只能寫素材裡有的；素材沒寫的不要補，也不要猜",
+  "- 你沒有實際用過這個專案，不要寫「我試了」「我用了」「實測」「裝起來」這類經驗；可以說「想試」「看起來」和你的看法",
+  "- 素材很少就寫短一點，不要為了湊字數加內容",
+].join("\n");
 
 export default {
   async fetch(request, env) {
@@ -186,6 +206,9 @@ async function refreshToken(env) {
 // topics:<日期>   列出頻道              topic:<日期>:<第幾個或 n=不加>  選頻道
 // cancel:<日期>   取消排程              back:<日期>     回到主按鈕
 // ig:<日期>       IG 沒發成功時重試
+// regen:<日期>    換一版                hooks:<日期>    給 3 個開頭選
+// edit:<日期>     打字說要怎麼改        hook:<日期>:<第幾個或 x=都不要>
+// undo:<日期>     回上一版
 // 舊訊息的 post:<日期>:<第幾個或 n> 是「選了頻道就馬上發」
 
 async function onTelegram(request, env) {
@@ -197,6 +220,12 @@ async function onTelegram(request, env) {
   const query = update.callback_query;
   const chatId = query ? query.message?.chat?.id : update.message?.chat?.id;
   if (String(chatId) !== String(env.TELEGRAM_CHAT_ID)) return new Response("ok");
+  // AI 寫太久時 Telegram 會重送同一個 update，處理過的就跳過
+  if (update.update_id !== undefined) {
+    const key = `upd:${update.update_id}`;
+    if (await env.KV.get(key)) return new Response("ok");
+    await env.KV.put(key, "1", { expirationTtl: 24 * 3600 });
+  }
   try {
     const [command, arg] = commandOf(update.message?.text);
     if (command === "ig_backfill") {
@@ -204,7 +233,7 @@ async function onTelegram(request, env) {
     } else if (command === "stats") {
       await sendStats(env, Date.now());
     } else if (update.message?.reply_to_message && update.message.text) {
-      await replyWithOwnText(env, update.message);
+      await onReply(env, update.message);
     } else if (query?.data?.startsWith("c:")) {
       await handleCommentButton(env, query, query.data.slice(2));
     } else if (query?.data) {
@@ -249,6 +278,7 @@ async function handleButton(env, query, action, day, arg) {
   }
   if (action === "later") return schedulePost(env, query, msg, day);
   if (action === "ig") return retryInstagram(env, query, msg, day);
+  if (["regen", "hooks", "hook", "edit", "undo"].includes(action)) return handleEditButton(env, query, action, day, arg);
   if (action === "post") {
     const topic = arg === undefined ? await chosenTopic(env, day) : topicFrom(arg);
     if (topic === undefined) return answer(env, query, "這個頻道已經不在清單裡了，請重新選");
@@ -265,14 +295,19 @@ async function chosenTopic(env, day) {
   return topic ?? (TOPICS[0] || "");
 }
 
-// 說明圖下面的按鈕。沒排程、預設頻道時要跟 trending/notify.py 的 _publish_button 一致
+// 說明圖下面的按鈕。沒排程、沒改過、預設頻道時要跟 trending/notify.py 的 _publish_button 一致
 async function mainKeyboard(env, day) {
   const topic = await chosenTopic(env, day);
   const scheduled = (await getJSON(env, "schedule", {}))[day];
   const first = scheduled
     ? [{ text: `⏰ ${slotLabel(env, scheduled.at)}・取消`, callback_data: `cancel:${day}` }]
     : [{ text: "⏰ 排到最佳時段", callback_data: `later:${day}` }];
-  const rows = [[...first, { text: "🚀 現在發", callback_data: `post:${day}` }]];
+  const rows = [[...first, { text: "🚀 現在發", callback_data: `post:${day}` }], [
+    { text: "🔄 換一版", callback_data: `regen:${day}` },
+    { text: "🎣 換開頭", callback_data: `hooks:${day}` },
+    { text: "✏️ 改稿", callback_data: `edit:${day}` },
+  ]];
+  if ((await getJSON(env, `draft:${day}`, {})).history?.length) rows.push([{ text: "↩️ 回上一版", callback_data: `undo:${day}` }]);
   if (TOPICS.length) rows.push([{ text: `🏷 頻道：${topic || "不加"}`, callback_data: `topics:${day}` }]);
   return { inline_keyboard: rows };
 }
@@ -334,6 +369,231 @@ async function postNow(env, query, msg, day, topic) {
   await setKeyboard(env, msg, { inline_keyboard: [[{ text: "⏳ 1 分鐘內發出・取消", callback_data: `cancel:${day}` }]] });
 }
 
+// ---------- 改稿 ----------
+//
+// 貼文的文字以 Telegram 那則為準（發文時從那則讀），改稿就是改那則訊息；已經排程的，排程裡的文字一起換。
+// draft:<日期> 存目前的文字、那則訊息的位置、之前的版本；edit:<訊息 id> 記那則訊息是哪一篇。
+
+async function handleEditButton(env, query, action, day, arg) {
+  const blocked = await notEditable(env, day);
+  if (blocked) return answer(env, query, blocked);
+  if (action === "hook") return pickHook(env, query, day, arg);
+  const draft = await openDraft(env, day, query.message);
+  if (!draft.text) return answer(env, query, "這則訊息沒有貼文內容");
+
+  if (action === "undo") {
+    const previous = draft.history.pop();
+    if (!previous) return answer(env, query, "沒有上一版了");
+    await answer(env, query, "換回上一版");
+    return applyDraft(env, day, draft, previous, { keep: false });
+  }
+  if (action === "edit") {
+    await saveDraft(env, day, draft);
+    await answer(env, query);
+    const prompt = await telegram(env, "sendMessage", {
+      chat_id: env.TELEGRAM_CHAT_ID,
+      text: `✏️ 要怎麼改「${firstLine(draft.text)}」？\n\n回覆這則，打字說就好，例如「短一點」「開頭不要用問句」。\n要直接用自己寫的，打 /text 再接全文。`,
+      reply_to_message_id: draft.messageId,
+      reply_markup: { force_reply: true, input_field_placeholder: "例如：短一點" },
+    });
+    return env.KV.put(`edit:${prompt.message_id}`, day, { expirationTtl: DRAFT_TTL });
+  }
+  if (action === "regen") {
+    await answer(env, query, "重寫中，大約十幾秒…");
+    return applyDraft(env, day, draft, await rewrite(env, day, draft, ""));
+  }
+  await answer(env, query, "想開頭中，大約十幾秒…");
+  draft.hooks = await writeHooks(env, day, draft);
+  await saveDraft(env, day, draft);
+  return telegram(env, "sendMessage", {
+    chat_id: env.TELEGRAM_CHAT_ID,
+    text: ["🎣 要換成哪個開頭？", "", ...draft.hooks.map((h, i) => `${i + 1}. ${h}`)].join("\n"),
+    reply_to_message_id: draft.messageId,
+    reply_markup: {
+      inline_keyboard: [[
+        ...draft.hooks.map((_, i) => ({ text: String(i + 1), callback_data: `hook:${day}:${i}` })),
+        { text: "都不要", callback_data: `hook:${day}:x` },
+      ]],
+    },
+  });
+}
+
+async function pickHook(env, query, day, arg) {
+  const draft = await getJSON(env, `draft:${day}`, null);
+  const hook = draft?.hooks?.[Number(arg)];
+  const close = (text) => telegram(env, "editMessageText", {
+    chat_id: query.message.chat.id, message_id: query.message.message_id, text,
+  });
+  if (arg === "x") {
+    await answer(env, query);
+    return close("🎣 開頭不換");
+  }
+  if (!hook) return answer(env, query, "這組開頭過期了，再按一次「🎣 換開頭」");
+  await answer(env, query, "換好了");
+  const lines = draft.text.split("\n");
+  lines[lines.findIndex((line) => line.trim())] = hook;
+  await applyDraft(env, day, draft, lines.join("\n"));
+  return close(`✅ 開頭換成：${hook}`);
+}
+
+// 回覆 Telegram 訊息：留言通知＝用你的文字回留言；貼文那則（或「要怎麼改」那則）＝改稿
+async function onReply(env, message) {
+  if (await replyWithOwnText(env, message)) return;
+  const target = message.reply_to_message;
+  const ack = (text, to = message.message_id) => telegram(env, "sendMessage", { chat_id: env.TELEGRAM_CHAT_ID, text, reply_to_message_id: to });
+  const stored = await env.KV.get(`edit:${target.message_id}`);
+  const day = stored || dayOnButtons(target);
+  if (!day) return ack("這則不能用回覆來改。要改貼文，請回覆有「🚀 現在發」按鈕的那則，或按它的「✏️ 改稿」。");
+  const blocked = await notEditable(env, day);
+  if (blocked) return ack(blocked);
+  // 回覆的是貼文本身就讀那則；回覆的是「要怎麼改」那則，就用按下按鈕時存的
+  const draft = dayOnButtons(target) ? await openDraft(env, day, target) : await getJSON(env, `draft:${day}`, null);
+  if (!draft?.text) return ack("找不到這篇貼文，請到有「🚀 現在發」按鈕的那則按「✏️ 改稿」。");
+
+  const own = /^\/text(?:@\w+)?(?:\s+([\s\S]*))?$/.exec(message.text.trim());
+  let text;
+  if (own) {
+    text = stripTags(own[1] || "").trim();
+    if (!text) return ack("/text 後面要接全文");
+    if (charCount(text) > THREADS_LIMIT) return ack(`太長了，${charCount(text)} 字，Threads 一則最多 ${THREADS_LIMIT} 字`);
+  } else {
+    await telegram(env, "sendChatAction", { chat_id: env.TELEGRAM_CHAT_ID, action: "typing" }).catch(() => {});
+    text = await rewrite(env, day, draft, message.text.trim());
+  }
+  const scheduled = await applyDraft(env, day, draft, text);
+  await ack(`✅ 改好了，點上面引用的那則回去看${scheduled ? "。排程不變，會發新的這版" : ""}`, draft.messageId);
+}
+
+// 那則訊息的按鈕上寫的是哪一篇
+function dayOnButtons(message) {
+  for (const button of (message?.reply_markup?.inline_keyboard || []).flat()) {
+    const m = /^(?:later|post|cancel|topics|regen|edit):([^:]+)/.exec(button.callback_data || "");
+    if (m) return m[1];
+  }
+  return null;
+}
+
+// 不能改的原因；可以改就回傳 null
+async function notEditable(env, day) {
+  if (await env.KV.get(`lock:${day}`)) return "正在發文或剛發過，不能改了";
+  if ((await getJSON(env, `post:${day}`, {})).postId) return "這篇已經發到 Threads 了，不能改";
+  if ((await getJSON(env, "schedule", {}))[day]?.now) return "馬上就要發了，要改的話先按取消";
+  return null;
+}
+
+async function openDraft(env, day, message) {
+  const stored = await getJSON(env, `draft:${day}`, {});
+  // 重送過的話是另一則訊息、另一篇文字，之前的版本就不算了
+  const same = stored.messageId === message.message_id;
+  return {
+    text: stripTags(message.caption ?? message.text ?? "").trim(),
+    photo: message.caption !== undefined || Boolean(message.photo),
+    chatId: message.chat.id,
+    messageId: message.message_id,
+    history: same ? stored.history || [] : [],
+    hooks: same ? stored.hooks : undefined,
+  };
+}
+
+async function saveDraft(env, day, draft) {
+  await putJSON(env, `draft:${day}`, draft, { expirationTtl: DRAFT_TTL });
+  await env.KV.put(`edit:${draft.messageId}`, day, { expirationTtl: DRAFT_TTL });
+}
+
+// 換成新的文字。回傳這篇是不是已經排程了
+async function applyDraft(env, day, draft, text, { keep = true } = {}) {
+  // AI 寫的時候可能剛好發出去了
+  const blocked = await notEditable(env, day);
+  if (blocked) throw new Error(blocked);
+  if (charCount(text) > THREADS_LIMIT) throw new Error(`改完有 ${charCount(text)} 字，超過 Threads 的 ${THREADS_LIMIT} 字，沒有換`);
+  if (keep && text !== draft.text) draft.history = [...(draft.history || []), draft.text].slice(-DRAFT_VERSIONS);
+  draft.text = text;
+  await saveDraft(env, day, draft);
+  let scheduled = false;
+  await updateSchedule(env, (s) => {
+    if (!s[day]) return;
+    s[day].text = text;
+    scheduled = true;
+  });
+  const content = `<pre>${escape(text)}</pre>`;
+  await telegram(env, draft.photo ? "editMessageCaption" : "editMessageText", {
+    chat_id: draft.chatId,
+    message_id: draft.messageId,
+    [draft.photo ? "caption" : "text"]: content,
+    parse_mode: "HTML",
+    reply_markup: await mainKeyboard(env, day),
+  }).catch((e) => {
+    if (!e.message.includes("message is not modified")) throw e;
+  });
+  return scheduled;
+}
+
+const REWRITE_FALLBACK_VOICE = "你每天在 Threads 分享 GitHub 上值得一試的開源專案，用台灣繁體中文、像跟同事聊天的口吻寫。";
+
+// instruction 是你打的修改要求，空的就是換一版
+async function rewrite(env, day, draft, instruction) {
+  const pick = await loadPick(env, day);
+  const system = [
+    env.VOICE_PROMPT || REWRITE_FALLBACK_VOICE,
+    "",
+    FACT_RULES,
+    "",
+    "這次是改寫已經寫好的貼文：",
+    instruction ? "- 照使用者的修改要求改，沒提到的地方盡量保留；要求裡寫的內容也算素材" : "- 換一個角度重寫，開頭和排法都不要跟之前的版本太像",
+    pick.kind === "weekly" ? "- 這篇一次介紹好幾個專案，每個都要保留，順序和編號不變" : "",
+    "- 不放網址和主題標籤（#），全文不超過 400 字，只輸出貼文本身",
+  ].filter((line, i) => line || i === 1 || i === 3).join("\n");
+  const older = instruction ? [] : (draft.history || []).slice(-2);
+  const user = [
+    `素材：\n${facts(pick)}`,
+    ...older.map((text) => `更早的版本：\n${text}`),
+    `目前的版本：\n${draft.text}`,
+    instruction ? `修改要求：${instruction}` : "",
+  ].filter(Boolean).join("\n\n");
+  const text = cleanPost(await generate(env, [{ role: "system", content: system }, { role: "user", content: user }], 900, 0.8));
+  if (!text) throw new Error("AI 沒寫出來，再試一次");
+  return text;
+}
+
+async function writeHooks(env, day, draft) {
+  const system = [
+    env.VOICE_PROMPT || REWRITE_FALLBACK_VOICE,
+    "",
+    FACT_RULES,
+    "",
+    "這次只要寫貼文的第一行：給 3 個不同角度的開頭（例如一個講數字、一個講痛點、一個講反差），每個 15～25 字，不要跟目前的開頭太像。",
+    "一行一個，不要編號、引號或其他說明。",
+  ].join("\n");
+  const user = `素材：\n${facts(await loadPick(env, day))}\n\n目前的貼文：\n${draft.text}`;
+  const raw = await generate(env, [{ role: "system", content: system }, { role: "user", content: user }], 300, 0.9);
+  const hooks = cleanPost(raw).split("\n")
+    // 「1. 」「2、」「- 」這種編號拿掉，「1.5 萬顆星」不能動
+    .map((line) => line.replace(/^\s*(?:\d+(?:[.)]\s+|、)|[-•]\s+)/, "").replace(/^["「『]|["」』]$/g, "").trim())
+    .filter((line) => line && line !== firstLine(draft.text));
+  if (!hooks.length) throw new Error("AI 沒想出開頭，再試一次");
+  return [...new Set(hooks)].slice(0, 3);
+}
+
+// 給 AI 的素材。brief 是寫貼文時用的那份；舊資料沒有，就用存下來的欄位組
+function facts(pick) {
+  if (pick.brief) return pick.brief;
+  const line = (r) => [
+    r.full_name, r.description_zh || r.description, r.language && `語言 ${r.language}`,
+    r.stars && `星數 ${r.stars}`, r.license && `授權 ${r.license}`,
+  ].filter(Boolean).join("｜");
+  return [
+    ...(pick.repos || [pick.repo]).filter(Boolean).map(line),
+    pick.milestone ? `之前介紹過，現在星數突破 ${pick.milestone}` : "",
+    ...(pick.card?.points || []).map((p) => `${p.title}：${p.text}`),
+  ].filter(Boolean).join("\n");
+}
+
+// AI 的輸出整理成可以發的貼文
+function cleanPost(raw) {
+  const text = raw.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/https?:\/\/\S+/g, "").trim();
+  return stripTags(casual(toTraditional(text))).replace(/\n{3,}/g, "\n\n").trim();
+}
+
 // ---------- 排程 ----------
 
 async function updateSchedule(env, change) {
@@ -344,32 +604,95 @@ async function updateSchedule(env, change) {
 }
 
 async function runSchedule(env, now) {
-  let published = false;
-  const schedule = await getJSON(env, "schedule", {});
-  // 一次只發一篇：一次執行最多 50 個對外請求，輪播發到 Threads 和 IG 就要用掉一半以上，其他的下一分鐘再發
-  const [due] = Object.entries(schedule).filter(([, job]) => job.at <= now).sort(([, a], [, b]) => a.at - b.at);
-  if (due) {
-    const [day, job] = due;
-    // 先從排程拿掉，失敗也不會一直重試
-    await updateSchedule(env, (s) => delete s[day]);
-    const msg = { chatId: job.chatId, messageId: job.messageId };
-    if (!(await env.KV.get(`lock:${day}`))) {
-      await env.KV.put(`lock:${day}`, "1", { expirationTtl: 600 });
-      try {
-        await afterPublish(env, msg, await publish(env, day, job.text, job.topic ?? await chosenTopic(env, day)));
-        published = true;
-      } catch (e) {
-        console.error(`publish ${day} failed: ${e.message}`);
-        await env.KV.delete(`lock:${day}`);
-        await setKeyboard(env, msg, await mainKeyboard(env, day)).catch(() => {});
-        await notify(env, job.now
-          ? `❌ 發到 Threads 失敗：${e.message}\n修好之後可以再按一次按鈕。`
-          : `❌ 排程發文失敗：${e.message}\n修好之後按那則的「🚀 現在發」或重新排程。`);
-      }
+  let published = await resumeInterrupted(env, now);
+  if (!published) {
+    const schedule = await getJSON(env, "schedule", {});
+    // 一次只發一篇：一次執行最多 50 個對外請求，輪播發到 Threads 和 IG 就要用掉一半以上，其他的下一分鐘再發
+    const [due] = Object.entries(schedule).filter(([, job]) => job.at <= now).sort(([, a], [, b]) => a.at - b.at);
+    if (due) {
+      const [day, job] = due;
+      const busy = await env.KV.get(`lock:${day}`);
+      // 先記下「發文中」，中途被中斷才知道要接著做
+      if (!busy) await updateInflight(env, (jobs) => { jobs[day] = { ...job, startedAt: now }; });
+      // 從排程拿掉，失敗也不會一直重試
+      await updateSchedule(env, (s) => delete s[day]);
+      if (!busy) published = await publishJob(env, day, job);
     }
   }
   await runFollowups(env, now).catch((e) => console.log(`followups failed: ${e.message}`));
   return published;
+}
+
+async function publishJob(env, day, job) {
+  const msg = { chatId: job.chatId, messageId: job.messageId };
+  await env.KV.put(`lock:${day}`, "1", { expirationTtl: 600 });
+  try {
+    await afterPublish(env, msg, await publish(env, day, job.text, job.topic ?? await chosenTopic(env, day)));
+    return true;
+  } catch (e) {
+    console.error(`publish ${day} failed: ${e.message}`);
+    await env.KV.delete(`lock:${day}`);
+    await setKeyboard(env, msg, await mainKeyboard(env, day)).catch(() => {});
+    await notify(env, job.now
+      ? `❌ 發到 Threads 失敗：${e.message}\n修好之後可以再按一次按鈕。`
+      : `❌ 排程發文失敗：${e.message}\n修好之後按那則的「🚀 現在發」或重新排程。`);
+    return false;
+  } finally {
+    await updateInflight(env, (jobs) => delete jobs[day]);
+  }
+}
+
+// inflight：正在發的貼文。做完（成功或失敗）就拿掉，還留著的就是中途被中斷的
+async function updateInflight(env, change) {
+  const jobs = await getJSON(env, "inflight", {});
+  change(jobs);
+  await putJSON(env, "inflight", jobs);
+}
+
+// 發到一半被中斷的：貼文已經在 Threads 上就接著做沒做完的（留言、IG、通知）；沒有的話不自動重發，通知你再按一次。
+// 回傳 true 代表這次有處理，其他要發的下一分鐘再發
+async function resumeInterrupted(env, now) {
+  const jobs = await getJSON(env, "inflight", {});
+  const [stuck] = Object.entries(jobs).filter(([, job]) => now - job.startedAt >= STUCK_AFTER);
+  if (!stuck) return false;
+  const [day, job] = stuck;
+  const done = await getJSON(env, `post:${day}`, {});
+  if (done.postId && done.announced) { // 都做完了，只差沒清掉紀錄
+    await updateInflight(env, (j) => delete j[day]);
+    return false;
+  }
+  console.error(`publish ${day} was interrupted (post ${done.postId || "unknown"})`);
+  const giveUp = async (text) => {
+    await updateInflight(env, (j) => delete j[day]);
+    await env.KV.delete(`lock:${day}`);
+    const msg = { chatId: job.chatId, messageId: job.messageId };
+    await setKeyboard(env, msg, await mainKeyboard(env, day)).catch(() => {});
+    await notify(env, `⚠️ 「${firstLine(job.text)}」發到一半被中斷了，${text}`);
+    return true;
+  };
+  if (!done.postId) {
+    let live;
+    try {
+      live = await findLivePost(await loadAuth(env), job);
+    } catch (e) {
+      return giveUp(`也查不到 Threads 上有沒有這篇（${e.message}）。先去 Threads 看一下，沒有的話再按「🚀 現在發」。`);
+    }
+    if (!live) return giveUp("我查過 Threads 上沒有這篇，應該沒發出去。要發的話再按一次「🚀 現在發」。");
+    await putJSON(env, `post:${day}`, {
+      ...done, postId: live.id, permalink: live.permalink, at: parseTime(live.timestamp), topic: job.topic ?? await chosenTopic(env, day),
+    });
+  }
+  if ((job.resumes || 0) >= MAX_RESUMES) return giveUp("貼文已經發出去了，但留言或 IG 試了幾次都沒做完。按「🚀 現在發」會接著補，不會重複發。");
+  await updateInflight(env, (j) => { j[day] = { ...job, startedAt: now, resumes: (job.resumes || 0) + 1 }; });
+  await publishJob(env, day, job);
+  return true;
+}
+
+// 開始發文之後才出現、開頭一樣的貼文
+async function findLivePost(auth, job) {
+  const { data = [] } = await call("GET", "/v1.0/me/threads", { fields: "id,text,timestamp,permalink", limit: "10", access_token: auth.token });
+  const head = squash(limitLinks(stripTags(job.text))).slice(0, 60);
+  return data.find((t) => parseTime(t.timestamp) >= job.startedAt - 60 * 1000 && squash(t.text || "").startsWith(head));
 }
 
 // 發完之後：按鈕換成貼文連結、提醒去回留言、排 1 小時後的成績回報、記進成效紀錄
@@ -378,7 +701,7 @@ async function afterPublish(env, msg, done) {
   if (done.igFailed) {
     await notify(env, `⚠️ Threads 發好了，但 IG 沒發成功：${done.ig.error}\n修好之後按那則的「📸 重試」。`);
   }
-  if (!done.fresh) return;
+  if (done.announced) return;
   await notify(env, [
     `✅ 已發到 Threads${done.topic ? `（${done.topic}）` : ""}`,
     done.permalink,
@@ -387,13 +710,14 @@ async function afterPublish(env, msg, done) {
     "💬 接下來 30 分鐘記得回每一則留言，發文初期有沒有人討論最影響觸及。1 小時後我會回報成績。",
   ].join("\n"));
   const followups = await getJSON(env, "followups", []);
-  followups.push({ postId: done.postId, permalink: done.permalink, at: Date.now() + HOUR });
+  followups.push({ postId: done.postId, permalink: done.permalink, at: done.at + HOUR });
   await env.KV.put("followups", JSON.stringify(followups));
   const history = await getJSON(env, "history", { posts: [] });
   if (!history.posts.some((p) => p.id === done.postId)) {
-    history.posts.push({ id: done.postId, at: Date.now(), permalink: done.permalink, hook: done.hook, topic: done.topic, kind: done.kind });
+    history.posts.push({ id: done.postId, at: done.at, permalink: done.permalink, hook: done.hook, topic: done.topic, kind: done.kind });
     await env.KV.put("history", JSON.stringify(history));
   }
+  await putJSON(env, `post:${done.day}`, { ...done.record, announced: true });
 }
 
 async function runFollowups(env, now) {
@@ -405,7 +729,7 @@ async function runFollowups(env, now) {
   for (const f of due) {
     const m = await fetchMetrics(auth, f.postId).catch(() => null);
     if (!m) continue;
-    await notify(env, `⏱ 發文 1 小時：👀 ${m.views} 觀看・💬 ${m.replies} 留言・❤️ ${m.likes} 讚・🔁 ${m.reposts + m.quotes} 轉發\n${f.permalink}`);
+    await notify(env, `⏱ 發文 1 小時：👀 ${m.views} 觀看・📤 ${m.shares} 分享・💬 ${m.replies} 留言・❤️ ${m.likes} 讚・🔁 ${m.reposts + m.quotes} 轉發\n${f.permalink}`);
   }
 }
 
@@ -493,6 +817,8 @@ async function publish(env, day, text, topic) {
   let done = await getJSON(env, `post:${day}`, {});
   // IG 那篇還在，不跟著重發
   if (done.postId && !(await postExists(auth, done.postId))) done = { ig: done.ig?.id ? done.ig : undefined };
+  // 以前的紀錄沒有 at，留言也發完的就是通知過了
+  if (done.replied && !done.at) done.announced = true;
   let fresh = false;
 
   if (!done.postId) {
@@ -513,30 +839,45 @@ async function publish(env, day, text, topic) {
     if (topic) post.topic_tag = topic;
     done.postId = await createAndPublish(auth, post);
     done.topic = topic;
-    done.permalink = (await call("GET", `/v1.0/${done.postId}`, {
-      fields: "permalink",
-      access_token: auth.token,
-    })).permalink;
-    await env.KV.put(`post:${day}`, JSON.stringify(done));
+    done.at = Date.now();
+    // 一發出去就記下來，後面不管在哪裡中斷都不會重複發
+    await putJSON(env, `post:${day}`, done);
     fresh = true;
   }
+  done.at ??= Date.now();
+  // 之後會跟著下面的紀錄一起存
+  done.permalink ||= (await call("GET", `/v1.0/${done.postId}`, { fields: "permalink", access_token: auth.token })).permalink;
   if (!done.replied) {
-    let reply = pick.reply || `🔗 留言區連結 ${pick.repo.url}`;
+    const replies = pick.replies?.length ? [...pick.replies] : [pick.reply || `🔗 留言區連結 ${pick.repo.url}`];
     // 里程碑：當天那篇精選有透過按鈕發過，就在留言附上連結
     const original = pick.quote ? (await getJSON(env, `post:${pick.quote}`, {})).permalink : null;
-    if (original) reply += `\n👇 當時的介紹 ${original}`;
-    await createAndPublish(auth, { media_type: "TEXT", text: limitLinks(reply), reply_to_id: done.postId });
-    done.replied = true;
-    await env.KV.put(`post:${day}`, JSON.stringify(done));
+    if (original) replies[replies.length - 1] += `\n👇 當時的介紹 ${original}`;
+    const parts = replies.flatMap((reply) => splitLinks(reply));
+    // 接著補的時候，先看哪幾則其實已經發出去了，只是沒記到
+    const mine = fresh ? new Set() : await ownReplies(auth, done.postId);
+    for (let i = done.replies || 0; i < parts.length; i++) {
+      if (!mine.has(squash(parts[i]))) await createAndPublish(auth, { media_type: "TEXT", text: parts[i], reply_to_id: done.postId });
+      done.replies = i + 1;
+      done.replied = done.replies === parts.length;
+      await putJSON(env, `post:${day}`, done);
+    }
   }
   // IG 只自動試一次，失敗不影響 Threads，記下原因，按鈕會變成「重試」
   let igFailed = false;
   if (!done.ig && env.INSTAGRAM_TOKEN) {
-    done.ig = await publishInstagram(env, pick, text).catch((e) => ({ error: e.message }));
+    if (done.igStarted) {
+      // 上次發 IG 發到一半中斷，不知道有沒有發出去，不自動重發
+      done.ig = { error: "發到一半被中斷了，先到 IG 看有沒有發出去" };
+    } else {
+      done.igStarted = true;
+      await putJSON(env, `post:${day}`, done);
+      done.ig = await publishInstagram(env, pick, text).catch((e) => ({ error: e.message }));
+    }
+    delete done.igStarted;
     igFailed = Boolean(done.ig.error);
-    await env.KV.put(`post:${day}`, JSON.stringify(done));
+    await putJSON(env, `post:${day}`, done);
   }
-  return { ...done, day, fresh, igFailed, kind: pick.kind || "daily", hook: firstLine(text) };
+  return { ...done, record: done, day, igFailed, kind: pick.kind || "daily", hook: firstLine(text) };
 }
 
 // 這篇要發的圖（完整網址）：輪播是 images，一般貼文是 image
@@ -563,20 +904,48 @@ function casual(text) {
 
 // 拿掉最後面只有標籤的那幾行（跟 trending/pick.py 的 strip_tags 一樣）
 // Threads 一篇最多 5 個不同的連結（github.com/... 這種沒有 https 的也算），超過整篇發不出去。
-// 超過的那幾行拿掉，舊的精選資料（例如週報留言多了完整週報的連結）也發得出去
+// 貼文超過的那幾行拿掉（limitLinks），留言就拆成好幾則發（splitLinks）
 const MAX_LINKS = 5;
 const LINK = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s]*)?/gi;
+
+// 這行裡的連結，同一個連結不同寫法算同一個
+function linksIn(line) {
+  return (line.match(LINK) || []).map((l) => l.replace(/^https?:\/\//i, "").replace(/\/+$/, "").toLowerCase());
+}
 
 function limitLinks(text, max = MAX_LINKS) {
   const seen = new Set();
   const kept = text.split("\n").filter((line) => {
-    const links = (line.match(LINK) || []).map((l) => l.replace(/^https?:\/\//i, "").replace(/\/+$/, "").toLowerCase());
-    const added = links.filter((l) => !seen.has(l));
-    if (seen.size + new Set(added).size > max) return false;
-    added.forEach((l) => seen.add(l));
+    const all = new Set([...seen, ...linksIn(line)]);
+    if (all.size > max) return false;
+    all.forEach((l) => seen.add(l));
     return true;
   });
   return kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function splitLinks(text, max = MAX_LINKS) {
+  const parts = [];
+  let lines = [];
+  let seen = new Set();
+  for (const line of text.split("\n")) {
+    const all = new Set([...seen, ...linksIn(line)]);
+    if (all.size > max && seen.size) {
+      parts.push(lines.join("\n").trim());
+      lines = [];
+      seen = new Set(linksIn(line));
+    } else {
+      seen = all;
+    }
+    lines.push(line);
+  }
+  return [...parts, lines.join("\n").trim()].filter(Boolean);
+}
+
+// 自己在這篇底下回過的留言；查不到就當作沒有
+async function ownReplies(auth, postId) {
+  const { data } = await call("GET", `/v1.0/${postId}/conversation`, { fields: "text,is_reply_owned_by_me", access_token: auth.token }).catch(() => ({}));
+  return new Set((data || []).filter((c) => c.is_reply_owned_by_me).map((c) => squash(c.text || "")));
 }
 
 function stripTags(text) {
@@ -960,16 +1329,24 @@ async function handleCommentButton(env, query, action) {
   }
 }
 
+// 回傳 false 代表回覆的不是留言通知
 async function replyWithOwnText(env, message) {
   const original = message.reply_to_message.message_id;
   const c = await getJSON(env, `cm:${original}`, null);
-  if (!c) return; // 回覆的不是留言通知，不理它
+  if (!c) return false; // 回覆的不是留言通知
   const ack = (text) => telegram(env, "sendMessage", { chat_id: env.TELEGRAM_CHAT_ID, text, reply_to_message_id: message.message_id });
-  if (c.replied) return ack("這則留言已經回過了");
+  if (c.replied) {
+    await ack("這則留言已經回過了");
+    return true;
+  }
   const text = message.text.trim();
-  if (text.length > 500) return ack("太長了，Threads 一則最多 500 字");
+  if (charCount(text) > THREADS_LIMIT) {
+    await ack(`太長了，Threads 一則最多 ${THREADS_LIMIT} 字`);
+    return true;
+  }
   await sendReply(env, { chatId: message.chat.id, messageId: original }, c, text);
   await ack(`✅ 已用你的文字回覆 @${c.username}`);
+  return true;
 }
 
 async function sendReply(env, msg, c, text) {
@@ -999,7 +1376,7 @@ async function draftReply(env, c) {
     "- 少用標點符號：句子中間的停頓用一個半形空白，不用逗號；句尾不加句號、不用驚嘆號；不用破折號和冒號",
     "- 寫得像真人隨手回的，不要像 AI：不用「確實」「其實這個問題很好」「希望對你有幫助」這類套話",
     "- 不要用「感謝留言」「謝謝分享」這類客套開頭",
-    "- 不確定的事不要編，不知道就老實說",
+    "- 不確定的事不要編，不知道就老實說；你沒有實際用過這個專案，不要說自己試過、裝過",
     "- 不放網址（連結已經在第一則留言），不加主題標籤",
     c.forceReply ? "" : "- 留言是廣告、詐騙、沒有內容或惡意攻擊時，只輸出 SKIP",
     c.asksMetaAi ? [
@@ -1020,18 +1397,7 @@ async function draftReply(env, c) {
   ].filter(Boolean).join("\n\n");
   const messages = [{ role: "system", content: system }, { role: "user", content: user }];
   try {
-    // Workers AI 的免費額度用完（或出錯）時，有 GEMINI_API_KEY 就改用 Gemini
-    const raw = await env.AI.run(env.AI_MODEL, {
-      messages,
-      max_tokens: 300,
-      temperature: 0.8,
-      // 關閉思考模式，免得思考吃掉 max_tokens
-      chat_template_kwargs: { enable_thinking: false },
-    }).then((result) => (typeof result?.response === "string" ? result.response : result?.choices?.[0]?.message?.content || ""))
-      .catch((e) => {
-        console.log(`workers ai failed: ${e.message}`);
-        return "";
-      }) || await gemini(env, messages, 300, 0.8);
+    const raw = await generate(env, messages, 300, 0.8);
     const text = raw.replace(/<think>[\s\S]*?<\/think>/g, "").trim().replace(/^["「『]|["」』]$/g, "").trim();
     if (!text) return null;
     if (/^SKIP\b/i.test(text)) return "SKIP";
@@ -1139,7 +1505,7 @@ async function sendStats(env, now) {
     lines.push("", title);
     for (const [key, list] of rows) {
       const m = (k) => median(list.map((p) => p.metrics[k] || 0));
-      lines.push(`　${labelOf(key)}：👀 ${m("views")}・❤️ ${m("likes")}・💬 ${m("replies")}（${list.length} 篇）`);
+      lines.push(`　${labelOf(key)}：👀 ${m("views")}・📤 ${m("shares")}・❤️ ${m("likes")}・💬 ${m("replies")}（${list.length} 篇）`);
     }
   };
   groups(`⏰ 各時段（台北，只算發文超過 2 天的 ${settled.length} 篇，中位數）：`, settled, (p) => pad(taipei(p.at).hour), (h) => {
@@ -1152,10 +1518,16 @@ async function sendStats(env, now) {
   groups("🧩 內容類型：", posts.filter((p) => p.kind), (p) => p.kind, (k) => KIND_LABELS[k] || escape(k));
   lines.push("", "🏆 觀看最高：");
   for (const p of [...posts].sort((a, b) => b.metrics.views - a.metrics.views).slice(0, 5)) {
-    lines.push(`　👀 ${p.metrics.views} <a href="${escape(p.permalink)}">${escape(p.hook || "（沒有文字）")}</a>（${shortDate(p.at)} ${pad(taipei(p.at).hour)} 點）`);
+    lines.push(`　👀 ${p.metrics.views}・📤 ${p.metrics.shares || 0} <a href="${escape(p.permalink)}">${escape(p.hook || "（沒有文字）")}</a>（${shortDate(p.at)} ${pad(taipei(p.at).hour)} 點）`);
   }
   const { at, basis } = await nextSlot(env, now);
   lines.push("", `👉 下一篇排程會排在 ${escape(slotLabel(env, at, now))}：${escape(basis)}`);
+  lines.push("", ...(await usageLines(env, now)));
+  const auth = await getJSON(env, "auth", null);
+  if (auth?.expiresAt) {
+    const days = Math.floor((auth.expiresAt - now) / DAY);
+    lines.push(`🔑 Threads token ${shortDate(auth.expiresAt)} 到期（還有 ${days} 天，每天自動更新）`);
+  }
   await telegram(env, "sendMessage", {
     chat_id: env.TELEGRAM_CHAT_ID,
     text: lines.join("\n").slice(0, 4096),
@@ -1182,10 +1554,10 @@ async function weeklyReport(env, now) {
     lines.push(`👥 追蹤者 ${latest}${weekAgo !== undefined ? `（這週 ${signed(latest - weekAgo)}）` : ""}`);
   }
   if (week.length) {
-    lines.push(`📝 這週 ${week.length} 篇・👀 ${sum(week, "views")} 觀看・💬 ${sum(week, "replies")} 留言・❤️ ${sum(week, "likes")} 讚`);
+    lines.push(`📝 這週 ${week.length} 篇・👀 ${sum(week, "views")} 觀看・📤 ${sum(week, "shares")} 分享・💬 ${sum(week, "replies")} 留言・❤️ ${sum(week, "likes")} 讚`);
     const top = [...week].sort((a, b) => b.metrics.views - a.metrics.views)[0];
     lines.push("", `🏆 這週最好：<a href="${escape(top.permalink)}">${escape(top.hook || "（沒有文字）")}</a>`);
-    lines.push(`　👀 ${top.metrics.views}・💬 ${top.metrics.replies}・❤️ ${top.metrics.likes}`);
+    lines.push(`　👀 ${top.metrics.views}・📤 ${top.metrics.shares || 0}・💬 ${top.metrics.replies}・❤️ ${top.metrics.likes}`);
   } else {
     lines.push("📝 這週沒有發文");
   }
@@ -1214,6 +1586,66 @@ async function weeklyReport(env, now) {
     parse_mode: "HTML",
     disable_web_page_preview: true,
   });
+}
+
+// 先用 Workers AI；免費額度用完（或出錯）時，有 GEMINI_API_KEY 就改用 Gemini。都沒有輸出時回傳空字串
+async function generate(env, messages, maxTokens, temperature) {
+  if (env.AI) {
+    try {
+      const result = await env.AI.run(env.AI_MODEL, {
+        messages,
+        max_tokens: maxTokens,
+        temperature,
+        // 關閉思考模式，免得思考吃掉 max_tokens
+        chat_template_kwargs: { enable_thinking: false },
+      });
+      await recordUsage(env, "workers", result?.usage);
+      const text = typeof result?.response === "string" ? result.response : result?.choices?.[0]?.message?.content || "";
+      if (text.trim()) return text;
+    } catch (e) {
+      console.log(`workers ai failed: ${e.message}`);
+      await recordUsage(env, "workers", null, true);
+    }
+  }
+  const text = await gemini(env, messages, maxTokens, temperature);
+  if (text) await recordUsage(env, "gemini");
+  return text;
+}
+
+// 每天（UTC，跟免費額度一起重置）的用量：ai:<日期>。只是統計，失敗不影響寫稿
+async function recordUsage(env, provider, usage, failed = false) {
+  try {
+    const key = `ai:${new Date().toISOString().slice(0, 10)}`;
+    const day = await getJSON(env, key, {});
+    const p = (day[provider] ||= { calls: 0, failures: 0, neurons: 0 });
+    if (failed) p.failures++;
+    else p.calls++;
+    if (provider === "workers") p.neurons += (usage?.prompt_tokens || 0) * NEURONS_IN + (usage?.completion_tokens || 0) * NEURONS_OUT;
+    await putJSON(env, key, day, { expirationTtl: 30 * 24 * 3600 });
+  } catch (e) {
+    console.log(`usage not recorded: ${e.message}`);
+  }
+}
+
+// 某一天的用量：Worker 自己的，加上 GitHub Actions 產生報告用掉的（data/ai_usage.json，trending/usage.py 寫的）
+async function usageLines(env, now) {
+  const date = new Date(now).toISOString().slice(0, 10);
+  const own = await getJSON(env, `ai:${date}`, {});
+  let report = {};
+  try {
+    const res = await fetch(new URL("../ai_usage.json", env.PICKS_URL).href);
+    if (res.ok) report = (await res.json())[date] || {};
+  } catch (e) {
+    console.log(`report usage unavailable: ${e.message}`);
+  }
+  const total = (key, field) => (own[key]?.[field] || 0) + (report[key]?.[field] || 0);
+  const used = Math.round(total("workers", "neurons"));
+  const lines = [`🤖 今天的 AI 用量（估算）：約 ${used} / ${FREE_NEURONS} Neurons（${Math.round((used / FREE_NEURONS) * 100)}%），台北早上 8 點重置`];
+  lines.push(`　產生報告 ${report.workers?.calls || 0} 次・留言草稿和改稿 ${own.workers?.calls || 0} 次`);
+  if (report.exhausted) lines.push("　⚠️ 今天免費額度用完了，文字改用 Gemini");
+  if (total("workers", "failures")) lines.push(`　Workers AI 失敗 ${total("workers", "failures")} 次`);
+  if (total("gemini", "calls")) lines.push(`　改用 Gemini ${total("gemini", "calls")} 次`);
+  return lines;
 }
 
 // Gemini 的 OpenAI 相容 API（免費額度），跟 trending/translate.py 的 gemini() 一樣。新模型不能完全關掉思考，設成最少
@@ -1295,6 +1727,17 @@ function notify(env, text) {
   return telegram(env, "sendMessage", { chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true });
 }
 
+// 同一個 key 一秒只能寫一次，太快會失敗，等一下再試
+async function putJSON(env, key, value, options) {
+  const text = JSON.stringify(value);
+  try {
+    await env.KV.put(key, text, options);
+  } catch {
+    await new Promise((resolve) => setTimeout(resolve, 1100));
+    await env.KV.put(key, text, options);
+  }
+}
+
 async function getJSON(env, key, fallback) {
   const value = await env.KV.get(key);
   return value ? JSON.parse(value) : fallback;
@@ -1342,6 +1785,15 @@ function median(values) {
   const sorted = [...values].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+}
+
+function charCount(text) {
+  return [...text].length;
+}
+
+// 比對兩段文字是不是同一段：空白和換行不算
+function squash(text) {
+  return text.replace(/\s+/g, "");
 }
 
 function firstLine(text) {

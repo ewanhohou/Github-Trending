@@ -70,10 +70,10 @@ def build_pick_message(pick: dict) -> str:
     return "（這次沒有貼文：沒設定 Cloudflare Workers AI，或是精選不是在這次執行產生的）"
 
 
-def build_comment_message(pick: dict) -> str:
-    """留言區要貼的那句，另外一則訊息，一樣按「複製」就好。要跟 worker 發的留言一致。"""
-    reply = pick.get("reply") or f"🔗 留言區連結 {pick['repo']['url']}"
-    return f"<pre>{html.escape(reply, quote=False)}</pre>"
+def build_comment_messages(pick: dict) -> list[str]:
+    """留言區要貼的那句，另外一則訊息，一樣按「複製」就好；replies 有好幾則就分開送。要跟 worker 發的留言一致。"""
+    replies = pick.get("replies") or [pick.get("reply") or f"🔗 留言區連結 {pick['repo']['url']}"]
+    return [f"<pre>{html.escape(reply, quote=False)}</pre>" for reply in replies]
 
 
 def _telegram(method: str, *, files=None, **data) -> None:
@@ -99,13 +99,16 @@ def _send_text(text: str, markup: dict | None = None) -> None:
 
 
 def _publish_button(pick: dict) -> dict | None:
-    """發到 Threads 的按鈕，由 worker/ 處理：排到最佳時段、馬上發、換頻道（worker/topics.json，第一個是預設）。
+    """發到 Threads 的按鈕，由 worker/ 處理：排到最佳時段、馬上發、改稿、換頻道（worker/topics.json，第一個是預設）。
     放在貼文那則，worker 從那則讀貼文內容。要跟 worker/src/index.js 的 mainKeyboard 一致。"""
     if not (config.THREADS_PUBLISH and full_post(pick)):
         return None
     day = pick["date"]
     rows = [[{"text": "⏰ 排到最佳時段", "callback_data": f"later:{day}"},
-             {"text": "🚀 現在發", "callback_data": f"post:{day}"}]]
+             {"text": "🚀 現在發", "callback_data": f"post:{day}"}],
+            [{"text": "🔄 換一版", "callback_data": f"regen:{day}"},
+             {"text": "🎣 換開頭", "callback_data": f"hooks:{day}"},
+             {"text": "✏️ 改稿", "callback_data": f"edit:{day}"}]]
     if config.THREADS_TOPICS:
         rows.append([{"text": f"🏷 頻道：{config.THREADS_TOPICS[0]}", "callback_data": f"topics:{day}"}])
     return {"inline_keyboard": rows}
@@ -124,8 +127,8 @@ def send_extra(post: dict) -> bool:
     輪播先送全部的圖給你看，貼文和按鈕另外一則。"""
     head = "\n".join([f"<b>{html.escape(post['title'])}</b>", *post.get("summary", [])])
     message = build_pick_message(post)
-    comment = build_comment_message(post)
-    if not _configured("\n\n".join((head, message, comment))):
+    comments = build_comment_messages(post)
+    if not _configured("\n\n".join((head, message, *comments))):
         return False
     _send_text(head)
     images = [config.DOCS_DIR / p for p in post.get("images", [])]
@@ -140,7 +143,8 @@ def send_extra(post: dict) -> bool:
         _send_text(message, _publish_button(post))
     else:
         _send_post(post, message)
-    _send_text(comment)
+    for comment in comments:
+        _send_text(comment)
     return True
 
 
@@ -167,11 +171,12 @@ def send_pick(pick: dict, *, summary: bool = False) -> bool:
     貼文超過 Telegram 圖說的長度上限時，圖和貼文分開送。"""
     head = "\n".join(build_pick_summary(pick)) if summary else ""
     message = build_pick_message(pick)
-    comment = build_comment_message(pick)
-    if not _configured("\n\n".join(filter(None, (head, message, comment)))):
+    comments = build_comment_messages(pick)
+    if not _configured("\n\n".join(filter(None, (head, message, *comments)))):
         return False
     if head:
         _send_text(head)
     _send_post(pick, message)
-    _send_text(comment)
+    for comment in comments:
+        _send_text(comment)
     return True

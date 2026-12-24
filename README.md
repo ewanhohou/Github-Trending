@@ -29,7 +29,7 @@ Every day this scans [GitHub Trending](https://github.com/trending) and sums up 
   - Posts and comment-reply drafts get casual punctuation: commas, colons and semicolons mid-sentence become spaces, and full stops and exclamation marks at the end of a line are dropped, so they read less like AI (`casual` in `pick.py` and `worker/src/index.js`)
   - Shown at the top of that day's report and on the home page, with the card ready to download
 - Other kinds of posts (`trending/extras.py`), sent to Telegram and posted with the same buttons, at most one extra a day:
-  - Sundays: a carousel of the week's Top 5 (a cover plus one card per repo), posted as multiple images on Threads and Instagram, with the 5 GitHub links in the reply (Threads allows at most 5 links per post)
+  - Sundays: a carousel of the week's Top 5 (a cover plus one card per repo), posted as multiple images on Threads and Instagram, with the 5 GitHub links in the first reply and the full weekly report in the second (Threads allows at most 5 links per post)
   - Wednesdays and Saturdays: the week's most popular open AI model on Hugging Face (skipping re-uploads of other people's models, no repeats within 60 days), using the same card and post style as the daily pick
   - Other weekdays: when a repo featured earlier crosses 1,000, 5,000, 10,000… stars and has grown at least 30% since, a milestone post (with the redrawn card, linking that day's pick in the reply); recorded in `data/milestones.json` so a milestone is only posted once
   - Two posts on the same day scheduled with "⏰ best time" are kept at least 3 hours apart; `/stats` compares how each kind performs
@@ -81,9 +81,15 @@ GitHub Actions is free for public repos. A run takes 1–2 minutes.
 
 - **⏰ 排到最佳時段** (schedule): posts at the next best time slot (Taipei time, with your local time alongside). Until 10 of your posts have engagement data it follows Taiwanese Threads' peaks (21:00 on weekday evenings first, then 20:00, 22:00, 19:00); after that it uses the hour with your highest median views. Either way it skips slots too late for you to reply to comments in the hour after posting. Tap it again to cancel
 - **🚀 現在發** (post now): posts within a minute (the per-minute schedule does the posting, so Telegram never waits on it)
+- **🔄 換一版** (rewrite): the AI writes another version from the same source material
+- **🎣 換開頭** (new hook): the AI suggests 3 opening lines; pick one to replace the first line
+- **✏️ 改稿** (edit): say what to change, such as "shorter", or send `/text` followed by your own full text. Replying to the post itself works too
+- **↩️ 回上一版** (undo): shown once a post has been edited; goes back up to 5 versions
 - **🏷 頻道** (topic): the topic tag to post under, `AI Threads` by default
 
-After posting, the Worker reminds you to reply to comments in the first 30 minutes, and an hour later reports views, replies, likes and reposts.
+Edits change the post in Telegram itself, so what you see is what gets posted. A scheduled post keeps its time and goes out with the new text.
+
+After posting, the Worker reminds you to reply to comments in the first 30 minutes, and an hour later reports views, shares, replies, likes and reposts.
 
 For 48 hours after a post goes up (including posts you made by hand), the Worker checks every 15 minutes for new comments and sends each one to Telegram with a reply drafted by Workers AI in your voice: "✅ 用這個回" sends it, "🔄 換一個" writes another, "🙈 不回" skips it, and replying to that Telegram message sends your own text instead. Nothing is posted until you tap. The AI suggests skipping comments that look like spam, and comments you hid aren't sent.
 
@@ -93,7 +99,9 @@ Workers Logs is on (free plan: 200,000 events a day, kept 3 days), so when a pos
 
  Every hour it updates the numbers for all of the account's posts (including ones you posted by hand), and every Monday at 08:00 it sends a weekly report to Telegram: follower change, the week's best post, and median views by hour and by topic.
 
-If posting fails, Telegram tells you why; fix it and tap again, and nothing is posted twice. If you deleted the post, tapping again posts it anew. To send today's pick to Telegram again, run `repost` from Actions (same repo, rewritten post, redrawn card).
+`/stats` shows the numbers at any time, plus today's AI usage (reports, reply drafts and edits, as an estimated share of the free allowance) and when the Threads token expires. Usage from report runs is kept in `data/ai_usage.json`, which only holds call counts and estimated Neurons.
+
+If posting fails, Telegram tells you why; fix it and tap again, and nothing is posted twice. If you deleted the post, tapping again posts it anew. A post that was cut off midway is handled after 10 minutes: if it is already on Threads, the missing replies and notifications are added; if not, you are asked to tap again, and it is never reposted automatically. To send today's pick to Telegram again, run `repost` from Actions (same repo, rewritten post, redrawn card).
 
 The site deploy sometimes fails on GitHub's side. The workflow retries once and, if it still fails, warns you on Telegram. Until then the images aren't live and posting can't fetch them, so run `deploy` from Actions to redeploy before posting. If notifications were missed because of the failure, run `resend` to send today's report, pick and other posts again. Posts aren't kept in the repo, so the resend rewrites the pick for the same repo, rebuilds milestone and weekly Top 5 posts from the saved data, and rewrites the AI model post.
 

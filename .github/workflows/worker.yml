@@ -51,6 +51,10 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      # 測試沒過就不部署
+      - name: Test
+        run: npm test
+
       - name: Deploy
         run: npx --yes wrangler@4.149.0 deploy
 

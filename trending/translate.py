@@ -11,7 +11,7 @@ import time
 
 import requests
 
-from . import config
+from . import config, usage
 from .zh import to_traditional
 
 log = logging.getLogger(__name__)
@@ -101,10 +101,14 @@ def run_model(model: str, payload: dict) -> dict | None:
             log.warning("workers ai request failed: %s", e)
         else:
             if resp.ok:
-                return resp.json().get("result")
+                result = resp.json().get("result")
+                usage.workers(result, payload)
+                return result
+            usage.failed("workers")
             log.warning("workers ai HTTP %s: %s", resp.status_code, resp.text[:200])
             if resp.status_code == 429 and "daily free allocation" in resp.text:
                 _cloudflare_out = True
+                usage.exhausted()
                 log.warning("workers ai daily allocation used up%s",
                             ", using gemini for text" if config.GEMINI_API_KEY else "")
                 return None
@@ -154,6 +158,7 @@ def gemini(messages: list[dict], temperature: float, max_tokens: int) -> str | N
             log.warning("gemini request failed: %s", e)
         else:
             if resp.ok:
+                usage.gemini()
                 choices = resp.json().get("choices") or [{}]
                 return (choices[0].get("message") or {}).get("content") or ""
             log.warning("gemini HTTP %s: %s", resp.status_code, resp.text[:200])

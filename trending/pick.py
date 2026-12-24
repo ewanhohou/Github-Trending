@@ -54,6 +54,7 @@ CHOOSE_PROMPT = (
 CARD_PROMPT = (
     "你是科技社群小編，要把一個開源專案濃縮成一張 Threads 說明圖的文案，讓人一眼看懂。"
     "用台灣繁體中文與台灣用語，專案名稱與技術名詞保留英文，文字要短、具體、口語，不要行銷用語。"
+    "功能和數字只能寫使用者給的資料裡有的，沒寫的不要補。"
     "只輸出 JSON，不要輸出其他文字，格式為："
     '{"hook": "抓住注意力的一句話，16 字以內", '
     '"tagline": "白話說明它是什麼，40 字以內", '
@@ -363,13 +364,20 @@ def voice_prompt() -> str:
     return path.read_text()
 
 
+# 接在口吻說明後面，不管用哪一份口吻都適用。要跟 worker/src/index.js 的 FACT_RULES 一致
+FACT_RULES = """事實（比口吻說明優先）
+- 功能、數字、支援的平台、價格、授權、比較結果，只能寫素材裡有的；素材沒寫的不要補，也不要猜
+- 你沒有實際用過這個專案，不要寫「我試了」「我用了」「實測」「裝起來」這類經驗；可以說「想試」「看起來」和你的看法
+- 素材很少就寫短一點，不要為了湊字數加內容"""
+
+
 def write_post(r: dict, reason: str, card: dict, brief: str | None = None) -> str:
     if not translate.enabled():
         return ""
     brief = brief or _repo_brief(r, reason)
     if card.get("points"):
         brief += "\n說明圖上的重點：" + "；".join(f"{p['title']} {p['text']}" for p in card["points"])
-    post = translate.chat(voice_prompt(), brief, temperature=0.8, max_tokens=900) or ""
+    post = translate.chat(f"{voice_prompt()}\n\n{FACT_RULES}", brief, temperature=0.8, max_tokens=900) or ""
     post = re.sub(r"https?://\S+", "", post)
     post = casual(re.sub(r"[ \t]{2,}", " ", post).strip().strip("「」\""))
     return post[:480]
@@ -530,6 +538,8 @@ def _save_post(pick: dict, repo: dict) -> None:
     if post:
         post_file(pick["date"]).write_text(post + "\n")
     pick["tags"] = write_tags(repo, pick["reason"], post)
+    # 在 Telegram 改稿時，Worker 用同一份素材重寫
+    pick["brief"] = _repo_brief(repo, pick["reason"])
 
 
 def build(*, redo: bool = False, render_only: bool = False, repost: bool = False) -> dict | None:

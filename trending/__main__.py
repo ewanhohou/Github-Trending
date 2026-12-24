@@ -22,7 +22,7 @@ import logging
 import os
 import sys
 
-from . import extras, notify, pick, render, report, translate
+from . import extras, notify, pick, render, report, translate, usage
 
 
 def main() -> int:
@@ -105,4 +105,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        code = main()
+    finally:
+        usage.save()
+    sys.exit(code)

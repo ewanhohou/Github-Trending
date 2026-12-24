@@ -19,7 +19,7 @@ const env = {
 const picks = {
   "2026-W48": {
     date: "2026-W48", kind: "weekly", images: ["picks/2026-W48-0.jpg", "picks/2026-W48-1.jpg", "picks/2026-W48-2.jpg"],
-    image: "picks/2026-W48-0.jpg", // 舊的週報留言：5 個專案加完整週報，6 個連結超過 Threads 的上限
+    image: "picks/2026-W48-0.jpg", // 舊的週報留言：5 個專案加完整週報，6 個連結超過 Threads 一則的上限
     reply: "🔗 這週的 5 個專案\n1. github.com/a/b1\n2. github.com/a/b2\n3. github.com/a/b3\n4. github.com/a/b4\n5. github.com/a/b5\n\n📊 完整週報 https://x.github.io/weekly/2026-W48.html", ig_link: "📈 每週整理", tags: ["#GitHub"],
   },
   "2026-12-01-stars": {
@@ -77,8 +77,9 @@ assert.equal(threads.filter((b) => b.is_carousel_item === "true").length, 3);
 const carousel = threads.find((b) => b.media_type === "CAROUSEL");
 assert.equal(carousel.children.split(",").length, 3);
 assert.equal(carousel.text, "本週 Top 5\n\n1️⃣ a/b：好用");
-// 第 6 個連結那行拿掉
-assert.equal(threads.at(-1).text, "🔗 這週的 5 個專案\n1. github.com/a/b1\n2. github.com/a/b2\n3. github.com/a/b3\n4. github.com/a/b4\n5. github.com/a/b5");
+// 第 6 個連結放不下，拆成第二則留言
+assert.equal(threads.at(-2).text, "🔗 這週的 5 個專案\n1. github.com/a/b1\n2. github.com/a/b2\n3. github.com/a/b3\n4. github.com/a/b4\n5. github.com/a/b5");
+assert.equal(threads.at(-1).text, "📊 完整週報 https://x.github.io/weekly/2026-W48.html");
 const ig = posts("graph.facebook.com");
 assert.equal(ig.filter((b) => b.is_carousel_item === "true").length, 3);
 assert.equal(ig.find((b) => b.media_type === "CAROUSEL").caption, "本週 Top 5\n\n1️⃣ a/b：好用\n\n📈 每週整理\n\n#GitHub");

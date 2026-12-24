@@ -75,6 +75,7 @@ WEEKLY_LINE = 18
 WEEKLY_PROMPT = (
     "你是科技社群小編，要把這週 GitHub 最熱門的開源專案整理成一篇 Threads 貼文。"
     "用台灣繁體中文與台灣用語，專案名稱與技術名詞保留英文，口語、具體，不要行銷用語。"
+    "功能和數字只能寫清單裡有的，沒寫的不要補。"
     "使用者會給你以 [編號] 開頭的專案清單。只輸出 JSON，不要輸出其他文字，格式為 "
     '{"hook": "開頭一句話，20 字以內，點出這幾個專案共同的趨勢或最亮眼的地方", '
     f'"items": [{{"n": 編號, "line": "白話說它能幫你做什麼，{WEEKLY_LINE - 4} 字以內"}}]}}（每個專案一個）。'
@@ -143,8 +144,8 @@ def build_weekly(day: date) -> dict | None:
         "title": f"{KIND_TITLES['weekly']}（{short(start)}～{short(end)}）",
         "summary": [f"{i}. {r['full_name']}" for i, r in enumerate(repos, start=1)],
         "image": f"picks/{paths[0].name}", "images": [f"picks/{p.name}" for p in paths],
-        # Threads 一篇最多 5 個不同的連結，5 個專案就用完了，完整週報的連結不放
-        "reply": f"🔗 這週的 {len(repos)} 個專案\n{links}",
+        # Threads 一篇最多 5 個不同的連結，5 個專案就用完了，完整週報放第二則留言
+        "replies": [f"🔗 這週的 {len(repos)} 個專案\n{links}", f"📊 完整週報 {config.PAGES_URL}weekly/{post_id}.html"],
         "ig_link": f"🔗 GitHub\n{links}",
         "tags": WEEKLY_TAGS,
         # 圖上本來就有這些字；存下來，貼文不見時（見 restore_text）才能照原樣重組
