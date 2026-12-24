@@ -54,5 +54,6 @@
     "#Python",
     "#Cursor"
   ],
-  "image": "picks/2026-12-24.jpg"
+  "image": "picks/2026-12-24.jpg",
+  "brief": "專案：kalil0321/reverse-api-engineer\n描述：將任何網站反向工程為具備型別的 API client。支援 Claude Code、Codex、Cursor 與 OpenCode。\n介紹：將網站轉換為 APIs。透過瀏覽（或讓 agent 進行瀏覽），並針對該網站實際使用的 endpoints 取得乾淨且具備型別的 client。\n功能：\n分類：AI Agent、大型語言模型 / LLM、後端 / API　語言：Python\n星數：8594，今天新增 851\n推薦理由：將網站直接反向工程為具備型別的 API，開發效率極高。"
 }
