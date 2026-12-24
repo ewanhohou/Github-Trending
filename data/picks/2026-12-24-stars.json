@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-24-stars",
+  "day": "2026-12-24",
+  "kind": "stars",
+  "quote": "2026-12-19",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/Leonxlnx/cinetic\">Leonxlnx/cinetic</a> 破 1萬 星（12/19 介紹）"
+  ],
+  "image": "picks/2026-12-24-stars.jpg",
+  "repo": {
+    "full_name": "Leonxlnx/cinetic",
+    "url": "https://github.com/Leonxlnx/cinetic",
+    "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+    "description_zh": "由您的 coding agent 指導，從程式碼中產生的電影級發佈影片與動態設計。",
+    "language": "TypeScript",
+    "stars": 11609,
+    "stars_period": 677,
+    "forks": 274,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "多媒體",
+      "大型語言模型 / LLM"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/219127460?v=4",
+    "homepage": "",
+    "image": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif",
+    "rank": 2
+  },
+  "tags": [
+    "#AICodingAgent",
+    "#動態設計",
+    "#TypeScript",
+    "#自動化影片製作",
+    "#LLM應用"
+  ],
+  "milestone": 10000
+}

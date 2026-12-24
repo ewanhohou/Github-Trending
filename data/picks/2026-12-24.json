@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-24",
+  "full_name": "kalil0321/reverse-api-engineer",
+  "reason": "將網站直接反向工程為具備型別的 API，開發效率極高。",
+  "repo": {
+    "full_name": "kalil0321/reverse-api-engineer",
+    "url": "https://github.com/kalil0321/reverse-api-engineer",
+    "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+    "description_zh": "將任何網站反向工程為具備型別的 API client。支援 Claude Code、Codex、Cursor 與 OpenCode。",
+    "language": "Python",
+    "stars": 8594,
+    "stars_period": 851,
+    "forks": 854,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "後端 / API"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/92564081?v=4",
+    "homepage": "https://reverseapi.dev",
+    "image": "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png",
+    "rank": 17
+  },
+  "card": {
+    "hook": "別再手寫 API Client 了！",
+    "tagline": "直接把網站反向工程，變成有 Type 的 API 工具。",
+    "points": [
+      {
+        "icon": "🔍",
+        "title": "自動抓取 Endpoint",
+        "text": "透過瀏覽行為，直接抓出網站背後的 API。"
+      },
+      {
+        "icon": "🛡️",
+        "title": "內建強大型別",
+        "text": "自動生成具備 Type 的 Client，開發超直覺。"
+      },
+      {
+        "icon": "🤖",
+        "title": "完美支援 AI Agent",
+        "text": "讓 Claude Code 或 Cursor 直接調用 API。"
+      }
+    ],
+    "audience": "想快速整合第三方功能的開發者",
+    "image_prompt": "A high-tech mechanical key unlocking a glowing crystalline structure. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#ReverseEngineering",
+    "#APIClient",
+    "#LLMAgent",
+    "#Python",
+    "#Cursor"
+  ],
+  "image": "picks/2026-12-24.jpg"
+}
