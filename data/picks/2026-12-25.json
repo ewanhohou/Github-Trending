@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-25",
+  "full_name": "stablyai/orca",
+  "reason": "星數暴增且能自備 AI 工具，打造個人化機器人隊列。",
+  "repo": {
+    "full_name": "stablyai/orca",
+    "url": "https://github.com/stablyai/orca",
+    "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+    "description_zh": "Orca 讓你使用自己的訂閱（例如 Claude Code、Grok、Agy、Codex）來運行一組機器人隊列。支援桌面版、行動版與遠端執行環境（remote runtime）。",
+    "language": "TypeScript",
+    "stars": 210755,
+    "stars_period": 3035,
+    "forks": 13676,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "開發者工具",
+      "自動化 / 爬蟲"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/127256420?v=4",
+    "homepage": "https://orca.dev",
+    "image": "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
+    "rank": 6
+  },
+  "card": {
+    "hook": "GitHub Trending！一天暴增 3035 星",
+    "tagline": "用你現有的 AI 訂閱，打造個人化機器人隊列",
+    "points": [
+      {
+        "icon": "🤖",
+        "title": "自備 AI 工具",
+        "text": "支援 Claude Code、Grok 等訂閱與工具"
+      },
+      {
+        "icon": "📅",
+        "title": "自動化觸發",
+        "text": "可設定定時執行或透過 Webhook 觸發"
+      },
+      {
+        "icon": "🧠",
+        "title": "Markdown 記憶",
+        "text": "機器人記憶以純 Markdown 檔案儲存"
+      }
+    ],
+    "audience": "想打造 AI Agent 自動化流程的開發者",
+    "image_prompt": "A fleet of small mechanical ants working together on a complex circuit board. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AIAgent",
+    "#自動化工作流",
+    "#TypeScript",
+    "#開發者工具",
+    "#AI機器人"
+  ],
+  "brief": "專案：stablyai/orca\n描述：Orca 讓你使用自己的訂閱（例如 Claude Code、Grok、Agy、Codex）來運行一組機器人隊列。支援桌面版、行動版與遠端執行環境（remote runtime）。\n介紹：開源。Bring your own everything：使用你的 Claude Code 或 Codex、你的本地或遠端機器、你的工具。透過 Slack 或手機進行詢問。當它需要你時，只需切換一個分頁即可。\n功能：Bot Schedules & Triggers：在每個工作日的 9 點運行機器人，或者在 pull request 開啟、check 失敗或 webhook 觸發時運行。；Markdown 格式的 Bot Memory：機器人的靈魂與記憶是你可以閱讀並編輯的純 Markdown 檔案（SOUL.md、MEMORY.md）。；將檔案拖曳至 Agents：從 explorer 拖曳檔案，或從桌面拖曳圖片，直接放入 agent 的 prompt 中。；Jump Anywhere：一個快捷鍵即可跳轉到任何 repo 與 host 上的任何 workspace 或分頁。；Rich Previews：直接在 workspace 中開啟圖片、PDF 與 Markdown，並緊鄰產生這些內容的 agent。；Mobile Emulator：在 agent 旁邊運行 iOS Simulator 或 Android emulator，讓它能自行點擊、輸入並檢查自己的工作成果。\n分類：AI Agent、開發者工具、自動化 / 爬蟲　語言：TypeScript\n星數：210755，今天新增 3035\n今天一天暴增 3035 顆星，開頭可以點出來\n今天第一次上 GitHub Trending\n推薦理由：星數暴增且能自備 AI 工具，打造個人化機器人隊列。",
+  "image": "picks/2026-12-25.jpg"
+}

@@ -1511,37 +1511,61 @@
         "2026-10-31",
         "2026-11-01",
         "2026-11-02",
-        "2026-11-03"
+        "2026-11-03",
+        "2026-12-25"
       ],
       "summary": {
-        "intro": "T3 Code is an \"agent harness control surface\". It enables control of the agents on your machine with a best-in-class mobile app ( iOS , Android ), web app and Electron-based desktop app .",
-        "features": [],
+        "intro": "T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.",
+        "features": [
+          "Your subscriptions. T3 Code does not resell tokens. It drives the agents you are already signed in to.",
+          "Every agent in one place. Change models in the middle of a thread. Let Claude hand a task to Codex.",
+          "Desktop, web, and phone. One server, and every client shows the same threads. There are apps for iOS and Android.",
+          "Remote ready. Run agents on any machine. Connect over your local network, Tailscale, or T3 Connect .",
+          "Git built in. Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.",
+          "Fast. Performance is a feature here. We measure it, and we treat a dropped frame as a bug."
+        ],
         "categories": [
           "AI Agent",
-          "行動開發"
+          "大型語言模型 / LLM"
         ],
-        "kind": "應用程式",
-        "topics": [],
-        "image": "",
-        "image_is_og": true,
+        "kind": "",
+        "topics": [
+          "agent-orchestration",
+          "agents",
+          "ai",
+          "chatgpt",
+          "claude",
+          "claude-code",
+          "code",
+          "vibe-coding"
+        ],
+        "image": "https://raw.githubusercontent.com/pingdotgg/t3code/HEAD/assets/prod/t3-black-web-icon-192x192.png",
+        "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/pingdotgg/t3code",
         "homepage": "https://t3.codes",
         "license": "MIT",
         "created_at": "2026-02-08T23:46:22Z",
-        "open_issues": 5824,
+        "open_issues": 2667,
         "owner_avatar": "https://avatars.githubusercontent.com/u/89191727?v=4",
-        "description_zh": "",
-        "intro_zh": "T3 Code 是一個「agent harness control surface」。它能透過頂尖的行動裝置 App ( iOS , Android )、Web App 以及基於 Electron 的桌面 App 來控制您機器上的 agents。",
-        "features_zh": [],
+        "description_zh": "從任何電腦或手機控制 Claude Code、Codex 等工具的最佳方式",
+        "intro_zh": "T3 Code 在您的機器上執行 coding agents 並為它們提供一個快速的介面。在辦公桌前啟動一個 thread，然後從手機批准下一步。",
+        "features_zh": [
+          "使用您的訂閱。T3 Code 不轉售 tokens。它驅動您已經登入的 agents。",
+          "所有 agents 都在同一個地方。在 thread 中間切換 models。讓 Claude 將任務交給 Codex。",
+          "Desktop、web 與手機。一個 server，且每個 client 都顯示相同的 threads。提供 iOS 與 Android 的 apps。",
+          "支援遠端。在任何機器上執行 agents。透過您的 local network、Tailscale 或 T3 Connect 連線。",
+          "內建 Git。每個 thread 都可以運作在自己的 worktree 中。檢視 diff，然後透過一個按鈕進行 commit、push 並開啟 pull request。",
+          "快速。效能在這裡是一項功能。我們會進行量測，並將掉幀（dropped frame）視為 bug。"
+        ],
         "translated": true,
         "translation_version": 2,
-        "description_src": ""
+        "description_src": "The best way to control Claude Code, Codex and more from any computer or phone"
       },
-      "summary_date": "2026-11-08",
+      "summary_date": "2026-12-25",
       "last": {
-        "description": "",
+        "description": "The best way to control Claude Code, Codex and more from any computer or phone",
         "language": "TypeScript",
-        "stars": 51526,
+        "stars": 110995,
         "url": "https://github.com/pingdotgg/t3code"
       }
     },
@@ -1552,7 +1576,8 @@
         "2026-11-08",
         "2026-11-09",
         "2026-11-10",
-        "2026-11-11"
+        "2026-11-11",
+        "2026-12-25"
       ],
       "summary": {
         "intro": "Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how to complete specific tasks in a repeatable way, whether that's creating documents with your company's brand guidelines, analyzing data using your organization's s…",
@@ -1574,12 +1599,12 @@
         "homepage": "",
         "license": "",
         "created_at": "2025-09-22T15:53:31Z",
-        "open_issues": 1543,
+        "open_issues": 1673,
         "owner_avatar": "https://avatars.githubusercontent.com/u/76263028?v=4",
         "description_zh": "Agent Skills 的公開 repository",
-        "intro_zh": "Skills 是由指令、腳本與資源組成的資料夾，Claude 會動態載入這些內容，以提升在特定任務上的效能。Skills 會教導 Claude 如何以可重複的方式完成特定任務，無論是根據公司的品牌規範建立文件，或是使用組織的...進行數據分析",
+        "intro_zh": "Skills 是由指令、腳本與資源組成的資料夾，Claude 會動態載入這些內容，以提升在特定任務上的效能。Skills 能教導 Claude 以可重複的方式完成特定任務，無論是根據公司的品牌規範建立文件，或是使用組織的...進行數據分析",
         "features_zh": [
-          "./skills : 包含創意與設計、開發與技術、企業與溝通，以及文件 Skills 的範例",
+          "./skills : 包含 Creative & Design、Development & Technical、Enterprise & Communication 以及 Document Skills 的 Skill 範例",
           "./spec : Agent Skills 規範",
           "./template : Skill 範本"
         ],
@@ -1587,11 +1612,11 @@
         "translation_version": 2,
         "description_src": "Public repository for Agent Skills"
       },
-      "summary_date": "2026-11-15",
+      "summary_date": "2026-12-25",
       "last": {
         "description": "Public repository for Agent Skills",
         "language": "Python",
-        "stars": 194743,
+        "stars": 211878,
         "url": "https://github.com/anthropics/skills"
       }
     },
@@ -3320,17 +3345,18 @@
     "Thysrael/Horizon": {
       "first_seen": "2026-11-05",
       "dates": [
-        "2026-11-05"
+        "2026-11-05",
+        "2026-12-25"
       ],
       "summary": {
-        "intro": "Good reads are scattered across feeds, forums, and timelines. Your attention isn't unlimited. Horizon collects, filters, and deduplicates them, then brings the worthwhile ones to you with context and community discussion.",
+        "intro": "Good reads are scattered across feeds, forums, and timelines, while your attention is finite. Horizon collects, filters, and deduplicates them, then brings the worthwhile ones to you with context and community discussion.",
         "features": [
-          "📡 Bring Your Sources Together — Follow RSS, Hacker News, Reddit, Telegram, X, GitHub, financial news, and more.",
-          "🎯 Decide What's Worth Reading — Define scoring rubrics with profiles, set individual thresholds, and merge repeated stories within each prof…",
-          "🧩 Give Every Read the Right Treatment — Choose summaries, context, solutions, or takeaways with Markdown prompts and JSON block definitions.",
-          "💬 Go Beyond the Headline — Add web-researched background and community discussion where they help explain the story.",
-          "⚖️ Make Room for All Your Interests — Cap the briefing's length and each category's share so one busy topic doesn't crowd out the rest.",
-          "📬 Read Where You Already Are — Generate English and Chinese briefings as Markdown, publish to Pages, or deliver by email and webhook."
+          "📡 Bring Your Sources Together — Follow RSS, Hacker News, Reddit, Telegram, X, GitHub, financial news, and more in one place.",
+          "🎯 Decide What's Worth Reading — Define custom 0–10 rubrics with profiles, set individual score cutoffs, and merge repeated coverage per prof…",
+          "🧩 Give Every Read the Right Treatment — Customize summaries, background, solutions, or takeaways with plain Markdown prompts and JSON block…",
+          "💬 Go Beyond the Headline — Pull in past-briefing context ( history_search ), web background, and community discussion where they add clarity…",
+          "⚖️ Make Room for All Your Interests — Cap total digest length and per-category or per-profile quotas so one noisy topic doesn't crowd out th…",
+          "📬 Read Where You Already Are — Generate multilingual Markdown briefings, publish to GitHub Pages, or push to email, WeChat, and webhooks."
         ],
         "categories": [
           "AI Agent",
@@ -3345,8 +3371,8 @@
           "mcp",
           "news",
           "openclaw",
-          "python",
-          "webhook"
+          "personal-assistant",
+          "python"
         ],
         "image": "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/overview_en.png",
         "image_is_og": false,
@@ -3354,27 +3380,27 @@
         "homepage": "https://www.horizon1123.top",
         "license": "MIT",
         "created_at": "2026-02-20T08:22:45Z",
-        "open_issues": 26,
+        "open_issues": 10,
         "owner_avatar": "https://avatars.githubusercontent.com/u/72613958?v=4",
         "description_zh": "📡 您專屬的 AI 動態新聞雷達。每日生成英文與中文簡報。 | 用 AI 建構您專屬的新聞雷達",
-        "intro_zh": "優質的閱讀內容散落在各種動態、論壇與時間軸中，而您的注意力是有限的。Horizon 負責收集、過濾並去重，接著將有價值的內容連同背景資訊與社群討論一起呈現給您。",
+        "intro_zh": "優質的閱讀內容散落在各種動態、論壇與時間軸中，而您的注意力卻是有限的。Horizon 負責收集、過濾並去重，接著將值得閱讀的內容連同背景資訊與社群討論一起呈現在您面前。",
         "features_zh": [
-          "📡 整合您的資訊來源 — 追蹤 RSS、Hacker News、Reddit、Telegram、X、GitHub、財經新聞等。",
-          "🎯 決定哪些值得閱讀 — 透過 Profile 定義評分準則、設定個人門檻，並在每個 Profile 中合併重複的故事...",
-          "🧩 為每篇閱讀內容提供正確的處理方式 — 使用 Markdown prompts 與 JSON block definitions 來選擇摘要、背景資訊、解決方案或重點筆記。",
-          "💬 超越標題本身 — 加入透過網路搜尋的背景資訊與社群討論，幫助解釋新聞內容。",
-          "⚖️ 為您的所有興趣留出空間 — 限制簡報長度與每個類別的佔比，以免某個熱門話題擠壓了其他內容。",
-          "📬 在您習慣的地方閱讀 — 將英文與中文簡報生成為 Markdown、發佈至 Pages，或透過 email 與 webhook 傳送。"
+          "📡 整合您的資訊來源 — 在同一個地方追蹤 RSS、Hacker News、Reddit、Telegram、X、GitHub、財經新聞等更多來源。",
+          "🎯 決定哪些內容值得閱讀 — 透過 Profile 定義自定義的 0–10 分評分標準，設定個別的分數門檻，並根據每個 Profile 合併重複的報導……",
+          "🧩 為每篇閱讀內容提供正確的處理方式 — 使用簡單的 Markdown prompts 與 JSON block 自定義摘要、背景、解決方案或重點摘錄……",
+          "💬 不止於標題 — 在有助於釐清內容時，拉取過去簡報的背景資訊 ( history_search )、網路背景資訊以及社群討論……",
+          "⚖️ 為您所有的興趣留出空間 — 設定總摘要長度上限，以及每個類別或每個 Profile 的配額，以免單一嘈雜的主題擠壓掉其他內容……",
+          "📬 在您習慣的地方閱讀 — 生成多語言 Markdown 簡報，發佈至 GitHub Pages，或推送到 Email、WeChat 與 webhooks。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达"
       },
-      "summary_date": "2026-11-05",
+      "summary_date": "2026-12-25",
       "last": {
         "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
         "language": "Python",
-        "stars": 12714,
+        "stars": 16922,
         "url": "https://github.com/Thysrael/Horizon"
       }
     },
@@ -3472,7 +3498,8 @@
         "2026-11-06",
         "2026-11-07",
         "2026-11-08",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-25"
       ],
       "summary": {
         "intro": "This repository contains Agent Skills for Google products and technologies, including Google Cloud .",
@@ -3505,7 +3532,7 @@
       "last": {
         "description": "Agent Skills for Google products and technologies",
         "language": "Python",
-        "stars": 26720,
+        "stars": 27442,
         "url": "https://github.com/google/skills"
       }
     },
@@ -5519,7 +5546,8 @@
         "2026-11-17",
         "2026-11-18",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "summary": {
         "intro": "Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects.",
@@ -5565,7 +5593,7 @@
       "last": {
         "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
         "language": "Go",
-        "stars": 60356,
+        "stars": 60841,
         "url": "https://github.com/alibaba/open-code-review"
       }
     },
@@ -8705,7 +8733,9 @@
     },
     "stablyai/orca": {
       "first_seen": "2026-12-06",
-      "dates": [],
+      "dates": [
+        "2026-12-25"
+      ],
       "summary": {
         "intro": "Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Slack or your phone. When it needs you, it's one tab away.",
         "features": [
@@ -8723,14 +8753,14 @@
         ],
         "kind": "應用程式",
         "topics": [
+          "ade",
           "agent-ide",
           "ai-agents",
           "automation",
           "bot",
           "claude-code",
           "codex",
-          "ghostty",
-          "grok-bot"
+          "ghostty"
         ],
         "image": "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
         "image_is_og": false,
@@ -8738,27 +8768,27 @@
         "homepage": "https://orca.dev",
         "license": "MIT",
         "created_at": "2026-03-17T03:28:57Z",
-        "open_issues": 12502,
+        "open_issues": 14420,
         "owner_avatar": "https://avatars.githubusercontent.com/u/127256420?v=4",
-        "description_zh": "Orca 讓你使用自己的訂閱（例如 Claude Code、Grok、Agy、Codex）來運行一組機器人。支援桌面版、行動版與遠端執行環境（remote runtime）。",
-        "intro_zh": "開源。Bring your own everything：使用你的 Claude Code 或 Codex、你的本地或遠端機器、你的工具。可以透過 Slack 或手機進行詢問。當它需要你時，只需切換一個分頁即可。",
+        "description_zh": "Orca 讓你使用自己的訂閱（例如 Claude Code、Grok、Agy、Codex）來運行一組機器人隊列。支援桌面版、行動版與遠端執行環境（remote runtime）。",
+        "intro_zh": "開源。Bring your own everything：使用你的 Claude Code 或 Codex、你的本地或遠端機器、你的工具。透過 Slack 或手機進行詢問。當它需要你時，只需切換一個分頁即可。",
         "features_zh": [
-          "Bot Schedules & Triggers：在每個工作日的 9 點執行機器人，或者在 pull request 開啟、check 失敗或 webhook 觸發時執行。",
-          "Markdown 格式的 Bot Memory：機器人的靈魂與記憶是你可以讀取並編輯的純 Markdown 檔案（SOUL.md、MEMORY.md）。",
+          "Bot Schedules & Triggers：在每個工作日的 9 點運行機器人，或者在 pull request 開啟、check 失敗或 webhook 觸發時運行。",
+          "Markdown 格式的 Bot Memory：機器人的靈魂與記憶是你可以閱讀並編輯的純 Markdown 檔案（SOUL.md、MEMORY.md）。",
           "將檔案拖曳至 Agents：從 explorer 拖曳檔案，或從桌面拖曳圖片，直接放入 agent 的 prompt 中。",
-          "Jump Anywhere：一個快捷鍵即可跳轉到任何 repo 與 host 中的任何 workspace 或分頁。",
+          "Jump Anywhere：一個快捷鍵即可跳轉到任何 repo 與 host 上的任何 workspace 或分頁。",
           "Rich Previews：直接在 workspace 中開啟圖片、PDF 與 Markdown，並緊鄰產生這些內容的 agent。",
-          "Mobile Emulator：在 agent 旁邊執行 iOS Simulator 或 Android emulator，讓它能自行點擊、輸入並檢查自己的工作成果。"
+          "Mobile Emulator：在 agent 旁邊運行 iOS Simulator 或 Android emulator，讓它能自行點擊、輸入並檢查自己的工作成果。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
       },
-      "summary_date": "2026-12-13",
+      "summary_date": "2026-12-25",
       "last": {
         "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
         "language": "TypeScript",
-        "stars": 177761,
+        "stars": 210755,
         "url": "https://github.com/stablyai/orca"
       }
     },
@@ -11929,7 +11959,8 @@
         "2026-12-20",
         "2026-12-21",
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-25"
       ],
       "summary": {
         "intro": "The local-first, open-source AI notepad for meetings.",
@@ -11983,7 +12014,7 @@
       "last": {
         "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
         "language": "Rust",
-        "stars": 13260,
+        "stars": 14167,
         "url": "https://github.com/fastrepl/anarlog"
       }
     },
@@ -12999,7 +13030,8 @@
       "first_seen": "2026-12-23",
       "dates": [
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "summary": {
         "intro": "NOCA is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes.",
@@ -13040,7 +13072,7 @@
       "last": {
         "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
         "language": "Python",
-        "stars": 11154,
+        "stars": 12294,
         "url": "https://github.com/NVIDIA/NOCA"
       }
     },
@@ -13048,7 +13080,8 @@
       "first_seen": "2026-12-23",
       "dates": [
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "summary": {
         "intro": "Turn websites into APIs. Browse (or let an agent browse), and get a clean, typed client for the endpoints the site actually uses.",
@@ -13079,7 +13112,7 @@
       "last": {
         "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
         "language": "Python",
-        "stars": 8594,
+        "stars": 9980,
         "url": "https://github.com/kalil0321/reverse-api-engineer"
       }
     },
@@ -13132,7 +13165,8 @@
       "first_seen": "2026-12-23",
       "dates": [
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "summary": {
         "intro": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks.",
@@ -13186,7 +13220,7 @@
       "last": {
         "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
         "language": "Python",
-        "stars": 168520,
+        "stars": 170007,
         "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
       }
     },
@@ -13194,7 +13228,8 @@
       "first_seen": "2026-12-23",
       "dates": [
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "summary": {
         "intro": "Pi is a minimal, extensible agent harness that you can make your own.",
@@ -13225,7 +13260,7 @@
       "last": {
         "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
         "language": "TypeScript",
-        "stars": 128963,
+        "stars": 129392,
         "url": "https://github.com/earendil-works/pi"
       }
     },
@@ -13336,7 +13371,8 @@
     "hacksider/Deep-Live-Cam": {
       "first_seen": "2026-12-23",
       "dates": [
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-25"
       ],
       "summary": {
         "intro": "Real-time face swap and video deepfake with a single click and only a single image.",
@@ -13384,7 +13420,7 @@
       "last": {
         "description": "real time face swap and one-click video deepfake with only a single image",
         "language": "Python",
-        "stars": 100638,
+        "stars": 101890,
         "url": "https://github.com/hacksider/Deep-Live-Cam"
       }
     },
@@ -14023,6 +14059,289 @@
         "language": "Go",
         "stars": 40308,
         "url": "https://github.com/evanw/esbuild"
+      }
+    },
+    "google-gemini/demolab": {
+      "first_seen": "2026-12-25",
+      "dates": [
+        "2026-12-25"
+      ],
+      "summary": {
+        "intro": "A library of creative, frontend, and experimental agent skills from the Gemini team.",
+        "features": [
+          "deep-research : Orchestrates parallel subagents to investigate complex topics, verify primary sources, and synthesize cited reports.",
+          "gemini-frontend-design : Every model has its own unique design quirks; this skill has been drafted to get the best out of Gemini 4 models fo…",
+          "nano-banana-parallax : Built for Gemini Nano Banana 3, the first Nano Banana model with native image transparency.",
+          "research-visuals : Companion skill to deep-research pairing standalone HTML/SVG renders with Gemini Nano Banana 3 (including native transpar…"
+        ],
+        "categories": [
+          "大型語言模型 / LLM"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/google-gemini/demolab",
+        "homepage": "",
+        "license": "Apache-2.0",
+        "created_at": "2026-10-20T10:05:59Z",
+        "open_issues": 7,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/161781182?v=4",
+        "description_zh": "用於建立與重現 Gemini 模型 demo 的技能、提示詞（prompts）與腳本",
+        "intro_zh": "由 Gemini 團隊提供的創意、前端與實驗性 agent 技能庫。",
+        "features_zh": [
+          "deep-research：協調並行子代理（subagents）來調查複雜主題、驗證原始資料來源，並綜合引用報告。",
+          "gemini-frontend-design：每個模型都有其獨特的設計特性；此技能旨在發揮 Gemini 4 模型的最大潛力……",
+          "nano-banana-parallax：專為 Gemini Nano Banana 3 打造，這是第一個具備原生影像透明度功能的 Nano Banana 模型。",
+          "research-visuals：deep-research 的配套技能，將獨立的 HTML/SVG 渲染效果與 Gemini Nano Banana 3（包含原生透明度……）進行配對。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Skills, prompts, and scripts used to build and reproduce Gemini model demos"
+      },
+      "summary_date": "2026-12-25",
+      "last": {
+        "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+        "language": "JavaScript",
+        "stars": 9379,
+        "url": "https://github.com/google-gemini/demolab"
+      }
+    },
+    "f/prompts.chat": {
+      "first_seen": "2026-12-25",
+      "dates": [
+        "2026-12-25"
+      ],
+      "summary": {
+        "intro": "The world's largest open-source prompt library for AI Works with ChatGPT, Claude, Gemini, Llama, Mistral, and more",
+        "features": [
+          "Bots — Share and discover bots (OpenClaw, Hermes Agent, Grok Bot, and more).",
+          "Bot Teams — Groups of bots that hand work off to each other, shown as an interactive graph.",
+          "Profiles — User profiles have Bots and Teams tabs with counts.",
+          "Moderation — Bots and teams can be unlisted to hide them from public listings."
+        ],
+        "categories": [
+          "大型語言模型 / LLM",
+          "學習資源 / 清單",
+          "機器學習 / 深度學習"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "ai",
+          "artificial-intelligence",
+          "awesome-list",
+          "chatgpt",
+          "chatgpt-prompts",
+          "claude",
+          "gemini",
+          "gpt"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/f/prompts.chat",
+        "homepage": "https://prompts.chat",
+        "license": "NOASSERTION",
+        "created_at": "2022-12-05T13:54:13Z",
+        "open_issues": 123,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/196477?v=4",
+        "description_zh": "前身為 Awesome ChatGPT Prompts。分享、探索並收集來自社群的 prompts。免費且開源 —— 可為您的組織進行自我託管，並享有完全的隱私。",
+        "intro_zh": "全球最大的 AI 開源 prompt 函式庫，支援 ChatGPT、Claude、Gemini、Llama、Mistral 等。",
+        "features_zh": [
+          "Bots — 分享與探索 bots（OpenClaw、Hermes Agent、Grok Bot 等）。",
+          "Bot Teams — 機器人團隊，由一群 bots 組成並互相交接工作，以互動式圖表呈現。",
+          "Profiles — 使用者個人檔案包含帶有計數的 Bots 與 Teams 分頁。",
+          "Moderation — Bots 與 teams 可以設為不公開，以從公開列表中隱藏。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy."
+      },
+      "summary_date": "2026-12-25",
+      "last": {
+        "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+        "language": "MDX",
+        "stars": 181108,
+        "url": "https://github.com/f/prompts.chat"
+      }
+    },
+    "BerriAI/litellm": {
+      "first_seen": "2026-12-25",
+      "dates": [
+        "2026-12-25"
+      ],
+      "summary": {
+        "intro": "Open Source AI Gateway for 100+ LLMs. Self-hosted. Enterprise-ready. Call any LLM in OpenAI format.",
+        "features": [
+          "Unified API — one interface for 100+ LLMs, no provider-specific SDK juggling",
+          "Drop-in OpenAI compatibility — swap providers without rewriting your code",
+          "Production-ready gateway — virtual keys, spend tracking, guardrails, load balancing, and an admin dashboard out of the box",
+          "8ms P95 latency at 1k RPS ( benchmarks )"
+        ],
+        "categories": [
+          "大型語言模型 / LLM",
+          "AI Agent",
+          "DevOps / 雲端"
+        ],
+        "kind": "函式庫 / SDK",
+        "topics": [
+          "ai-gateway",
+          "anthropic",
+          "azure-openai",
+          "bedrock",
+          "gateway",
+          "langchain",
+          "litellm",
+          "llm"
+        ],
+        "image": "https://camo.githubusercontent.com/efc77cebadcc944ec6b8c6fa4708baf351d117128a7e38cc0c647116bb68fb06/68747470733a2f2f677374617469632e636f6d2f636c6f75647373682f696d616765732f6f70656e2d62746e2e706e67",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/BerriAI/litellm",
+        "homepage": "https://docs.litellm.ai/docs/",
+        "license": "NOASSERTION",
+        "created_at": "2023-07-27T00:09:52Z",
+        "open_issues": 6435,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/121462774?v=4",
+        "description_zh": "最快、最輕量化的 AI Gateway。以 Rust 為核心並提供 Python SDK。支援以 OpenAI（或原生）格式呼叫 100+ 個 LLM API，並具備成本追蹤、guardrails、負載平衡與日誌記錄功能 [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "intro_zh": "開源 AI Gateway，支援 100+ 個 LLM。可自行託管（Self-hosted）。具備企業級規格。以 OpenAI 格式呼叫任何 LLM。",
+        "features_zh": [
+          "統一 API — 為 100+ 個 LLM 提供單一介面，無需在各個供應商特定的 SDK 之間切換",
+          "無縫相容 OpenAI — 無需重寫程式碼即可更換供應商",
+          "產品級 Gateway — 開箱即用虛擬金鑰（virtual keys）、支出追蹤、guardrails、負載平衡與管理後台",
+          "在 1k RPS 下 P95 延遲僅 8ms ( benchmarks )"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]"
+      },
+      "summary_date": "2026-12-25",
+      "last": {
+        "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "language": "Python",
+        "stars": 65772,
+        "url": "https://github.com/BerriAI/litellm"
+      }
+    },
+    "anthropics/sandbox-runtime": {
+      "first_seen": "2026-12-25",
+      "dates": [
+        "2026-12-25"
+      ],
+      "summary": {
+        "intro": "srt uses native OS sandboxing primitives ( sandbox-exec on macOS, bubblewrap on Linux) and proxy-based network filtering. It can be used to sandbox the behaviour of agents, local MCP servers, bash commands and arbitrary processes.",
+        "features": [],
+        "categories": [
+          "系統 / 底層",
+          "DevOps / 雲端"
+        ],
+        "kind": "",
+        "topics": [],
+        "image": "https://github.com/user-attachments/assets/76c838a9-19ef-4d0b-90bb-cbe1917b3551",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/anthropics/sandbox-runtime",
+        "homepage": "",
+        "license": "Apache-2.0",
+        "created_at": "2025-10-20T02:52:10Z",
+        "open_issues": 428,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/76263028?v=4",
+        "description_zh": "一款輕量級的沙盒工具，用於在作業系統層級對任意程序強制執行檔案系統與網路限制，且不需要容器。",
+        "intro_zh": "srt 使用原生作業系統沙盒原語（macOS 上的 sandbox-exec，Linux 上的 bubblewrap）以及基於代理（proxy-based）的網路過濾。它可用於對 agent、本地 MCP servers、bash 指令以及任意程序的行為進行沙盒化。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container."
+      },
+      "summary_date": "2026-12-25",
+      "last": {
+        "description": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container.",
+        "language": "TypeScript",
+        "stars": 8358,
+        "url": "https://github.com/anthropics/sandbox-runtime"
+      }
+    },
+    "pydantic/monty": {
+      "first_seen": "2026-12-25",
+      "dates": [
+        "2026-12-25"
+      ],
+      "summary": {
+        "intro": "Monty avoids the latency, complexity and cost of a container based sandbox for running LLM generated code. It comes in two forms: OSS Monty , the MIT licensed Python 3.15 sandbox you install as a package, and Agent Sandboxes , the same sandbox hosted in Pydantic Logfire.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "DevOps / 雲端"
+        ],
+        "kind": "函式庫 / SDK",
+        "topics": [
+          "python",
+          "rust",
+          "sandbox",
+          "sandboxing"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/pydantic/monty",
+        "homepage": "https://pydantic.dev/docs/monty/",
+        "license": "MIT",
+        "created_at": "2023-05-28T11:13:38Z",
+        "open_issues": 319,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/110818415?v=4",
+        "description_zh": "一個以 Rust 編寫的安全性 Python sandbox，專為 AI 撰寫的程式碼設計。",
+        "intro_zh": "Monty 避免了執行 LLM 生成程式碼時，使用 container-based sandbox 所帶來的延遲、複雜性與成本。它有兩種形式：OSS Monty，是以 MIT 授權的 Python 3.15 sandbox，可作為 package 安裝；以及 Agent Sandboxes，是在 Pydantic Logfire 上託管的相同 sandbox。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "A secure Python sandbox, written in Rust, for code written by AI."
+      },
+      "summary_date": "2026-12-25",
+      "last": {
+        "description": "A secure Python sandbox, written in Rust, for code written by AI.",
+        "language": "Rust",
+        "stars": 9857,
+        "url": "https://github.com/pydantic/monty"
+      }
+    },
+    "x119/OpenIHU": {
+      "first_seen": "2026-12-25",
+      "dates": [
+        "2026-12-25"
+      ],
+      "summary": {
+        "intro": "Take control of your Volvo. An open, non-commercial development community building new apps for Sensus, the infotainment system in SPA and CMA platform cars.",
+        "features": [
+          "No Volvo files are distributed here. Anything that needs Volvo software works on files from your own car.",
+          "Use at your own risk. Modifying your car's infotainment system can leave it in a state that needs a dealer to recover.",
+          "OpenIHU is non-commercial. We don't sell anything, and nobody is authorised to sell anything on our behalf.",
+          "OpenIHU is a community project and is not affiliated with or endorsed by Volvo Cars."
+        ],
+        "categories": [],
+        "kind": "應用程式",
+        "topics": [],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/x119/OpenIHU",
+        "homepage": "",
+        "license": "",
+        "created_at": "2025-01-22T14:09:51Z",
+        "open_issues": 9,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/102171370?v=4",
+        "description_zh": "掌控您的 Volvo。",
+        "intro_zh": "掌控您的 Volvo。一個非營利性的開發社群，致力於為 SPA 與 CMA 平台車款的 Sensus 車載資訊娛樂系統開發新應用程式。",
+        "features_zh": [
+          "此處不分發任何 Volvo 檔案。任何需要 Volvo 軟體的操作，皆是針對您車輛本身的檔案進行運作。",
+          "風險自負。修改車輛的資訊娛樂系統可能會導致系統異常，屆時可能需要經銷商才能修復。",
+          "OpenIHU 為非營利性質。我們不販售任何產品，也沒有任何人獲得授權代表我們進行銷售。",
+          "OpenIHU 是一個社群專案，與 Volvo Cars 無關，亦未獲得 Volvo Cars 的認可。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Take control of your Volvo."
+      },
+      "summary_date": "2026-12-25",
+      "last": {
+        "description": "Take control of your Volvo.",
+        "language": "Python",
+        "stars": 226,
+        "url": "https://github.com/x119/OpenIHU"
       }
     }
   }

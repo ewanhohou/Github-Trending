@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-25-stars",
+  "day": "2026-12-25",
+  "kind": "stars",
+  "quote": "2026-12-07",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/RinDig/icm-architect\">RinDig/icm-architect</a> 破 1萬 星（12/7 介紹）"
+  ],
+  "image": "picks/2026-12-25-stars.jpg",
+  "repo": {
+    "full_name": "RinDig/icm-architect",
+    "url": "https://github.com/RinDig/icm-architect",
+    "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+    "description_zh": "Agent skill：將任何流程、想法或問題設計成一個 ICM workspace（以資料夾結構作為 agent 架構），或是將現有的資料夾重新建構為其中之一",
+    "language": "Python",
+    "stars": 15339,
+    "stars_period": 2723,
+    "forks": 635,
+    "license": "MIT",
+    "categories": [
+      "AI Agent"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/173111614?v=4",
+    "homepage": "",
+    "image": "",
+    "rank": 8
+  },
+  "tags": [
+    "#AIAgent",
+    "#Python",
+    "#WorkflowDesign",
+    "#ICMworkspace",
+    "#架構設計"
+  ],
+  "milestone": 10000
+}
