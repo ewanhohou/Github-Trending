@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-26-model",
+  "day": "2026-12-26",
+  "kind": "model",
+  "model_id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "repo": {
+    "full_name": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "categories": [
+      "大型語言模型 / LLM"
+    ]
+  },
+  "card": {
+    "hook": "NVIDIA 出手！最強 Agentic Coding 模型",
+    "tagline": "30B MoE 架構，專為軟體工程與終端機操作優化的 AI 模型",
+    "points": [
+      {
+        "icon": "💻",
+        "title": "超強程式能力",
+        "text": "針對 SWE、Terminal 與網路安全大規模訓練"
+      },
+      {
+        "icon": "⚡",
+        "title": "高效 MoE 架構",
+        "text": "總參量 32B，每次僅啟動 3B 參數"
+      },
+      {
+        "icon": "🧠",
+        "title": "超長上下文",
+        "text": "支援高達 1,048,576 tokens 的 Context Limit"
+      }
+    ],
+    "audience": "開發者與需要 AI Agent 的工程師",
+    "image_prompt": "A high-tech glowing neural network composed of interconnected silver liquid droplets. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "title": "🤗 本週 AI 模型",
+  "summary": [
+    "<a href=\"https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B\">nvidia/Nemotron-Labs-Cascade-3-30B-A3B</a>｜文字生成／聊天"
+  ],
+  "image": "picks/2026-12-26-model.jpg",
+  "reply": "🔗 模型頁面 https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "ig_link": "🔗 Hugging Face huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "tags": [
+    "#NVIDIA",
+    "#MoE模型",
+    "#AgenticCoding",
+    "#AI開發助手",
+    "#文字生成"
+  ],
+  "brief": "這次介紹的是 Hugging Face 上這週最熱門的開源 AI 模型（不是 GitHub 專案），可以下載到自己的電腦或伺服器上跑。\n模型：nvidia/Nemotron-Labs-Cascade-3-30B-A3B\n作者：NVIDIA\n用途：文字生成／聊天\n參數量：32B\n授權：other\n讚數：1092，最近 30 天下載 18818 次\n建立日期：2026-12-18\n模型說明（英文，節錄）：# Nemotron-Labs Cascade-3-30B-A3B Blog · Introduction · Benchmark Results · Quick Start ## Introduction We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier [Nemotron-Cascade](https://huggingface.co/collections/nvidia/nemotron-cascade) and [Cascade-2](https://huggingface.co/collections/nvidia/nemotron-cascade-2) work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD). It is post-trained from [NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16), the same base model as Nemotron-Cascade 2, and is released under the [OpenMDW License Agreement, version 1.1](https://openmdw.ai/license/1-1/). ## Benchmark Results A dash indicates that a score is unavailable or omitted from their official report. Benchmark Qwen3.6 35B-A3B Qwen3.8 27B Muse Glimmer-30B Inkling2 Mini 26B-A5B (loop) Qwen4 35B-A3B Nemotron-Labs-Cascade-3-30B-A3B Agentic Coding SWE Verified 73.4 — 76.0 79.2 — 75.7 SWE Multilingual 67.2 — 66.9 73.7 — 73.1 SWE Pro V1 49.5 61.7 51.2 — — 59.4 SWE Pro V2 — — — — — 95.3 SWE Pro V2 (Hard) — — — 77.9 — 79.2 DeepSWE v1.1 — 42.2 — 48.2 61.8 55.4 FrontierCode-AA 2.0 — 14.9 — 15.1 16.1 15.7 Terminal Bench 2.1 44.9 73.0 51.7 71.6 85.7 85.3 Terminal Bench 4.0 0 3.3 — 5.6 19.9 19.1 Terminal Bench 4.1 0 — — — 21.2 18.5 NL2Repo 29.4 42.3 — — 51.7 55.6 CyberGym 38.5 73.6 — — — 74.5 General Agent BrowseComp 66.0 70.5 — — — 70.5 Tau3 67.2 75.5 — — — 72.9 STEM &amp; Reasoning AIME26 92.7 — 94.7 — — 93.8 LiveCodeBench v6 80.4 90.3 — — — 84.2 GPQA-Diamond 86.0 89.2 83.5 — — 84.8 HLE (no tool) 21.4 30.0 22.0 — — 15.4 ### Evaluation Setup - For agentic coding, Cascade 3 supports mini-swe-agent, Claude Code, OpenCode, and OpenHands. - For SWE evaluations, Cascade 3 uses mini-swe-agent 2.1.0 with `temperature = 1.0` and `top_p = 0.95`. - For terminal evaluations, Cascade 3 uses mini-swe-agent 2.4.6 and Claude Code 2.1.332 with `temperature = 1.0` and `top_p = 0.95`. ## Model Architecture | Property | Value | | :--- | :--- | | Architecture | `NemotronHForCausalLM` (`nemotron_h`) | | Total parameters | 31,577,937,344 (approximately 30B; checkpoint index metadata) | | Activated parameters | Approximately 3B (model designation) | | Layers | 52: 23 Mamba, 23 MoE, 6 attention | | Hidden size | 2,688 | | Routed experts | 128; 6 selected per token | | Shared experts | 1 | | Attention heads / KV heads | 32 / 2 | | Vocabulary size | 131,072 | | Model configuration context limit | 1,048,576 tokens | ## Quick Start Load [nvidia/Nemotron-Labs-Cascade-3-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) directly from the Hugging Face Hub. ### Chat Template The template uses ChatML message boundaries (` ` and ` `). The generation prompt ends with ` ` in thinking mode and ` ` in instruct mode. Reasoning and the final answer are separated by ` `. For multi-turn conversations, the template retains prior reasoning by default. Pass `truncate_history_thinking=True` to remove reasoning from assistant turns before the most recent user message while retaining their final responses. Assistant reasoning can be supplied i…"
+}

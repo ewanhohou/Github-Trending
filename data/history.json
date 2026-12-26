@@ -1512,7 +1512,8 @@
         "2026-11-01",
         "2026-11-02",
         "2026-11-03",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.",
@@ -1565,7 +1566,7 @@
       "last": {
         "description": "The best way to control Claude Code, Codex and more from any computer or phone",
         "language": "TypeScript",
-        "stars": 110995,
+        "stars": 112251,
         "url": "https://github.com/pingdotgg/t3code"
       }
     },
@@ -3346,7 +3347,8 @@
       "first_seen": "2026-11-05",
       "dates": [
         "2026-11-05",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "Good reads are scattered across feeds, forums, and timelines, while your attention is finite. Horizon collects, filters, and deduplicates them, then brings the worthwhile ones to you with context and community discussion.",
@@ -3400,7 +3402,7 @@
       "last": {
         "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
         "language": "Python",
-        "stars": 16922,
+        "stars": 18043,
         "url": "https://github.com/Thysrael/Horizon"
       }
     },
@@ -5547,7 +5549,8 @@
         "2026-11-18",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects.",
@@ -5593,7 +5596,7 @@
       "last": {
         "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
         "language": "Go",
-        "stars": 60841,
+        "stars": 61268,
         "url": "https://github.com/alibaba/open-code-review"
       }
     },
@@ -8111,7 +8114,8 @@
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, Angular, SwiftUI, and Jetpack Compose, and @openuidev/channels renders the same output as native, interactive messages in Sla…",
@@ -8143,13 +8147,13 @@
         "homepage": "https://www.openui.com",
         "license": "MIT",
         "created_at": "2024-12-02T10:40:06Z",
-        "open_issues": 256,
+        "open_issues": 307,
         "owner_avatar": "https://avatars.githubusercontent.com/u/155424887?v=4",
         "description_zh": "Generative UI 的開放標準",
-        "intro_zh": "OpenUI 是一個全端、與框架無關（framework-agnostic）的 Generative UI 框架，圍繞著一種精簡且以串流優先（streaming-first）的語言所構建。其與框架無關的核心為 React、Vue、Svelte、Angular、SwiftUI 與 Jetpack Compose 的第一方執行階段（runtimes）提供動力，而 @openuidev/channels 則能渲染出與 Slack 中原生互動式訊息相同的輸出...",
+        "intro_zh": "OpenUI 是一個全端、框架無關（framework-agnostic）的 Generative UI 框架，圍繞著一種精簡、串流優先（streaming-first）的語言所建構。其框架無關的核心為 React、Vue、Svelte、Angular、SwiftUI 與 Jetpack Compose 的第一方執行階段（runtimes）提供動力，而 @openuidev/channels 則能渲染出與 Slack 中原生互動式訊息相同的輸出...",
         "features_zh": [
           "串流輸出 - 隨著 token 到達，增量地發送 UI。",
-          "Token 效率 - 比起等效的 JSON，可減少高達 67% 的 token（參閱 benchmarks ）。",
+          "Token 效率 - 比起同等的 JSON，可減少高達 67% 的 token（參閱 benchmarks ）。",
           "受控渲染 - 將輸出限制在您定義並註冊的組件中。",
           "型別化的組件合約 - 使用 Zod schemas 事先定義組件的 props 與結構。"
         ],
@@ -8157,11 +8161,11 @@
         "translation_version": 2,
         "description_src": "The Open Standard for Generative UI"
       },
-      "summary_date": "2026-12-13",
+      "summary_date": "2026-12-26",
       "last": {
         "description": "The Open Standard for Generative UI",
         "language": "TypeScript",
-        "stars": 23127,
+        "stars": 26005,
         "url": "https://github.com/thesysdev/openui"
       }
     },
@@ -13081,7 +13085,8 @@
       "dates": [
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "Turn websites into APIs. Browse (or let an agent browse), and get a clean, typed client for the endpoints the site actually uses.",
@@ -13112,7 +13117,7 @@
       "last": {
         "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
         "language": "Python",
-        "stars": 9980,
+        "stars": 11524,
         "url": "https://github.com/kalil0321/reverse-api-engineer"
       }
     },
@@ -13166,7 +13171,8 @@
       "dates": [
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks.",
@@ -13220,7 +13226,7 @@
       "last": {
         "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
         "language": "Python",
-        "stars": 170007,
+        "stars": 171755,
         "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
       }
     },
@@ -13427,7 +13433,8 @@
     "mlflow/mlflow": {
       "first_seen": "2026-12-24",
       "dates": [
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "MLflow is the largest open source AI engineering platform for agents, LLMs, and ML models . MLflow enables teams of all sizes to debug , evaluate , monitor , and optimize production-quality AI applications while controlling costs and managing access to models and data.",
@@ -13477,7 +13484,7 @@
       "last": {
         "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
         "language": "Python",
-        "stars": 29430,
+        "stars": 30305,
         "url": "https://github.com/mlflow/mlflow"
       }
     },
@@ -14064,7 +14071,8 @@
     "google-gemini/demolab": {
       "first_seen": "2026-12-25",
       "dates": [
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "A library of creative, frontend, and experimental agent skills from the Gemini team.",
@@ -14103,7 +14111,7 @@
       "last": {
         "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
         "language": "JavaScript",
-        "stars": 9379,
+        "stars": 10186,
         "url": "https://github.com/google-gemini/demolab"
       }
     },
@@ -14167,7 +14175,8 @@
     "BerriAI/litellm": {
       "first_seen": "2026-12-25",
       "dates": [
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "Open Source AI Gateway for 100+ LLMs. Self-hosted. Enterprise-ready. Call any LLM in OpenAI format.",
@@ -14217,7 +14226,7 @@
       "last": {
         "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
         "language": "Python",
-        "stars": 65772,
+        "stars": 66048,
         "url": "https://github.com/BerriAI/litellm"
       }
     },
@@ -14261,7 +14270,8 @@
     "pydantic/monty": {
       "first_seen": "2026-12-25",
       "dates": [
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ],
       "summary": {
         "intro": "Monty avoids the latency, complexity and cost of a container based sandbox for running LLM generated code. It comes in two forms: OSS Monty , the MIT licensed Python 3.15 sandbox you install as a package, and Agent Sandboxes , the same sandbox hosted in Pydantic Logfire.",
@@ -14296,7 +14306,7 @@
       "last": {
         "description": "A secure Python sandbox, written in Rust, for code written by AI.",
         "language": "Rust",
-        "stars": 9857,
+        "stars": 10209,
         "url": "https://github.com/pydantic/monty"
       }
     },
@@ -14342,6 +14352,285 @@
         "language": "Python",
         "stars": 226,
         "url": "https://github.com/x119/OpenIHU"
+      }
+    },
+    "ccch1mneyyy/dsh-Go": {
+      "first_seen": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ],
+      "summary": {
+        "intro": "A community client for DeepSeek Harness and other coding agents, on Android · iOS · HarmonyOS · Windows · macOS · Linux ( user guide · architecture ).",
+        "features": [
+          "Local or remote: Bundles DSH 0.3.0-rc.2 locally on Android (Ubuntu), iOS (NodeMobile + optional Alpine Linux), and HarmonyOS (Node + optiona…",
+          "Native chat: Steer or queue messages mid-run, flip between the native UI and official Web UI on the same session, render interactive cards a…",
+          "Plugins and MCP: Built-in Plugin Market, connectors for Feishu, WeCom, DingTalk, Notion, and Linear, plus native MCP server management (with…",
+          "Phone control: Optional on-device automation (Android Accessibility / Shizuku, iOS CoreDevice / XCTest, HarmonyOS system actions).",
+          "Sharing, Tavern, and 6 languages: Share cards, end-to-end encrypted web replays, a SillyTavern-compatible Tavern , and native UI in English,…"
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "行動開發"
+        ],
+        "kind": "外掛 / 擴充套件",
+        "topics": [
+          "ai-agent",
+          "android",
+          "android-app",
+          "coding-agent",
+          "deepseek",
+          "deepseek-harness",
+          "dsh",
+          "dsh-plugin"
+        ],
+        "image": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/HEAD/docs/assets/hero-en-light.webp",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/ccch1mneyyy/dsh-Go",
+        "homepage": "go.chimneys.ai",
+        "license": "AGPL-3.0",
+        "created_at": "2026-10-25T08:09:52Z",
+        "open_issues": 2149,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/268149062?v=4",
+        "description_zh": "dsh-go — 將 DeepSeek Harness、Claude Code、Codex、Antigravity 等 Agent 裝進口袋：在手機本機執行，也能遠端操控你的電腦。",
+        "intro_zh": "一個適用於 Android · iOS · HarmonyOS · Windows · macOS · Linux 的 DeepSeek Harness 及其他 coding agents 社群用戶端（使用者指南 · 架構）。",
+        "features_zh": [
+          "本機或遠端：在 Android (Ubuntu)、iOS (NodeMobile + 選配 Alpine Linux) 以及 HarmonyOS (Node + 選配...) 本機打包 DSH 0.3.0-rc.2。",
+          "原生聊天：在執行中引導或排隊訊息，在同一個 session 中切換原生 UI 與官方 Web UI，並渲染互動式卡片...",
+          "Plugins 與 MCP：內建 Plugin Market，提供 Feishu、WeCom、DingTalk、Notion 與 Linear 的連接器，以及原生的 MCP server 管理（包含...）。",
+          "手機控制：選配的裝置端自動化（Android Accessibility / Shizuku、iOS CoreDevice / XCTest、HarmonyOS system actions）。",
+          "分享、Tavern 與 6 種語言：分享卡片、端對端加密的 web replays、相容於 SillyTavern 的 Tavern，以及英文、... 的原生 UI。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。"
+      },
+      "summary_date": "2026-12-26",
+      "last": {
+        "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+        "language": "Dart",
+        "stars": 77625,
+        "url": "https://github.com/ccch1mneyyy/dsh-Go"
+      }
+    },
+    "Gamer92000/echo-dot-assist": {
+      "first_seen": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ],
+      "summary": {
+        "intro": "Turn an old Amazon Echo into a Home Assistant voice satellite that never talks to Amazon.",
+        "features": [
+          "A supported Echo , and a USB way into it (its page says what: a cable, or wires).",
+          "A Linux PC , running Linux on the machine itself (not macOS, not a VM or WSL: the unlock needs direct USB; a live USB stick works), with adb…",
+          "Home Assistant 2026.8 or later with a working Assist pipeline (speech to text, conversation agent, text to speech).",
+          "Wi-Fi with a WPA2 password or none (no captive portal, no enterprise login) that reaches Home Assistant."
+        ],
+        "categories": [
+          "後端 / API",
+          "自架服務",
+          "多媒體"
+        ],
+        "kind": "",
+        "topics": [
+          "assist",
+          "echo-dot",
+          "esphome-api",
+          "home-assistant",
+          "music-assistant",
+          "sendspin",
+          "voice-assistant"
+        ],
+        "image": "https://raw.githubusercontent.com/Gamer92000/echo-dot-assist/HEAD/docs/img/overview-light.svg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/Gamer92000/echo-dot-assist",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-09-21T22:04:22Z",
+        "open_issues": 136,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/42619277?v=4",
+        "description_zh": "將 Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) 轉換為本地端的 Home Assistant 語音衛星。保留 Amazon 的麥克風處理與喚醒詞引擎，並以執行 ESPHome 或 Wyoming 的小型 C daemon 取代 Alexa。透過 Music Assistant 實現多房間音樂播放、藍牙喇叭與代理功能，且無需雲端。",
+        "intro_zh": "將舊款 Amazon Echo 轉換為永不與 Amazon 通訊的 Home Assistant 語音衛星。",
+        "features_zh": [
+          "一台受支援的 Echo，以及一個可以連接它的 USB 方式（其頁面有說明：一條線材或電線）。",
+          "一台 Linux PC，機器本身需執行 Linux（非 macOS、非 VM 或 WSL：解鎖過程需要直接存取 USB；使用 live USB 隨身碟即可），並安裝有 adb...",
+          "Home Assistant 2026.8 或更新版本，且具備可運作的 Assist pipeline（語音轉文字、對話代理、文字轉語音）。",
+          "可連線至 Home Assistant 且使用 WPA2 密碼或無密碼的 Wi-Fi（不支援 Captive Portal 或企業級登入）。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud."
+      },
+      "summary_date": "2026-12-26",
+      "last": {
+        "description": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.",
+        "language": "C",
+        "stars": 3760,
+        "url": "https://github.com/Gamer92000/echo-dot-assist"
+      }
+    },
+    "ccch1mneyyy/dsh-TUI": {
+      "first_seen": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ],
+      "summary": {
+        "intro": "Sign in via /auth or /provider (or set DEEPSEEK_API_KEY ), and run /update anytime for a one-shot aligned upgrade. Full setup and troubleshooting: Getting started .",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "Web 前端"
+        ],
+        "kind": "外掛 / 擴充套件",
+        "topics": [
+          "claude-code",
+          "coding-agent",
+          "deepseek",
+          "deepseek-harness",
+          "dsh-plugin",
+          "ink",
+          "react",
+          "terminal"
+        ],
+        "image": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-TUI/HEAD/docs/assets/readme/hero-en-light.webp",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/ccch1mneyyy/dsh-TUI",
+        "homepage": "https://tui.chimneys.ai/",
+        "license": "MIT",
+        "created_at": "2026-08-13T12:49:31Z",
+        "open_issues": 115,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/268149062?v=4",
+        "description_zh": "DSH 官方首推的 TUI plugin — 高效能、低開銷、可愛像素鯨魚、流暢的滑鼠互動。透過 npm 一鍵安裝。",
+        "intro_zh": "透過 /auth 或 /provider 登入（或設定 DEEPSEEK_API_KEY），並隨時執行 /update 以進行一次性的對齊升級。完整的設定與疑難排解請參閱：Getting started 。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command install via npm. / DSH 官方首推的 TUI 插件，高性能低占用，可爱像素鲸鱼，流畅鼠标交互，npm 一键安装"
+      },
+      "summary_date": "2026-12-26",
+      "last": {
+        "description": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command install via npm. / DSH 官方首推的 TUI 插件，高性能低占用，可爱像素鲸鱼，流畅鼠标交互，npm 一键安装",
+        "language": "TypeScript",
+        "stars": 9662,
+        "url": "https://github.com/ccch1mneyyy/dsh-TUI"
+      }
+    },
+    "armanlife/arman-vpn-client": {
+      "first_seen": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ],
+      "summary": {
+        "intro": "Unofficial project. Arman VPN is an independent project. It is not made, owned, sponsored, or endorsed by Mozilla, and is not affiliated with Mozilla in any way. See the disclaimer .",
+        "features": [
+          "Android: if you are not sure, take Universal ; it installs on every phone. ARMv8 is for most of today's phones and is smaller.",
+          "Windows: Setup is a normal installer; Portable needs no install and runs from any folder.",
+          "Linux: the app for a desktop; Core (not for a desktop) for a server, managed from a web panel.",
+          "A server, in Docker: the core image from the same release tag. See Docker ."
+        ],
+        "categories": [
+          "行動開發",
+          "系統 / 底層"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "android-vpn",
+          "fastly",
+          "firefox-vpn",
+          "free-to-use",
+          "masque",
+          "unofficial",
+          "vpn",
+          "vpn-client"
+        ],
+        "image": "https://raw.githubusercontent.com/armanlife/arman-vpn-client/HEAD/docs/images/logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/armanlife/arman-vpn-client",
+        "homepage": "https://t.me/ArmanVPNClient",
+        "license": "GPL-3.0",
+        "created_at": "2026-10-18T11:20:02Z",
+        "open_issues": 27,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/33343170?v=4",
+        "description_zh": "用於 Android、Windows、macOS 與 Linux 的非官方 Firefox VPN 用戶端。可搭配您的 Mozilla 帳戶使用。",
+        "intro_zh": "非官方專案。Arman VPN 是一個獨立專案。它並非由 Mozilla 製造、擁有、贊助或背書，且與 Mozilla 無任何隸屬關係。請參閱免責聲明。",
+        "features_zh": [
+          "Android：如果您不確定，請選擇 Universal；它可安裝在任何手機上。ARMv8 適用於目前大多數的手機，且體積較小。",
+          "Windows：Setup 為一般的安裝程式；Portable 不需要安裝，可從任何資料夾執行。",
+          "Linux：app 用於桌上型電腦；Core（不適用於桌上型電腦）用於伺服器，透過 web panel 進行管理。",
+          "運行於 Docker 的伺服器：使用相同 release tag 的 core image。請參閱 Docker。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account."
+      },
+      "summary_date": "2026-12-26",
+      "last": {
+        "description": "Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account.",
+        "language": "Go",
+        "stars": 2478,
+        "url": "https://github.com/armanlife/arman-vpn-client"
+      }
+    },
+    "0x0funky/agent-sprite-forge": {
+      "first_seen": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ],
+      "summary": {
+        "intro": "Languages: English | 繁體中文 | 简体中文 | 日本語 | 한국어",
+        "features": [
+          "pixel_look.py ask-redraw and redraw (generate2dsprite): the approved design becomes a ruler at the planned height ( --ruler hibit|pixel , --…",
+          "A sharper grid finder. The grid of a free picture ( master , by reference) is found with an FFT and a comb: a picture made mostly of shapes…",
+          "pixel_motion.py (video2dsprite): an action gets the room it needs (half the sprite's height above the head, the feet low, the work region as…",
+          "Also the size you plan. Plan each character's height (the display height times its share of the screen) and see the rulers side by side with…",
+          "Forge Bot, again. The mascot was redrawn by size and animated with the new defaults.",
+          "The whole route, with what you accept and when: references/pixel-looks.md ."
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "遊戲 / 圖形"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "agent-skills",
+          "antigravity",
+          "claude-code",
+          "codex",
+          "gemini",
+          "grok",
+          "grok-build",
+          "pixel-art"
+        ],
+        "image": "https://raw.githubusercontent.com/0x0funky/agent-sprite-forge/HEAD/src/banner.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/0x0funky/agent-sprite-forge",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-04-23T20:52:52Z",
+        "open_issues": 17,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/148287731?v=4",
+        "description_zh": "將請求轉化為 2D 遊戲美術的 Agent skills：角色、動作、地圖，現在甚至能直接在瀏覽器中遊玩的完整遊戲。",
+        "intro_zh": "語言：English | 繁體中文 | 簡體中文 | 日本語 | 한국어",
+        "features_zh": [
+          "pixel_look.py ask-redraw 與 redraw (generate2dsprite)：核准的設計會成為預定高度的 ruler ( --ruler hibit|pixel , --…",
+          "更精準的 grid finder。透過 FFT 與 comb 來尋找自由圖片（master，透過 reference）的 grid：一張主要由形狀構成的圖片…",
+          "pixel_motion.py (video2dsprite)：動作會獲得所需的空間（頭部上方保留半個 sprite 的高度，腳部位置較低，工作區域則作為…",
+          "同樣包含你規劃的大小。規劃每個角色的高度（顯示高度乘以其在螢幕上的比例），並將 ruler 與…並排查看",
+          "又是 Forge Bot。吉祥物已根據大小重新繪製，並使用新的預設值進行動畫處理。",
+          "完整的流程，包含你接受的內容與時機：references/pixel-looks.md 。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser."
+      },
+      "summary_date": "2026-12-26",
+      "last": {
+        "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+        "language": "Python",
+        "stars": 7404,
+        "url": "https://github.com/0x0funky/agent-sprite-forge"
       }
     }
   }

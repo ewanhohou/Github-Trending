@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-26",
+  "full_name": "ccch1mneyyy/dsh-Go",
+  "reason": "星數暴增且能將多種強大 AI Agent 裝進手機隨身攜帶。",
+  "repo": {
+    "full_name": "ccch1mneyyy/dsh-Go",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+    "description_zh": "dsh-go — 將 DeepSeek Harness、Claude Code、Codex、Antigravity 等 Agent 裝進口袋：在手機本機執行，也能遠端操控你的電腦。",
+    "language": "Dart",
+    "stars": 77625,
+    "stars_period": 2375,
+    "forks": 3221,
+    "license": "AGPL-3.0",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "行動開發"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/268149062?v=4",
+    "homepage": "go.chimneys.ai",
+    "image": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/HEAD/docs/assets/hero-en-light.webp",
+    "rank": 2
+  },
+  "card": {
+    "hook": "GitHub Trending！一天暴增 2375 星",
+    "tagline": "把 DeepSeek Harness 等 AI Agent 裝進手機，隨身操控電腦",
+    "points": [
+      {
+        "icon": "📱",
+        "title": "跨平台本機執行",
+        "text": "支援 Android、iOS、HarmonyOS 等行動裝置"
+      },
+      {
+        "icon": "💬",
+        "title": "原生聊天體驗",
+        "text": "可切換原生 UI 與官方 Web UI 並渲染卡片"
+      },
+      {
+        "icon": "🔌",
+        "title": "內建 Plugin 與 MCP",
+        "text": "支援 Notion、Linear 及多種 MCP server 管理"
+      }
+    ],
+    "audience": "需要隨身攜帶 AI Agent 的開發者",
+    "image_prompt": "A high-tech miniature command center inside a glowing pocket watch. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#DeepSeekHarness",
+    "#AICodingAgent",
+    "#MobileAI",
+    "#MCPserver",
+    "#Dart開發"
+  ],
+  "brief": "專案：ccch1mneyyy/dsh-Go\n描述：dsh-go — 將 DeepSeek Harness、Claude Code、Codex、Antigravity 等 Agent 裝進口袋：在手機本機執行，也能遠端操控你的電腦。\n介紹：一個適用於 Android · iOS · HarmonyOS · Windows · macOS · Linux 的 DeepSeek Harness 及其他 coding agents 社群用戶端（使用者指南 · 架構）。\n功能：本機或遠端：在 Android (Ubuntu)、iOS (NodeMobile + 選配 Alpine Linux) 以及 HarmonyOS (Node + 選配...) 本機打包 DSH 0.3.0-rc.2。；原生聊天：在執行中引導或排隊訊息，在同一個 session 中切換原生 UI 與官方 Web UI，並渲染互動式卡片...；Plugins 與 MCP：內建 Plugin Market，提供 Feishu、WeCom、DingTalk、Notion 與 Linear 的連接器，以及原生的 MCP server 管理（包含...）。；手機控制：選配的裝置端自動化（Android Accessibility / Shizuku、iOS CoreDevice / XCTest、HarmonyOS system actions）。；分享、Tavern 與 6 種語言：分享卡片、端對端加密的 web replays、相容於 SillyTavern 的 Tavern，以及英文、... 的原生 UI。\n分類：AI Agent、大型語言模型 / LLM、行動開發　語言：Dart\n星數：77625，今天新增 2375\n今天一天暴增 2375 顆星，開頭可以點出來\n今天第一次上 GitHub Trending\n推薦理由：星數暴增且能將多種強大 AI Agent 裝進手機隨身攜帶。",
+  "image": "picks/2026-12-26.jpg"
+}
