@@ -3403,7 +3403,7 @@
       "last": {
         "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
         "language": "Python",
-        "stars": 19591,
+        "stars": 19618,
         "url": "https://github.com/Thysrael/Horizon"
       }
     },
@@ -11834,7 +11834,7 @@
         "2026-12-23"
       ],
       "summary": {
-        "intro": "Cinetic v3 is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film and the code to change it .",
+        "intro": "Cinetic Studio is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film and the code to change it .",
         "features": [],
         "categories": [
           "AI Agent",
@@ -11850,26 +11850,26 @@
           "motion-design",
           "remotion"
         ],
-        "image": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif",
+        "image": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3.1-launch.gif",
         "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/Leonxlnx/cinetic",
         "homepage": "",
         "license": "MIT",
         "created_at": "2026-09-28T22:57:22Z",
-        "open_issues": 10,
+        "open_issues": 69,
         "owner_avatar": "https://avatars.githubusercontent.com/u/219127460?v=4",
-        "description_zh": "由您的 coding agent 指導，從程式碼中產生的電影級發佈影片與動態設計。",
-        "intro_zh": "Cinetic v3 是一款專為 coding agents 設計的動態設計技能。為您的 agent 提供發佈、功能演示、產品更新或解說影片的簡報（brief）。Cinetic Studio 會協助它撰寫腳本、製作藝術圖形動畫、配合音樂剪輯並檢查匯出結果。您將獲得影片以及用於修改它的程式碼。",
+        "description_zh": "由您的 coding agent 指導，透過程式碼產生的電影級發佈影片與動態設計。",
+        "intro_zh": "Cinetic Studio 是專為 coding agents 設計的動態設計技能。為您的 agent 提供發佈、功能演示、產品更新或解說影片的簡報（brief）。Cinetic Studio 會協助它撰寫腳本、製作藝術圖形動畫、配合音樂剪輯並檢查匯出結果。您將獲得影片以及可用於修改它的程式碼。",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "Cinematic launch films and motion design from code, directed by your coding agent."
       },
-      "summary_date": "2026-12-19",
+      "summary_date": "2026-12-27",
       "last": {
         "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
         "language": "TypeScript",
-        "stars": 10427,
+        "stars": 13733,
         "url": "https://github.com/Leonxlnx/cinetic"
       }
     },
@@ -11996,33 +11996,33 @@
           "notetaking",
           "open-source"
         ],
-        "image": "https://raw.githubusercontent.com/fastrepl/anarlog/HEAD/apps/desktop-gpui/packaging/icons/stable/128x128@2x.png",
+        "image": "https://raw.githubusercontent.com/fastrepl/anarlog/HEAD/apps/desktop/packaging/icons/stable/128x128@2x.png",
         "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/fastrepl/anarlog",
         "homepage": "https://anarlog.so",
         "license": "MIT",
         "created_at": "2024-12-09T02:51:21Z",
-        "open_issues": 22,
+        "open_issues": 30,
         "owner_avatar": "https://avatars.githubusercontent.com/u/142983232?v=4",
-        "description_zh": "開源、Local-first 的 AI 會議筆記軟體，專為隱私會議設計。無 Bot 干擾、使用 local SQLite、支援 BYOK，是 Granola 的 Rust/GPUI 原生替代方案。",
+        "description_zh": "開源、Local-first 的 AI 會議筆記軟體，專為隱私會議設計。無 Bot、使用 local SQLite、支援 BYOK，是 Granola 的 Rust/GPUI 原生替代方案。",
         "intro_zh": "專為會議設計的 Local-first、開源 AI 筆記軟體。",
         "features_zh": [
-          "沒有 Bot 會加入你的會議。anarlog 直接在你的裝置上擷取音訊，參與者名單中不會出現任何異常。",
-          "可依你的需求選擇在地化執行。內建的轉錄模型在裝置上執行：在支援的 Apple Silicon Macs 上可即時執行，並在 Apple... 上以批次方式執行 Whisper。",
-          "你的資料，以你可以閱讀的格式儲存。筆記與逐字稿儲存在 local SQLite 中，錄音為本地檔案，且你可以匯出 Markdown...",
-          "自備 AI。使用你支援供應商的 API key，或是任何相容 OpenAI 的 local server。",
-          "雲端是選配的。在地錄音與筆記不需要帳號。託管式 AI、加密的 CloudSync 以及分享功能皆為 Anarlog Pro 的功能...",
-          "MIT 授權。你可以 Fork 它、稽核它，或是自行開發。"
+          "沒有 Bot 會加入你的會議。anarlog 直接在你的裝置上擷取音訊，參與者名單中不會出現任何東西。",
+          "可依你的選擇進行在地化處理。內建的轉錄模型在裝置上執行：在支援的 Apple Silicon Macs 上可即時執行，並在 Apple... 上以批次方式執行 Whisper。",
+          "你的資料，採用你可以閱讀的格式。筆記與逐字稿儲存在 local SQLite 中，錄音為在地檔案，且你可以匯出 Markdown...",
+          "自備你的 AI。使用你支援供應商的 API key，或是任何相容 OpenAI 的 local server。",
+          "Cloud 是選配的。在地錄音與筆記不需要帳號。託管式 AI、加密的 CloudSync 以及分享功能皆為 Anarlog Pro 的功能...",
+          "MIT 授權。你可以 Fork 它、審核它，或自行開發。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola."
       },
-      "summary_date": "2026-12-19",
+      "summary_date": "2026-12-27",
       "last": {
         "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
         "language": "Rust",
-        "stars": 14167,
+        "stars": 14668,
         "url": "https://github.com/fastrepl/anarlog"
       }
     },
@@ -12091,7 +12091,11 @@
       ],
       "summary": {
         "intro": "3D Morphable Models (3DMMs) are widely used across computer vision, computer graphics, and generative AI for representing human geometry and appearance. GNM introduces a state-of-the-art family of parametric statistical human models and its associated perception stack.",
-        "features": [],
+        "features": [
+          "[2026-12-21]: 🧍🏃🧘 We are proud to release a preview of the human body model!",
+          "[2026-12-17]: ❄️🎄 The GNM Ecosystem keeps growing just in time for the holidays!",
+          "[2026-07-28]: Official technical report for the GNM Head released! 🚀🚀🚀"
+        ],
         "categories": [
           "機器學習 / 深度學習",
           "遊戲 / 圖形"
@@ -12109,20 +12113,24 @@
         "homepage": "https://google.github.io/GNM/",
         "license": "Apache-2.0",
         "created_at": "2026-03-23T14:54:38Z",
-        "open_issues": 42,
+        "open_issues": 77,
         "owner_avatar": "https://avatars.githubusercontent.com/u/1342004?v=4",
         "description_zh": "一個由參數化人體模型與感知堆疊組成的開放生態系統，並以 GNM Head 為開端。",
-        "intro_zh": "3D Morphable Models (3DMMs) 廣泛應用於電腦視覺、電腦圖學與生成式 AI，用於表示人體幾何結構與外觀。GNM 推出了一系列最先進的參數化統計人體模型及其相關的感知堆疊。",
-        "features_zh": [],
+        "intro_zh": "3D Morphable Models (3DMMs) 廣泛應用於電腦視覺、電腦圖學與生成式 AI，用於表示人體的幾何結構與外觀。GNM 推出了一系列最先進的參數化統計人體模型及其相關的感知堆疊。",
+        "features_zh": [
+          "[2026-12-21]: 🧍🏃🧘 我們很榮幸能發布人體模型預覽版！",
+          "[2026-12-17]: ❄️🎄 GNM Ecosystem 正值假期前夕持續成長中！",
+          "[2026-07-28]: GNM Head 官方技術報告已發布！ 🚀🚀🚀"
+        ],
         "translated": true,
         "translation_version": 2,
         "description_src": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head."
       },
-      "summary_date": "2026-12-20",
+      "summary_date": "2026-12-27",
       "last": {
         "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
         "language": "Python",
-        "stars": 8196,
+        "stars": 10184,
         "url": "https://github.com/google/GNM"
       }
     },
@@ -12133,12 +12141,12 @@
         "2026-12-21"
       ],
       "summary": {
-        "intro": "Agentic Awesome Skills is a library of 3,873+ installable skills for AI coding agents. Each SKILL.md file gives your agent a repeatable way to tackle a task, from reviewing a pull request to planning a database migration.",
+        "intro": "Agentic Awesome Skills is a library of 3,978+ installable skills for AI coding agents. Each SKILL.md file gives your agent a repeatable way to tackle a task, from reviewing a pull request to planning a database migration.",
         "features": [
           "Name · Agentic Awesome Skills (AAS), formerly Antigravity Awesome Skills .",
           "Official links · GitHub repository · aaskills.tech · Workbench",
           "Licenses · MIT for original code, CC BY 4.0 for original writing. Third-party terms apply to imported skills.",
-          "Research · Explore studies using AAS and cite the corpus .",
+          "Research · Catalog statistics and downloadable data · Studies using AAS and citation guide .",
           "Independence · AAS is community-run and unaffiliated with any company or organization."
         ],
         "categories": [
@@ -12163,26 +12171,26 @@
         "homepage": "https://aaskills.tech/",
         "license": "MIT",
         "created_at": "2026-01-14T17:48:09Z",
-        "open_issues": 9,
+        "open_issues": 15,
         "owner_avatar": "https://avatars.githubusercontent.com/u/184072420?v=4",
-        "description_zh": "為 Claude Code、Codex、Cursor 與 Gemini CLI 提供 3,823+ 個可重複使用的 AI agent skills。AAS Core 增加了本地目錄探索、agent 擁有的選擇功能以及計畫預覽。包含 CLI、MCP 與 plugins。",
-        "intro_zh": "Agentic Awesome Skills 是一個包含 3,873+ 個可安裝 skills 的程式庫，專為 AI coding agents 設計。每個 SKILL.md 檔案都為您的 agent 提供了一種可重複的方式來處理任務，從審查 pull request 到規劃資料庫遷移。",
+        "description_zh": "為 Claude Code、Codex、Cursor 與 Gemini CLI 提供 3,978+ 個可重複使用的 AI agent skills。AAS Core 增加了本地目錄探索、agent 擁有的選擇功能以及計畫預覽。包含 CLI、MCP 與 plugins。",
+        "intro_zh": "Agentic Awesome Skills 是一個包含 3,378+ 個可安裝 skills 的程式庫，專為 AI coding agents 設計。每個 SKILL.md 檔案都為您的 agent 提供了一種可重複的方式來處理任務，從審查 pull request 到規劃資料庫遷移。",
         "features_zh": [
-          "名稱 · Agentic Awesome Skills (AAS)，前身為 Antigravity Awesome Skills。",
+          "名稱 · Agentic Awesome Skills (AAS)，前身為 Antigravity Awesome Skills 。",
           "官方連結 · GitHub repository · aaskills.tech · Workbench",
           "授權條款 · 原始程式碼使用 MIT，原始文章使用 CC BY 4.0。匯入的 skills 適用第三方條款。",
-          "研究 · 探索使用 AAS 的研究並引用該語料庫。",
+          "研究 · 目錄統計與可下載數據 · 使用 AAS 的研究與引用指南 。",
           "獨立性 · AAS 由社群營運，與任何公司或組織均無隸屬關係。"
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins."
+        "description_src": "3,978+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins."
       },
-      "summary_date": "2026-12-20",
+      "summary_date": "2026-12-27",
       "last": {
-        "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+        "description": "3,978+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
         "language": "Python",
-        "stars": 52765,
+        "stars": 55222,
         "url": "https://github.com/sickn33/agentic-awesome-skills"
       }
     },
@@ -12430,7 +12438,7 @@
         "homepage": "https://immich.app",
         "license": "AGPL-3.0",
         "created_at": "2022-02-03T15:56:27Z",
-        "open_issues": 648,
+        "open_issues": 661,
         "owner_avatar": "https://avatars.githubusercontent.com/u/109746326?v=4",
         "description_zh": "高效能的自託管相片與影片管理解決方案。",
         "intro_zh": "您可以在 https://immich.app/ 找到主要的說明文件，包含安裝指南。",
@@ -12439,11 +12447,11 @@
         "translation_version": 2,
         "description_src": "High performance self-hosted photo and video management solution."
       },
-      "summary_date": "2026-12-20",
+      "summary_date": "2026-12-27",
       "last": {
         "description": "High performance self-hosted photo and video management solution.",
         "language": "TypeScript",
-        "stars": 122962,
+        "stars": 124309,
         "url": "https://github.com/immich-app/immich"
       }
     },
@@ -12456,7 +12464,11 @@
       ],
       "summary": {
         "intro": "One Command to Empower Your Agent with Comprehensive Trading Capabilities",
-        "features": [],
+        "features": [
+          "2026-12-26 📊 24 updates to company research and strategy testing. Compare peers, track revisions to earnings guidance and annual reports, ch…",
+          "2026-12-25 🔎 Ask about a price without leaving the chart. Switch from Chat to Research workspace , open a holding and select a daily close o…",
+          "2026-12-24 📊 Compare strategies and closing prices on shared dates. Choose two dates below the equity chart to see each strategy’s return an…"
+        ],
         "categories": [
           "AI Agent",
           "金融 / 量化",
@@ -12479,20 +12491,24 @@
         "homepage": "https://vibetrading.wiki/",
         "license": "MIT",
         "created_at": "2026-04-01T09:52:20Z",
-        "open_issues": 26,
+        "open_issues": 125,
         "owner_avatar": "https://avatars.githubusercontent.com/u/118165258?v=4",
         "description_zh": "\"Vibe-Trading：您的個人交易代理人\"",
-        "intro_zh": "只需一個指令，即可賦予您的 Agent 全面的交易能力",
-        "features_zh": [],
+        "intro_zh": "只需一個指令，即可賦予您的代理人全面的交易能力",
+        "features_zh": [
+          "2026-12-26 📊 針對公司研究與策略測試進行了 24 項更新。比較同業、追蹤盈餘指引與年報的修訂，檢視...",
+          "2026-12-25 🔎 無需離開圖表即可詢問價格。從 Chat 切換到 Research 工作區，開啟持股並選擇每日收盤價...",
+          "2026-12-24 📊 比較相同日期的策略與收盤價。在股票圖表下方選擇兩個日期，以查看各項策略的報酬率與..."
+        ],
         "translated": true,
         "translation_version": 2,
         "description_src": "\"Vibe-Trading: Your Personal Trading Agent\""
       },
-      "summary_date": "2026-12-20",
+      "summary_date": "2026-12-27",
       "last": {
         "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
         "language": "Python",
-        "stars": 42410,
+        "stars": 43969,
         "url": "https://github.com/HKUDS/Vibe-Trading"
       }
     },
@@ -12887,7 +12903,7 @@
       "last": {
         "description": "the LLM vulnerability scanner",
         "language": "Python",
-        "stars": 12516,
+        "stars": 13366,
         "url": "https://github.com/NVIDIA/garak"
       }
     },
@@ -12991,7 +13007,7 @@
       "last": {
         "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
         "language": "C++",
-        "stars": 12123,
+        "stars": 12887,
         "url": "https://github.com/deepseek-ai/3FS"
       }
     },
@@ -13122,7 +13138,7 @@
       "last": {
         "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
         "language": "Python",
-        "stars": 12883,
+        "stars": 12916,
         "url": "https://github.com/kalil0321/reverse-api-engineer"
       }
     },

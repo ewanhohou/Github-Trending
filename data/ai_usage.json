@@ -22,9 +22,9 @@
   },
   "2026-12-27": {
     "workers": {
-      "calls": 14,
+      "calls": 21,
       "failures": 0,
-      "neurons": 205
+      "neurons": 261
     }
   }
 }
