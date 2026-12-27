@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-27",
+  "full_name": "anthropics/claude-code-action",
+  "reason": "Anthropic 出品，能自動實作程式碼變更的強大 AI Agent。",
+  "repo": {
+    "full_name": "anthropics/claude-code-action",
+    "url": "https://github.com/anthropics/claude-code-action",
+    "description": "",
+    "description_zh": "",
+    "language": "TypeScript",
+    "stars": 11015,
+    "stars_period": 253,
+    "forks": 2421,
+    "license": "MIT",
+    "categories": [
+      "大型語言模型 / LLM",
+      "AI Agent",
+      "自動化 / 爬蟲"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/76263028?v=4",
+    "homepage": "",
+    "image": "",
+    "rank": 6
+  },
+  "card": {
+    "hook": "Anthropic 出品！最強 AI Agent 登場",
+    "tagline": "直接在 GitHub PR 與 Issue 實作程式碼的 Claude Action",
+    "points": [
+      {
+        "icon": "🎯",
+        "title": "智慧模式偵測",
+        "text": "根據工作流 context 自動選擇執行模式"
+      },
+      {
+        "icon": "🤖",
+        "title": "互動式程式碼助手",
+        "text": "回答架構問題並提供 Code Review 建議"
+      },
+      {
+        "icon": "✨",
+        "title": "自動實作功能",
+        "text": "能直接進行簡單修復、重構或新功能開發"
+      }
+    ],
+    "audience": "需要自動化 Code Review 的開發者",
+    "image_prompt": "A glowing mechanical hand weaving threads of golden light into a complex structure. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#ClaudeCode",
+    "#AIAgent",
+    "#GitHubAction",
+    "#TypeScript",
+    "#CodeReview"
+  ],
+  "brief": "專案：anthropics/claude-code-action\n描述：\n介紹：一款適用於 GitHub PRs 與 issues 的通用型 Claude Code action，能夠回答問題並實作程式碼變更。此 action 會根據您的工作流 context 智慧偵測何時啟動——無論是回應 @claude 提及、issue 指派，或是透過明確的提示執行自動化任務。\n功能：🎯 智慧模式偵測：根據您的工作流 context 自動選擇適當的執行模式——無需配置；🤖 互動式程式碼助手：Claude 可以回答關於程式碼、架構與程式設計的問題；🔍 Code Review：分析 PR 變更並提供改進建議；✨ 程式碼實作：可以實作簡單的修復、重構，甚至是新功能；💬 PR/Issue 整合：與 GitHub comments 與 PR reviews 無縫協作；🛠️ 彈性的工具存取：可存取 GitHub APIs 與檔案操作（可透過配置啟用額外工具）\n分類：大型語言模型 / LLM、AI Agent、自動化 / 爬蟲　語言：TypeScript\n星數：11015，今天新增 253\n出品：Anthropic（大公司或知名團隊，開頭可以點出來）\n今天第一次上 GitHub Trending\n推薦理由：Anthropic 出品，能自動實作程式碼變更的強大 AI Agent。",
+  "image": "picks/2026-12-27.jpg"
+}
