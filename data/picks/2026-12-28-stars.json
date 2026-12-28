@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-28-stars",
+  "day": "2026-12-28",
+  "kind": "stars",
+  "quote": "2026-12-21",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/google/GNM\">google/GNM</a> 破 1萬 星（12/21 介紹）"
+  ],
+  "image": "picks/2026-12-28-stars.jpg",
+  "repo": {
+    "full_name": "google/GNM",
+    "url": "https://github.com/google/GNM",
+    "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+    "description_zh": "一個由參數化人體模型與感知堆疊組成的開放生態系統，並以 GNM Head 為開端。",
+    "language": "Python",
+    "stars": 10591,
+    "stars_period": 1240,
+    "forks": 388,
+    "license": "Apache-2.0",
+    "categories": [
+      "機器學習 / 深度學習",
+      "遊戲 / 圖形"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/1342004?v=4",
+    "homepage": "https://google.github.io/GNM/",
+    "image": "https://raw.githubusercontent.com/google/GNM/HEAD/assets/readme/gnm_logo.png",
+    "rank": 1
+  },
+  "tags": [
+    "#3DMMs",
+    "#GoogleAI",
+    "#人體建模",
+    "#電腦視覺",
+    "#生成式AI"
+  ],
+  "milestone": 10000
+}

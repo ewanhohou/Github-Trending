@@ -3349,7 +3349,8 @@
         "2026-11-05",
         "2026-12-25",
         "2026-12-26",
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-28"
       ],
       "summary": {
         "intro": "Good reads are scattered across feeds, forums, and timelines, while your attention is finite. Horizon collects, filters, and deduplicates them, then brings the worthwhile ones to you with context and community discussion.",
@@ -3403,7 +3404,7 @@
       "last": {
         "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
         "language": "Python",
-        "stars": 19618,
+        "stars": 21015,
         "url": "https://github.com/Thysrael/Horizon"
       }
     },
@@ -14095,7 +14096,8 @@
       "dates": [
         "2026-12-25",
         "2026-12-26",
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-28"
       ],
       "summary": {
         "intro": "A library of creative, frontend, and experimental agent skills from the Gemini team.",
@@ -14134,7 +14136,7 @@
       "last": {
         "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
         "language": "JavaScript",
-        "stars": 10777,
+        "stars": 11296,
         "url": "https://github.com/google-gemini/demolab"
       }
     },
@@ -14599,7 +14601,8 @@
       "first_seen": "2026-12-26",
       "dates": [
         "2026-12-26",
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-28"
       ],
       "summary": {
         "intro": "Languages: English | 繁體中文 | 简体中文 | 日本語 | 한국어",
@@ -14653,14 +14656,15 @@
       "last": {
         "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
         "language": "Python",
-        "stars": 8033,
+        "stars": 8974,
         "url": "https://github.com/0x0funky/agent-sprite-forge"
       }
     },
     "google/or-tools": {
       "first_seen": "2026-12-27",
       "dates": [
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-28"
       ],
       "summary": {
         "intro": "Google's software suite for combinatorial optimization.",
@@ -14707,7 +14711,7 @@
       "last": {
         "description": "Google's Operations Research tools:",
         "language": "C++",
-        "stars": 15308,
+        "stars": 15951,
         "url": "https://github.com/google/or-tools"
       }
     },
@@ -14827,7 +14831,8 @@
     "sergebulaev/linkedin-skills": {
       "first_seen": "2026-12-27",
       "dates": [
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-28"
       ],
       "summary": {
         "intro": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write LinkedIn posts, comments, and replies in your voice. They draft content, strip AI tells, and wait for your approval before anything gets published. No coding required.",
@@ -14867,7 +14872,7 @@
       "last": {
         "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
         "language": "Python",
-        "stars": 7270,
+        "stars": 8052,
         "url": "https://github.com/sergebulaev/linkedin-skills"
       }
     },
@@ -14924,7 +14929,8 @@
     "opendatalab/MinerU": {
       "first_seen": "2026-12-27",
       "dates": [
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-28"
       ],
       "summary": {
         "intro": "Turn complex PDFs, images, and office documents into AI-ready Markdown and structured data . Try the web demo or run MinerU locally .",
@@ -14972,14 +14978,15 @@
       "last": {
         "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
         "language": "Python",
-        "stars": 86309,
+        "stars": 87168,
         "url": "https://github.com/opendatalab/MinerU"
       }
     },
     "agegr/pi-web": {
       "first_seen": "2026-12-27",
       "dates": [
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-28"
       ],
       "summary": {
         "intro": "Local browser UI for the pi coding agent . Pi Web uses the same local configuration and session files as pi, so you can browse and resume conversations, run agent turns, configure models and resources, and inspect project files from a browser.",
@@ -15023,8 +15030,308 @@
       "last": {
         "description": "Web UI for the pi coding agent",
         "language": "TypeScript",
-        "stars": 9297,
+        "stars": 9518,
         "url": "https://github.com/agegr/pi-web"
+      }
+    },
+    "Panniantong/Agent-Reach": {
+      "first_seen": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ],
+      "summary": {
+        "intro": "让你的 AI 读懂小红书、B站、YouTube、Reddit —— 不只是搜个标题",
+        "features": [
+          "要登录才看得全的内容 ：小红书笔记与评论、职场招聘 JD、社交平台动态。",
+          "视频和播客里的干货 ：B站和 YouTube 字幕，以及 YouTube 视频、小宇宙播客语音转文字。",
+          "中文社区和垂直站点 ：小红书、B站、V2EX、雪球，通用搜索通常只能搜到几行碎片。",
+          "干净的结构化信息 ：雪球行情、V2EX 帖子与完整回复、GitHub 仓库和 Issue 讨论。"
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "自動化 / 爬蟲"
+        ],
+        "kind": "命令列工具",
+        "topics": [
+          "agent-infrastructure",
+          "ai-agent",
+          "ai-search",
+          "automation",
+          "bilibili",
+          "claude-code",
+          "cli",
+          "cursor"
+        ],
+        "image": "https://raw.githubusercontent.com/Panniantong/Agent-Reach/HEAD/docs/wechat-group-qr.jpg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/Panniantong/Agent-Reach",
+        "homepage": "https://agent-reach.ai",
+        "license": "MIT",
+        "created_at": "2026-02-24T02:10:24Z",
+        "open_issues": 293,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/73925474?v=4",
+        "description_zh": "給你的 AI agent 一雙能看見整個網際網路的眼睛。閱讀並搜尋 Twitter、Reddit、YouTube、GitHub、Bilibili、XiaoHongShu —— 只需一個 CLI，零 API 費用。",
+        "intro_zh": "讓你的 AI 讀懂小紅書、B站、YouTube、Reddit —— 不只是搜尋標題而已",
+        "features_zh": [
+          "需要登入才能完整閱讀的內容：小紅書筆記與評論、職場招聘 JD、社群平台動態。",
+          "影片與 Podcast 中的精華：B站與 YouTube 字幕，以及 YouTube 影片、小宇宙 Podcast 語音轉文字。",
+          "中文社群與垂直網站：小紅書、B站、V2EX、雪球，通用搜尋通常只能搜尋到幾行碎片資訊。",
+          "乾淨的結構化資訊：雪球行情、V2EX 貼文與完整回覆、GitHub 儲存庫與 Issue 討論。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees."
+      },
+      "summary_date": "2026-12-28",
+      "last": {
+        "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+        "language": "Python",
+        "stars": 126673,
+        "url": "https://github.com/Panniantong/Agent-Reach"
+      }
+    },
+    "openai/whisper": {
+      "first_seen": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ],
+      "summary": {
+        "intro": "Whisper is a general-purpose speech recognition model. It is trained on a large dataset of diverse audio and is also a multitasking model that can perform multilingual speech recognition, speech translation, and language identification.",
+        "features": [],
+        "categories": [
+          "機器學習 / 深度學習"
+        ],
+        "kind": "",
+        "topics": [],
+        "image": "https://raw.githubusercontent.com/openai/whisper/main/approach.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/openai/whisper",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2022-09-16T20:02:54Z",
+        "open_issues": 229,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "description_zh": "透過大規模弱監督進行強健的語音辨識",
+        "intro_zh": "Whisper 是一個通用型的語音辨識模型。它是在包含多樣化音訊的大型資料集上進行訓練，同時也是一個可以執行多語言語音辨識、語音翻譯以及語言辨識的多工模型。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Robust Speech Recognition via Large-Scale Weak Supervision"
+      },
+      "summary_date": "2026-12-28",
+      "last": {
+        "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+        "language": "Python",
+        "stars": 116279,
+        "url": "https://github.com/openai/whisper"
+      }
+    },
+    "yushui2022/Moltskin-Browser": {
+      "first_seen": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ],
+      "summary": {
+        "intro": "Moltskin is a local-first, MIT open-source anti-detect fingerprint browser built on patched Chromium 159 . Each window runs in an isolated profile directory with its own coherent hardware/OS fingerprint, cookies, and proxy — designed both for visual multi-account operations and as a profile-isolated browser for Antigra…",
+        "features": [
+          "C++ Kernel Fingerprint Isolation : Built on Chromium 159.0.8154.113 with 10 orthogonal C++ patches ( 40/40 native capability probes) — per-w…",
+          "Smart Proxy Pool, Pre-Proxy Chaining & Geo-Alignment : Paste SOCKS5 / HTTP(S) links, vendor curl commands, Clash/Mihomo listeners: YAML, or…",
+          "Zero-Extension Native Chrome Translate : Built-in address-bar and right-click full-page translation ( Replace or Bilingual view) with local…",
+          "Batch Operations & 1-Click Migration : Batch proxy/tag/startup/cache tools, extension auto-mount, local encrypted credential Vault with 2FA…",
+          "Built-In & External AI Control : Multi-provider API switcher ( Import API-Key ) and Side Agent with human-approval gates for sensitive actio…",
+          "100% Local-First & Permanently Free : FastAPI local daemon on 127.0.0.1 ( 23 Modular APIRouters ) backed by SQLite WAL and OS Keychain / Win…"
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "自動化 / 爬蟲"
+        ],
+        "kind": "",
+        "topics": [
+          "ai-agent",
+          "anti-detect-browser",
+          "browser-automation",
+          "claude-code",
+          "fingerprint-browser",
+          "mcp",
+          "mcp-server",
+          "multi-profile"
+        ],
+        "image": "https://raw.githubusercontent.com/yushui2022/Moltskin-Browser/HEAD/docs/screenshots/product-showcase.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/yushui2022/Moltskin-Browser",
+        "homepage": "https://moltskin.org/zh/",
+        "license": "MIT",
+        "created_at": "2026-10-25T15:39:06Z",
+        "open_issues": 21,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/117440161?v=4",
+        "description_zh": "基於 patched Chromium 打造的開源 anti-detect 指紋瀏覽器 — 提供隔離的 profile、proxy 以及用於 AI agents (Claude, GPT/Codex, Antigravity & MCP) 的 local runtime。",
+        "intro_zh": "Moltskin 是一款基於 patched Chromium 159 的 local-first、MIT 開源 anti-detect 指紋瀏覽器。每個視窗都在一個隔離的 profile 目錄中執行，擁有各自一致的硬體/OS 指紋、cookies 與 proxy — 旨在同時用於視覺化的多帳號操作，以及作為 Antigra… 的 profile 隔離瀏覽器。",
+        "features_zh": [
+          "C++ Kernel 指紋隔離：基於 Chromium 159.0.8154.113 並包含 10 個正交的 C++ patches ( 40/40 native capability probes) — 每個視窗…",
+          "智慧 Proxy Pool、Pre-Proxy Chaining 與 Geo-Alignment：貼上 SOCKS5 / HTTP(S) 連結、vendor curl 指令、Clash/Mihomo listeners: YAML，或…",
+          "Zero-Extension 原生 Chrome 翻譯：內建網址列與右鍵全頁翻譯 (提供 Replace 或 Bilingual view 模式) 並搭配 local…",
+          "批次操作與 1-Click Migration：批次 proxy/tag/startup/cache 工具、extension 自動掛載、具備 2FA 的 local 加密憑證 Vault…",
+          "內建與外部 AI 控制：多供應商 API 切換器 ( Import API-Key ) 以及針對敏感操作設有人類審核閘門 (human-approval gates) 的 Side Agent…",
+          "100% Local-First 且永久免費：運行於 127.0.0.1 的 FastAPI local daemon ( 23 個 Modular APIRouters )，並由 SQLite WAL 與 OS Keychain / Win…"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP)."
+      },
+      "summary_date": "2026-12-28",
+      "last": {
+        "description": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
+        "language": "Python",
+        "stars": 1149,
+        "url": "https://github.com/yushui2022/Moltskin-Browser"
+      }
+    },
+    "HeyPuter/everything": {
+      "first_seen": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ],
+      "summary": {
+        "intro": "The Everything Project is an effort to rebuild and open-source the world’s software from scratch. From Office to Slack and Photoshop to AutoCAD, we are recreating free, open-source alternatives to all proprietary software. This is a mono-repository containing all the applications and tools developed under the project.",
+        "features": [],
+        "categories": [],
+        "kind": "",
+        "topics": [
+          "adobe",
+          "cad",
+          "microsoft",
+          "office",
+          "photoshop",
+          "saas",
+          "spreadsheet"
+        ],
+        "image": "https://raw.githubusercontent.com/HeyPuter/everything/HEAD/assets/everything.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/HeyPuter/everything",
+        "homepage": "",
+        "license": "MIT",
+        "created_at": "2026-10-13T16:18:22Z",
+        "open_issues": 89,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/103972607?v=4",
+        "description_zh": "我們正在從零開始重建並開源全球的軟體。",
+        "intro_zh": "The Everything Project 是一項旨在從零開始重建並開源全球軟體的計畫。從 Office 到 Slack，以及從 Photoshop 到 AutoCAD，我們正在為所有專有軟體重新打造免費且開源的替代方案。這是一個包含該專案下開發的所有應用程式與工具的 mono-repository。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "We're rebuilding and open-sourcing the world’s software from scratch."
+      },
+      "summary_date": "2026-12-28",
+      "last": {
+        "description": "We're rebuilding and open-sourcing the world’s software from scratch.",
+        "language": "JavaScript",
+        "stars": 14454,
+        "url": "https://github.com/HeyPuter/everything"
+      }
+    },
+    "lusor-ai/lusor": {
+      "first_seen": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ],
+      "summary": {
+        "intro": "Drive real iPhone and Android apps from Claude, ChatGPT, Cursor, Codex, Grok, Hermes, or Pi, or from code with @lusor/sdk and npx lusor-ai . Simulators test the apps you build. Lusor runs the real apps people actually live in.",
+        "features": [
+          "116/116 on AndroidWorld. Google Research's benchmark of 116 tasks across 20 Android apps, graded on Mobilerun's fork of its grader.",
+          "48.2 s median per task, $2.95 total model cost for all 116 tasks. Measured model cost across the full 9 November 2026 production run, helper…",
+          "Your phone or a cloud phone. Run on your own Android or iPhone, or provision hosted Lusor Phones in the cloud.",
+          "Deterministic scripts plus agent fallback. Use phone.* code turns with generational { ref, seq } refs when screens are predictable, and esca…",
+          "Seven AI apps, one setup. Connect Claude, ChatGPT, Cursor, Codex, Grok, Hermes, or Pi over MCP, or install Kits and App Skills with npx skil…"
+        ],
+        "categories": [
+          "行動開發",
+          "AI Agent",
+          "自動化 / 爬蟲"
+        ],
+        "kind": "函式庫 / SDK",
+        "topics": [
+          "android",
+          "android-automation",
+          "blood",
+          "herdr-layout",
+          "herdr-mod",
+          "ios-automation",
+          "iphone",
+          "mobile-automation"
+        ],
+        "image": "https://raw.githubusercontent.com/lusor-ai/lusor/HEAD/.github/assets/lusor-readme-header.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/lusor-ai/lusor",
+        "homepage": "https://lusor.ai",
+        "license": "MIT",
+        "created_at": "2026-10-01T14:47:05Z",
+        "open_issues": 18,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/280057085?v=4",
+        "description_zh": "將 Agent 帶入行動裝置。在大規模雲端部署真實的 iPhone 與 Android 裝置。",
+        "intro_zh": "從 Claude、ChatGPT、Cursor、Codex、Grok、Hermes 或 Pi 驅動真實的 iPhone 與 Android App，或是透過 @lusor/sdk 與 npx lusor-ai 從程式碼驅動。使用模擬器測試您建立的 App。Lusor 則運行人們實際使用的真實 App。",
+        "features_zh": [
+          "在 AndroidWorld 取得 116/116 分。這是 Google Research 的基準測試，涵蓋 20 個 Android App 中的 116 個任務，並使用 Mobilerun 的 grader fork 版本進行評分。",
+          "每項任務中位數為 48.2 秒，所有 116 項任務的 Model 總成本為 $2.95。在 2026 年 11 月 9 日完整的生產執行期間測得的 Model 成本，helper…",
+          "您的手機或雲端手機。在您自己的 Android 或 iPhone 上執行，或是佈署託管在雲端的 Lusor Phones。",
+          "確定性腳本加上 Agent fallback。當螢幕內容可預測時，使用 phone.* 程式碼轉向帶有生成式 { ref, seq } refs 的回合，並在必要時進行逃生…",
+          "七款 AI App，一套設定。透過 MCP 連接 Claude、ChatGPT、Cursor、Codex、Grok、Hermes 或 Pi，或是使用 npx skil… 安裝 Kits 與 App Skills。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale."
+      },
+      "summary_date": "2026-12-28",
+      "last": {
+        "description": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
+        "language": "TypeScript",
+        "stars": 1729,
+        "url": "https://github.com/lusor-ai/lusor"
+      }
+    },
+    "NVIDIA/warp": {
+      "first_seen": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ],
+      "summary": {
+        "intro": "Warp is a Python framework for GPU-accelerated simulation, robotics, and machine learning. Warp takes regular Python functions and JIT compiles them to efficient kernel code that can run on the CPU or GPU.",
+        "features": [],
+        "categories": [
+          "機器學習 / 深度學習",
+          "學習資源 / 清單"
+        ],
+        "kind": "框架",
+        "topics": [
+          "cuda",
+          "differentiable-programming",
+          "gpu",
+          "gpu-acceleration",
+          "nvidia",
+          "nvidia-warp",
+          "python"
+        ],
+        "image": "https://github.com/NVIDIA/warp/raw/main/docs/img/header.jpg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/NVIDIA/warp",
+        "homepage": "https://nvidia.github.io/warp/stable/",
+        "license": "Apache-2.0",
+        "created_at": "2022-03-18T21:56:23Z",
+        "open_issues": 675,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/1728152?v=4",
+        "description_zh": "一個用於 GPU 加速模擬、機器人技術與機器學習的 Python framework。",
+        "intro_zh": "Warp 是一個用於 GPU 加速模擬、機器人技術與機器學習的 Python framework。Warp 會將一般的 Python functions 進行 JIT 編譯，轉換成可在 CPU 或 GPU 上執行的高效能 kernel code。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "A Python framework for GPU-accelerated simulation, robotics, and machine learning."
+      },
+      "summary_date": "2026-12-28",
+      "last": {
+        "description": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+        "language": "Python",
+        "stars": 8070,
+        "url": "https://github.com/NVIDIA/warp"
       }
     }
   }

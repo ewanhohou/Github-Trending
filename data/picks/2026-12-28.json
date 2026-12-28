@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-28",
+  "full_name": "Panniantong/Agent-Reach",
+  "reason": "星數暴增且能零成本爬取多平台社群數據，極具實用價值。",
+  "repo": {
+    "full_name": "Panniantong/Agent-Reach",
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+    "description_zh": "給你的 AI agent 一雙能看見整個網際網路的眼睛。閱讀並搜尋 Twitter、Reddit、YouTube、GitHub、Bilibili、XiaoHongShu —— 只需一個 CLI，零 API 費用。",
+    "language": "Python",
+    "stars": 126673,
+    "stars_period": 1913,
+    "forks": 11476,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "自動化 / 爬蟲"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/73925474?v=4",
+    "homepage": "https://agent-reach.ai",
+    "image": "https://raw.githubusercontent.com/Panniantong/Agent-Reach/HEAD/docs/wechat-group-qr.jpg",
+    "rank": 3
+  },
+  "card": {
+    "hook": "GitHub Trending 首登",
+    "tagline": "讓 AI Agent 透過 CLI 零成本看遍全網社群數據",
+    "points": [
+      {
+        "icon": "👁️",
+        "title": "深度閱讀社群",
+        "text": "讀懂小紅書、B站、Reddit 內容與評論"
+      },
+      {
+        "icon": "🎙️",
+        "title": "音影轉文字",
+        "text": "自動抓取 YouTube 與 Podcast 精華字幕"
+      },
+      {
+        "icon": "🧹",
+        "title": "結構化資訊",
+        "text": "提供 GitHub Issue 與 V2EX 乾淨數據"
+      }
+    ],
+    "audience": "開發 AI Agent 與自動化爬蟲的人",
+    "image_prompt": "A pair of high-tech cybernetic eyes observing a swirling galaxy of colorful data fragments. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AIAgent",
+    "#WebScraping",
+    "#Python",
+    "#LLM",
+    "#社群數據分析"
+  ],
+  "brief": "專案：Panniantong/Agent-Reach\n描述：給你的 AI agent 一雙能看見整個網際網路的眼睛。閱讀並搜尋 Twitter、Reddit、YouTube、GitHub、Bilibili、XiaoHongShu —— 只需一個 CLI，零 API 費用。\n介紹：讓你的 AI 讀懂小紅書、B站、YouTube、Reddit —— 不只是搜尋標題而已\n功能：需要登入才能完整閱讀的內容：小紅書筆記與評論、職場招聘 JD、社群平台動態。；影片與 Podcast 中的精華：B站與 YouTube 字幕，以及 YouTube 影片、小宇宙 Podcast 語音轉文字。；中文社群與垂直網站：小紅書、B站、V2EX、雪球，通用搜尋通常只能搜尋到幾行碎片資訊。；乾淨的結構化資訊：雪球行情、V2EX 貼文與完整回覆、GitHub 儲存庫與 Issue 討論。\n分類：AI Agent、大型語言模型 / LLM、自動化 / 爬蟲　語言：Python\n星數：126673，今天新增 1913\n今天一天暴增 1913 顆星，開頭可以點出來\n今天第一次上 GitHub Trending\n推薦理由：星數暴增且能零成本爬取多平台社群數據，極具實用價值。",
+  "image": "picks/2026-12-28.jpg"
+}
