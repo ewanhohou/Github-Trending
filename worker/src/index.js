@@ -308,7 +308,7 @@ async function chosenTopic(env, day) {
   return topic ?? (TOPICS[0] || "");
 }
 
-// 影片預覽那則（trending/notify.py 的 _send_video）的按鈕：選好之後，貼文那則不管是排程還是現在發都用影片
+// 影片預覽那則（trending/notify.py 的 send_video）的按鈕：選好之後，貼文那則不管是排程還是現在發都用影片
 async function chooseVideo(env, query, msg, day, on) {
   const posted = await alreadyPosted(env, day);
   if (posted) return answer(env, query, "這篇已經發過了");

@@ -60,14 +60,15 @@ DEMO_PROMPT = (
 )
 
 
-def wanted(post: dict) -> bool:
+def wanted(post: dict, force: bool = False) -> bool:
+    """force：你指定要做的，不限里程碑和大公司，但授權還是要符合。"""
     repo = post["repo"]
-    return repo.get("license") in LICENSES and (post.get("kind") == "stars" or bool(big_org(repo)))
+    return repo.get("license") in LICENSES and (force or post.get("kind") == "stars" or bool(big_org(repo)))
 
 
 def _head(post: dict) -> tuple[str, str]:
     """影片上方的 (小標, 一句說明)。里程碑用介紹那天的說明，小標是星數的變化。"""
-    card, label = post.get("card") or {}, f"{big_org(post['repo'])} 開源"
+    card, label = post.get("card") or {}, f"{org} 開源" if (org := big_org(post["repo"])) else "GitHub Trending 熱門專案"
     if post.get("kind") == "stars":
         from .extras import _stars_label
         original = json.loads(pick_file(post["quote"]).read_text())
@@ -78,13 +79,13 @@ def _head(post: dict) -> tuple[str, str]:
     return label, card.get("tagline") or post["repo"].get("description_zh") or ""
 
 
-def attach(post: dict) -> None:
+def attach(post: dict, force: bool = False) -> None:
     """替這篇做影片，成功就在 post["video"] 記下路徑。任何錯誤都不影響貼文。"""
     post.pop("video", None)
     out = PICKS_DOCS / f"{post['date']}.mp4"
     out.unlink(missing_ok=True)
     prune(post["date"])
-    if not wanted(post):
+    if not wanted(post, force):
         return
     try:
         if build(post, out) and out.stat().st_size > MAX_OUTPUT_BYTES:

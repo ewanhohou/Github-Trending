@@ -13,13 +13,17 @@ on:
         type: choice
         # top5 / model / stars：只產生那一種貼文（extras.py），用來手動補發或測試
         # deploy：只重新部署網站（部署失敗、圖片 404 時用）
+        # video：替 post_id 那篇做 demo 影片，只送影片預覽到 Telegram
         # resend：不重新產生，只把今天已有的報告、精選和其他貼文重送到 Telegram
-        options: [daily, weekly, pick, repost, translate, top5, model, stars, deploy, resend]
+        options: [daily, weekly, pick, repost, translate, top5, model, stars, deploy, resend, video]
         default: daily
       notify:
         description: 是否發送 Telegram 通知
         type: boolean
         default: true
+      post_id:
+        description: kind=video 時要做影片的貼文（例如 2026-12-29 或 2026-12-29-stars），留空是今天全部
+        default: ""
       only_if_missing:
         description: 今天的報告已經有了就不跑（Worker 觸發時用）
         type: boolean
@@ -129,7 +133,7 @@ jobs:
       # 每日精選以外的貼文：週日每週 Top 5 輪播，週三、六 AI 模型，其他天星數里程碑（有的話）
       - name: Extra post
         id: extra
-        if: ${{ !contains(fromJSON('["translate", "pick", "repost", "deploy", "resend"]'), steps.mode.outputs.kind) }}
+        if: ${{ !contains(fromJSON('["translate", "pick", "repost", "deploy", "resend", "video"]'), steps.mode.outputs.kind) }}
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -145,6 +149,19 @@ jobs:
             weekly|top5) python -m trending extra weekly --no-notify ;;
             *) python -m trending extra "$KIND" --no-notify ;;
           esac
+
+      - name: Demo video
+        if: steps.mode.outputs.kind == 'video'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          POST_ID: ${{ inputs.post_id }}
+        run: |
+          d=$(TZ=Asia/Taipei date +%F)
+          for f in $(if [ -n "$POST_ID" ]; then echo "data/picks/$POST_ID.json"; else ls data/picks/"$d"*.json; fi); do
+            python -m trending video "$(basename "$f" .json)" || echo "::warning::no video for $f"
+          done
 
       - name: Commit report data
         run: |
@@ -234,6 +251,19 @@ jobs:
             [ -f "$f" ] && python -m trending notify extra "$(basename "$f" .json)"
           done
           true
+
+      - name: Send the video preview
+        if: steps.mode.outputs.kind == 'video' && inputs.notify && (steps.deploy.outcome == 'success' || steps.deploy_retry.outcome == 'success')
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          THREADS_PUBLISH: ${{ vars.THREADS_PUBLISH }}
+          POST_ID: ${{ inputs.post_id }}
+        run: |
+          d=$(TZ=Asia/Taipei date +%F)
+          for f in $(if [ -n "$POST_ID" ]; then echo "data/picks/$POST_ID.json"; else ls data/picks/"$d"*.json; fi); do
+            python -m trending video "$(basename "$f" .json)" --notify
+          done
 
       - name: Report deploy failure
         if: steps.deploy.outcome == 'failure' && steps.deploy_retry.outcome != 'success'
