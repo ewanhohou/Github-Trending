@@ -68,6 +68,10 @@ const MIN_GAP = 3 * 3600 * 1000;
 const QUOTE_LINE = /\n+👇 當時的介紹$/;
 // 一天最多發幾篇（排程用；「現在發」不受限）。同一天第三篇的觀看只有前兩篇的零頭
 const MAX_POSTS_PER_DAY = 2;
+// 「🕒 改時間」列今天起幾天、每天幾個時段；離別篇不到 MENU_GAP 的不列
+const MENU_DAYS = 3;
+const MENU_PER_DAY = 6;
+const MENU_GAP = 3600 * 1000;
 // 開始發文超過這麼久還沒做完，就是 Worker 中途被中斷了
 const STUCK_AFTER = 10 * 60 * 1000;
 // 中斷的貼文最多自動接著做幾次
@@ -216,6 +220,7 @@ async function refreshToken(env) {
 // ---------- Telegram 按鈕 ----------
 //
 // later:<日期>    排到最佳時段          post:<日期>     馬上發
+// times:<日期>    列出可以排的時段      at:<日期>:<分鐘數>  排在這個時間
 // topics:<日期>   列出頻道              topic:<日期>:<第幾個或 n=不加>  選頻道
 // cancel:<日期>   取消排程              back:<日期>     回到主按鈕
 // ig:<日期>       IG 沒發成功時重試
@@ -291,6 +296,9 @@ async function handleButton(env, query, action, day, arg) {
   }
   if (action === "video") return chooseVideo(env, query, msg, day, arg === "1");
   if (action === "later") return schedulePost(env, query, msg, day);
+  if (action === "times") return showSlots(env, query, msg, day);
+  if (action === "at") return schedulePost(env, query, msg, day, Number(arg) * 60000);
+  if (action === "noop") return answer(env, query);
   if (action === "ig") return retryInstagram(env, query, msg, day);
   if (["regen", "hooks", "hook", "edit", "undo"].includes(action)) return handleEditButton(env, query, action, day, arg);
   if (action === "post") {
@@ -332,10 +340,13 @@ const usesVideo = async (env, day) => (await env.KV.get(`video:${day}`)) === "1"
 async function mainKeyboard(env, day) {
   const topic = await chosenTopic(env, day);
   const scheduled = (await getJSON(env, "schedule", {}))[day];
-  const first = scheduled
-    ? [{ text: `⏰ ${slotLabel(env, scheduled.at)}・取消`, callback_data: `cancel:${day}` }]
-    : [{ text: "⏰ 排到最佳時段", callback_data: `later:${day}` }];
-  const rows = [[...first, { text: "🚀 現在發", callback_data: `post:${day}` }], [
+  const rows = [[scheduled
+    ? { text: `⏰ ${slotLabel(env, scheduled.at)}・取消`, callback_data: `cancel:${day}` }
+    : { text: "⏰ 排到最佳時段", callback_data: `later:${day}` },
+  ], [
+    { text: scheduled ? "🕒 改時間" : "🕒 選時間", callback_data: `times:${day}` },
+    { text: "🚀 現在發", callback_data: `post:${day}` },
+  ], [
     { text: "🔄 換一版", callback_data: `regen:${day}` },
     { text: "🎣 換開頭", callback_data: `hooks:${day}` },
     { text: "✏️ 改稿", callback_data: `edit:${day}` },
@@ -376,18 +387,71 @@ async function setKeyboard(env, msg, markup) {
   }
 }
 
-async function schedulePost(env, query, msg, day) {
+// 排程前的檢查。不能排就回覆原因並回傳 null，可以就回傳貼文文字
+async function schedulable(env, query, msg, day) {
   const text = query.message.caption ?? query.message.text ?? "";
-  if (!text.trim()) return answer(env, query, "這則訊息沒有貼文內容");
+  const refuse = async (reason) => { await answer(env, query, reason); return null; };
+  if (!text.trim()) return refuse("這則訊息沒有貼文內容");
   const posted = await alreadyPosted(env, day);
   if (posted) {
-    await answer(env, query, "這篇已經發過了");
-    return setKeyboard(env, msg, postedKeyboard(posted, day));
+    await refuse("這篇已經發過了");
+    await setKeyboard(env, msg, postedKeyboard(posted, day));
+    return null;
   }
-  const { at, basis } = await nextSlot(env, Date.now(), day);
+  if (await env.KV.get(`lock:${day}`)) return refuse("已經在發了，來不及改時間");
+  if ((await getJSON(env, "schedule", {}))[day]?.now) return refuse("馬上就要發了，要改的話先按取消");
+  return text;
+}
+
+// chosen：在「🕒 改時間」自己選的時間；沒有就排到最佳時段
+async function schedulePost(env, query, msg, day, chosen) {
+  const text = await schedulable(env, query, msg, day);
+  if (text === null) return;
+  const now = Date.now();
+  if (chosen !== undefined) {
+    // 選單可能放了一陣子才按：時間過了，或附近剛排了別篇
+    const { others } = await slotContext(env, day);
+    const problem = !(chosen > now) ? "這個時間已經過了，再選一次"
+      : others.some((t) => Math.abs(chosen - t) < MENU_GAP) ? "那個時間附近剛排了別篇，再選一次" : null;
+    if (problem) return showSlots(env, query, msg, day, problem);
+  }
+  const { at, basis } = chosen === undefined ? await nextSlot(env, now, day) : { at: chosen, basis: "" };
   await updateSchedule(env, (s) => { s[day] = { at, text, ...msg }; });
-  await answer(env, query, `已排在 ${slotLabel(env, at)} 發${(await usesVideo(env, day)) ? "（影片版）" : ""}。${basis}`);
+  await answer(env, query, `已排在 ${slotLabel(env, at)} 發${(await usesVideo(env, day)) ? "（影片版）" : ""}${basis ? `。${basis}` : ""}`);
   await setKeyboard(env, msg, await mainKeyboard(env, day));
+}
+
+// 「🕒 改時間」：把按鈕換成接下來幾天能排的時段
+async function showSlots(env, query, msg, day, problem) {
+  if (!problem && await schedulable(env, query, msg, day) === null) return;
+  const now = Date.now();
+  const options = await slotOptions(env, now, day);
+  if (!options.length) {
+    await answer(env, query, "接下來 3 天沒有適合的時段，可以直接按「現在發」");
+    return setKeyboard(env, msg, await mainKeyboard(env, day));
+  }
+  const local = (at) => { const t = ownerTime(env, at); return `${pad(t.hour)}:${pad(t.minute)}`; };
+  const clock = (at) => { const t = taipei(at); return `${pad(t.hour)}:${pad(t.minute)}`; };
+  const abroad = options.some((o) => local(o.at) !== clock(o.at));
+  await answer(env, query, problem || [
+    abroad ? `前面是台北時間，括號是${ownerLabel(env)}` : "台北時間",
+    options.some((o) => o.best) ? "⭐ 建議的時段" : "",
+    options.some((o) => o.near) ? `⚠️ 離別篇不到 ${MIN_GAP / HOUR} 小時` : "",
+  ].filter(Boolean).join("；"));
+  const rows = [];
+  for (const date of new Set(options.map((o) => taipei(o.at).date))) {
+    const slots = options.filter((o) => taipei(o.at).date === date);
+    const name = slotLabel(env, slots[0].at, now).split(" ")[0];
+    const count = slots[0].count ? `・已有 ${slots[0].count} 篇` : "";
+    rows.push([{ text: `📅 ${name}（${"日一二三四五六"[taipei(slots[0].at).weekday]}）${count}`, callback_data: `noop:${day}` }]);
+    const buttons = slots.map((o) => ({
+      text: `${o.current ? "✅" : o.best ? "⭐" : ""}${clock(o.at)}${abroad ? ` (${local(o.at)})` : ""}${o.near ? "⚠️" : ""}`,
+      callback_data: `at:${day}:${o.at / 60000}`,
+    }));
+    for (let i = 0; i < buttons.length; i += 3) rows.push(buttons.slice(i, i + 3));
+  }
+  rows.push([{ text: "↩️ 返回", callback_data: `back:${day}` }]);
+  return setKeyboard(env, msg, { inline_keyboard: rows });
 }
 
 // 「🚀 現在發」：排進排程、時間設成現在，下一分鐘的排程就會發（見 scheduled）
@@ -500,7 +564,7 @@ async function onReply(env, message) {
 // 那則訊息的按鈕上寫的是哪一篇
 function dayOnButtons(message) {
   for (const button of (message?.reply_markup?.inline_keyboard || []).flat()) {
-    const m = /^(?:later|post|cancel|topics|regen|edit):([^:]+)/.exec(button.callback_data || "");
+    const m = /^(?:later|post|cancel|topics|regen|edit|back):([^:]+)/.exec(button.callback_data || "");
     if (m) return m[1];
   }
   return null;
@@ -772,17 +836,46 @@ async function runFollowups(env, now) {
   }
 }
 
+// 挑時段要避開的：others 是其他排好的，taken 再加上最近發的那篇，used(at) 是台北那天已經有幾篇（發了的加排好的）
+async function slotContext(env, day) {
+  const schedule = await getJSON(env, "schedule", {});
+  const posts = (await getJSON(env, "history", { posts: [] })).posts;
+  const others = Object.entries(schedule).filter(([d]) => d !== day).map(([, job]) => job.at);
+  return {
+    others,
+    current: schedule[day]?.at,
+    taken: [posts.at(-1)?.at || 0, ...others],
+    used: (at) => [...posts.map((p) => p.at), ...others].filter((t) => taipei(t).date === taipei(at).date).length,
+  };
+}
+
+// 給你自己挑的時段，照時間順序，每天列成效最好的 MENU_PER_DAY 個。
+// best：「⏰ 排到最佳時段」會排的那個；current：現在排的；near：離別篇不到 MIN_GAP；count：那天已經有幾篇（自己挑的不限一天幾篇）
+async function slotOptions(env, now, day) {
+  const best = (await nextSlot(env, now, day)).at;
+  const { hours } = await rankedHours(env, now, false);
+  const { taken, used, current } = await slotContext(env, day);
+  const gap = (at) => Math.min(...taken.map((t) => Math.abs(at - t)));
+  const out = [];
+  for (let days = 0; days < MENU_DAYS; days++) {
+    const { date } = taipei(now + days * DAY);
+    const open = hours.filter((hour) => DEFAULT_HOURS.includes(hour))
+      .map((hour) => Date.parse(`${date}T${pad(hour)}:00:00+08:00`))
+      .filter((at) => at >= now + 10 * 60 * 1000 && awake(env, at) && gap(at) >= MENU_GAP);
+    // 建議的和現在排的一定要列；其他的離別篇夠遠的先列，同樣的照時段排名
+    const rank = (at) => (at === best || at === current ? 0 : gap(at) >= MIN_GAP ? 1 : 2);
+    out.push(...open.sort((a, b) => rank(a) - rank(b)).slice(0, MENU_PER_DAY));
+  }
+  return out.sort((a, b) => a - b)
+    .map((at) => ({ at, best: at === best, current: at === current, near: gap(at) < MIN_GAP, count: used(at) }));
+}
+
 // 下一個最佳時段（台北時間整點）：照排名一個個試，跳過已經過了的、發文後 1 小時你那邊不方便回留言的
 // 同一天有兩篇時（例如每日精選加 AI 模型），兩篇至少隔 MIN_GAP，免得互搶觀看
 async function nextSlot(env, now, day) {
   const { hours, basis, explore } = await rankedHours(env, now);
-  const schedule = await getJSON(env, "schedule", {});
-  const posts = (await getJSON(env, "history", { posts: [] })).posts;
-  const lastPost = posts.at(-1)?.at || 0;
-  const others = Object.entries(schedule).filter(([d]) => d !== day).map(([, job]) => job.at);
-  const taken = [lastPost, ...others];
+  const { taken, used } = await slotContext(env, day);
   // 台北同一天已經有 MAX_POSTS_PER_DAY 篇（發了的加排好的）就排到隔天
-  const used = (at) => [...posts.map((p) => p.at), ...others].filter((t) => taipei(t).date === taipei(at).date).length;
   const free = (at) => taken.every((t) => Math.abs(at - t) >= MIN_GAP) && used(at) < MAX_POSTS_PER_DAY;
   for (let days = 0; days <= 2; days++) {
     for (const hour of hours) {
@@ -798,10 +891,10 @@ async function nextSlot(env, now, day) {
 
 // 時段排名：自己的貼文夠多就照觀看中位數，不夠就用 DEFAULT_HOURS。
 // 每 EXPLORE_EVERY 篇有一篇改排到資料最少的時段，累積各時段的數據
-async function rankedHours(env, now) {
+async function rankedHours(env, now, explore = true) {
   const all = (await getJSON(env, "history", { posts: [] })).posts;
   const fallback = [...DEFAULT_HOURS, ...Array.from({ length: 24 }, (_, h) => h).filter((h) => !DEFAULT_HOURS.includes(h))];
-  if (all.length % EXPLORE_EVERY === EXPLORE_EVERY - 1) {
+  if (explore && all.length % EXPLORE_EVERY === EXPLORE_EVERY - 1) {
     const counts = Object.fromEntries(hourStats(all.filter((p) => p.metrics)).map((b) => [b.hour, b.count]));
     const hours = [...EXPLORE_HOURS].sort((a, b) => (counts[a] || 0) - (counts[b] || 0));
     return { hours: [...hours, ...fallback.filter((h) => !hours.includes(h))], basis: "這篇試試資料比較少的時段", explore: counts };

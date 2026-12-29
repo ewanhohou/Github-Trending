@@ -81,6 +81,7 @@ GitHub Actions is free for public repos. A run takes 1–2 minutes.
 `worker/` is a Cloudflare Worker (the free plan is enough). It posts the card and the post through the Threads API, then adds the "🔗 留言區連結" line as the first reply, and the button turns into a link to the post. The buttons under the card:
 
 - **⏰ 排到最佳時段** (schedule): posts at the next best time slot (Taipei time, with your local time alongside). Until 10 of your posts have engagement data it follows Taiwanese Threads' peaks (21:00 on weekday evenings first, then 20:00, 22:00, 19:00); after that it uses the hour with your highest median views. Either way it skips slots too late for you to reply to comments in the hour after posting. Tap it again to cancel
+- **🕒 選時間** (pick a time): choose a slot in the next 3 days yourself. Once a post is scheduled it becomes "🕒 改時間" (change time), with no need to cancel first. Times are in Taipei time with your local time in brackets; ⭐ is the suggested slot, ✅ the current one, and ⚠️ means less than 3 hours from another post
 - **🚀 現在發** (post now): posts within a minute (the per-minute schedule does the posting, so Telegram never waits on it)
 - **🔄 換一版** (rewrite): the AI writes another version from the same source material
 - **🎣 換開頭** (new hook): the AI suggests 3 opening lines; pick one to replace the first line

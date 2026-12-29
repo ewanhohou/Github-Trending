@@ -117,12 +117,13 @@ def send_video(pick: dict) -> None:
 
 
 def _publish_button(pick: dict) -> dict | None:
-    """發到 Threads 的按鈕，由 worker/ 處理：排到最佳時段、馬上發、改稿、換頻道（worker/topics.json，第一個是預設）。
+    """發到 Threads 的按鈕，由 worker/ 處理：排到最佳時段、自己選時間、馬上發、改稿、換頻道（worker/topics.json，第一個是預設）。
     放在貼文那則，worker 從那則讀貼文內容。要跟 worker/src/index.js 的 mainKeyboard 一致。"""
     if not (config.THREADS_PUBLISH and full_post(pick)):
         return None
     day = pick["date"]
-    rows = [[{"text": "⏰ 排到最佳時段", "callback_data": f"later:{day}"},
+    rows = [[{"text": "⏰ 排到最佳時段", "callback_data": f"later:{day}"}],
+            [{"text": "🕒 選時間", "callback_data": f"times:{day}"},
              {"text": "🚀 現在發", "callback_data": f"post:{day}"}],
             [{"text": "🔄 換一版", "callback_data": f"regen:{day}"},
              {"text": "🎣 換開頭", "callback_data": f"hooks:{day}"},
