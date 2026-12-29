@@ -98,6 +98,24 @@ def _send_text(text: str, markup: dict | None = None) -> None:
               disable_web_page_preview=True, **extra)
 
 
+def _send_video(pick: dict) -> None:
+    """demo 影片（video.py）另外一則預覽，按按鈕才會改用影片發。要跟 worker/src/index.js 的 videoKeyboard 一致。"""
+    path = config.DOCS_DIR / pick["video"] if pick.get("video") else None
+    if not (path and path.exists()):
+        return
+    extra = {"caption": "🎬 影片版預覽，畫面來自專案的 README"}
+    if _publish_button(pick):
+        extra["caption"] += "\n要用影片發的話先按下面的按鈕，再到貼文那則按發文；沒按就照常發圖"
+        extra["reply_markup"] = json.dumps({"inline_keyboard": [[
+            {"text": "🎬 改用影片發", "callback_data": f"video:{pick['date']}:1"}]]})
+    try:
+        with path.open("rb") as f:
+            _telegram("sendVideo", files={"video": (path.name, f, "video/mp4")}, chat_id=config.TELEGRAM_CHAT_ID,
+                      supports_streaming="true", **extra)
+    except requests.RequestException as e:  # 圖文已經送出了，影片預覽送不出去不算失敗
+        log.warning("video preview not sent: %s", type(e).__name__)
+
+
 def _publish_button(pick: dict) -> dict | None:
     """發到 Threads 的按鈕，由 worker/ 處理：排到最佳時段、馬上發、改稿、換頻道（worker/topics.json，第一個是預設）。
     放在貼文那則，worker 從那則讀貼文內容。要跟 worker/src/index.js 的 mainKeyboard 一致。"""
@@ -145,6 +163,7 @@ def send_extra(post: dict) -> bool:
         _send_post(post, message)
     for comment in comments:
         _send_text(comment)
+    _send_video(post)
     return True
 
 
@@ -179,4 +198,5 @@ def send_pick(pick: dict, *, summary: bool = False) -> bool:
     _send_post(pick, message)
     for comment in comments:
         _send_text(comment)
+    _send_video(pick)
     return True

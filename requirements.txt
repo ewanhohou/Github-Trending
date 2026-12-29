@@ -3,3 +3,4 @@ beautifulsoup4==4.15.0
 Jinja2==3.1.6
 playwright==1.64.1
 opencc-python-reimplemented==0.1.7
+imageio-ffmpeg==0.6.0

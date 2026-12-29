@@ -17,7 +17,7 @@ from datetime import date, timedelta
 
 import requests
 
-from . import config, github, translate
+from . import config, github, translate, video
 from .pick import (PICKS_DOCS, _clip, _fetch_image, _fit, _parse_json, card_content, casual, daily_files,
                    generate_background, big_org, pick_file, post_file, render_card, screenshot, write_post, write_tags)
 from .report import latest_report, save_json, today_local
@@ -372,10 +372,12 @@ def build_stars(day: date) -> dict | None:
     announced = json.loads(MILESTONES_FILE.read_text()) if MILESTONES_FILE.exists() else {}
     announced[full_name] = sorted(set(announced.get(full_name, [])) | {t for t in THRESHOLDS if t <= threshold})
     save_json(MILESTONES_FILE, announced)
-    return {
+    post = {
         "date": post_id, "day": day.isoformat(), "kind": "stars", "quote": pick["date"],
         "title": KIND_TITLES["stars"],
         "summary": [f'<a href="{pick["repo"]["url"]}">{full_name}</a> 破 {_stars_label(threshold)} 星（{picked.month}/{picked.day} 介紹）'],
         "image": str(image.relative_to(config.DOCS_DIR)), "repo": repo, "tags": pick.get("tags", []),
         "milestone": threshold,
     }
+    video.attach(post)
+    return post

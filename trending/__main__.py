@@ -10,6 +10,7 @@
   python -m trending translate              替既有報告補上中文翻譯並重建網頁
   python -m trending extra  auto|weekly|model|stars [--no-notify]
                                             其他貼文（extras.py）：每週 Top 5 輪播、AI 模型、星數里程碑；auto 照星期幾決定
+  python -m trending video <id>             替已經有的精選或里程碑重做 demo 影片（video.py）
   python -m trending notify daily|weekly|pick  傳送最新一份報告或精選的通知（日報會附上當天的精選說明）
                             [--summary]     pick 時另外先送精選說明（沒有同時發日報時用）
   python -m trending notify extra <id>      傳送 extra 產生的那篇（貼文不在的話先用存下來的資料重組）
@@ -22,7 +23,7 @@ import logging
 import os
 import sys
 
-from . import extras, notify, pick, render, report, translate, usage
+from . import extras, notify, pick, render, report, translate, usage, video
 
 
 def main() -> int:
@@ -42,6 +43,8 @@ def main() -> int:
     p.add_argument("--no-notify", action="store_true")
     sub.add_parser("render")
     sub.add_parser("translate")
+    p = sub.add_parser("video")
+    p.add_argument("id")
     p = sub.add_parser("notify")
     p.add_argument("kind", choices=["daily", "weekly", "pick", "extra"])
     p.add_argument("id", nargs="?")
@@ -72,6 +75,16 @@ def main() -> int:
                     f.write(f"id={result['date']}\n")
             if not args.no_notify:
                 notify.send_extra(result)
+    elif args.cmd == "video":
+        path = pick.pick_file(args.id)
+        if not path.exists():
+            logging.error("no post %s", args.id)
+            return 1
+        post = json.loads(path.read_text())
+        video.attach(post)
+        report.save_json(path, post)
+        if not post.get("video"):
+            return 1
     elif args.cmd == "notify" and args.kind == "extra":
         path = pick.pick_file(args.id or "")
         if not (args.id and path.exists()):

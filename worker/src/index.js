@@ -30,6 +30,9 @@ const IG_TAG_LIMIT = 5;
 const BACKFILL_GAP = 3600 * 1000;
 const POLL_INTERVAL_MS = 3000;
 const POLL_ATTEMPTS = 15;
+// 影片要轉檔，比圖片久很多。隔久一點問，免得 Threads 加 IG 用掉太多請求（一次執行最多 50 個）
+const VIDEO_POLL_INTERVAL_MS = 12000;
+const VIDEO_POLL_ATTEMPTS = 10;
 
 const HOUR = 3600 * 1000;
 const DAY = 24 * HOUR;
@@ -217,7 +220,7 @@ async function refreshToken(env) {
 // ig:<日期>       IG 沒發成功時重試
 // regen:<日期>    換一版                hooks:<日期>    給 3 個開頭選
 // edit:<日期>     打字說要怎麼改        hook:<日期>:<第幾個或 x=都不要>
-// undo:<日期>     回上一版
+// undo:<日期>     回上一版              video:<日期>:<1 或 0>  用影片發／改回圖片（在影片預覽那則）
 // 舊訊息的 post:<日期>:<第幾個或 n> 是「選了頻道就馬上發」
 
 async function onTelegram(request, env) {
@@ -285,6 +288,7 @@ async function handleButton(env, query, action, day, arg) {
     await answer(env, query, "已取消排程");
     return setKeyboard(env, msg, await mainKeyboard(env, day));
   }
+  if (action === "video") return chooseVideo(env, query, msg, day, arg === "1");
   if (action === "later") return schedulePost(env, query, msg, day);
   if (action === "ig") return retryInstagram(env, query, msg, day);
   if (["regen", "hooks", "hook", "edit", "undo"].includes(action)) return handleEditButton(env, query, action, day, arg);
@@ -303,6 +307,25 @@ async function chosenTopic(env, day) {
   const topic = await env.KV.get(`topic:${day}`);
   return topic ?? (TOPICS[0] || "");
 }
+
+// 影片預覽那則（trending/notify.py 的 _send_video）的按鈕：選好之後，貼文那則不管是排程還是現在發都用影片
+async function chooseVideo(env, query, msg, day, on) {
+  const posted = await alreadyPosted(env, day);
+  if (posted) return answer(env, query, "這篇已經發過了");
+  if (await env.KV.get(`lock:${day}`)) return answer(env, query, "已經在發了，來不及換");
+  if (on) await env.KV.put(`video:${day}`, "1", { expirationTtl: 14 * 24 * 3600 });
+  else await env.KV.delete(`video:${day}`);
+  await answer(env, query, on ? "這篇會用影片發" : "改回用圖片發");
+  return setKeyboard(env, msg, videoKeyboard(day, on));
+}
+
+function videoKeyboard(day, on) {
+  return { inline_keyboard: [[on
+    ? { text: "✅ 會用影片發・改回圖片", callback_data: `video:${day}:0` }
+    : { text: "🎬 改用影片發", callback_data: `video:${day}:1` }]] };
+}
+
+const usesVideo = async (env, day) => (await env.KV.get(`video:${day}`)) === "1";
 
 // 說明圖下面的按鈕。沒排程、沒改過、預設頻道時要跟 trending/notify.py 的 _publish_button 一致
 async function mainKeyboard(env, day) {
@@ -362,7 +385,7 @@ async function schedulePost(env, query, msg, day) {
   }
   const { at, basis } = await nextSlot(env, Date.now(), day);
   await updateSchedule(env, (s) => { s[day] = { at, text, ...msg }; });
-  await answer(env, query, `已排在 ${slotLabel(env, at)} 發。${basis}`);
+  await answer(env, query, `已排在 ${slotLabel(env, at)} 發${(await usesVideo(env, day)) ? "（影片版）" : ""}。${basis}`);
   await setKeyboard(env, msg, await mainKeyboard(env, day));
 }
 
@@ -374,7 +397,7 @@ async function postNow(env, query, msg, day, topic) {
   if (await env.KV.get(`lock:${day}`)) return answer(env, query, "正在發文或已經發過了");
   if ((await getJSON(env, "schedule", {}))[day]?.now) return answer(env, query, "已經在排隊了，1 分鐘內會發");
   await updateSchedule(env, (s) => { s[day] = { at: Date.now(), text, ...msg, topic, now: true }; });
-  await answer(env, query, "1 分鐘內發出，發好會通知你");
+  await answer(env, query, (await usesVideo(env, day)) ? "影片版 1 分鐘內開始發，轉檔要幾分鐘，發好會通知你" : "1 分鐘內發出，發好會通知你");
   await setKeyboard(env, msg, { inline_keyboard: [[{ text: "⏳ 1 分鐘內發出・取消", callback_data: `cancel:${day}` }]] });
 }
 
@@ -643,9 +666,10 @@ async function publishJob(env, day, job) {
     console.error(`publish ${day} failed: ${e.message}`);
     await env.KV.delete(`lock:${day}`);
     await setKeyboard(env, msg, await mainKeyboard(env, day)).catch(() => {});
-    await notify(env, job.now
+    const tip = (await usesVideo(env, day)) ? "\n這篇選了影片，影片一直不行的話，到影片預覽那則改回圖片再發。" : "";
+    await notify(env, (job.now
       ? `❌ 發到 Threads 失敗：${e.message}\n修好之後可以再按一次按鈕。`
-      : `❌ 排程發文失敗：${e.message}\n修好之後按那則的「🚀 現在發」或重新排程。`);
+      : `❌ 排程發文失敗：${e.message}\n修好之後按那則的「🚀 現在發」或重新排程。`) + tip);
     return false;
   } finally {
     await updateInflight(env, (jobs) => delete jobs[day]);
@@ -724,7 +748,7 @@ async function afterPublish(env, msg, done) {
   await env.KV.put("followups", JSON.stringify(followups));
   const history = await getJSON(env, "history", { posts: [] });
   if (!history.posts.some((p) => p.id === done.postId)) {
-    history.posts.push({ id: done.postId, at: done.at, permalink: done.permalink, hook: done.hook, topic: done.topic, kind: done.kind });
+    history.posts.push({ id: done.postId, at: done.at, permalink: done.permalink, hook: done.hook, topic: done.topic, kind: done.kind, ...(done.video && { video: true }) });
     await env.KV.put("history", JSON.stringify(history));
   }
   await putJSON(env, `post:${done.day}`, { ...done.record, announced: true });
@@ -833,8 +857,11 @@ async function publish(env, day, text, topic) {
 
   if (!done.postId) {
     const images = imagesOf(env, pick);
+    const video = pick.video && (await usesVideo(env, day));
     let post;
-    if (images.length > 1) {
+    if (video) {
+      post = { media_type: "VIDEO", video_url: `${env.PAGES_URL}${pick.video}`, text };
+    } else if (images.length > 1) {
       const children = [];
       for (const url of images) {
         children.push((await call("POST", "/v1.0/me/threads", {
@@ -849,6 +876,7 @@ async function publish(env, day, text, topic) {
     if (topic) post.topic_tag = topic;
     done.postId = await createAndPublish(auth, post);
     done.topic = topic;
+    done.video = Boolean(video);
     done.at = Date.now();
     // 一發出去就記下來，後面不管在哪裡中斷都不會重複發
     await putJSON(env, `post:${day}`, done);
@@ -881,7 +909,7 @@ async function publish(env, day, text, topic) {
     } else {
       done.igStarted = true;
       await putJSON(env, `post:${day}`, done);
-      done.ig = await publishInstagram(env, pick, text).catch((e) => ({ error: e.message }));
+      done.ig = await publishInstagram(env, pick, text, done.video).catch((e) => ({ error: e.message }));
     }
     delete done.igStarted;
     igFailed = Boolean(done.ig.error);
@@ -986,16 +1014,22 @@ async function instagramAccount(env) {
   return data[0];
 }
 
-async function publishInstagram(env, pick, text) {
+async function publishInstagram(env, pick, text, useVideo = false) {
   if (!env.INSTAGRAM_TOKEN) throw new Error("還沒設定 INSTAGRAM_TOKEN");
   const images = imagesOf(env, pick);
-  if (!images.length) throw new Error("這篇沒有說明圖，IG 一定要有圖");
+  const video = useVideo && pick.video;
+  if (!images.length && !video) throw new Error("這篇沒有說明圖，IG 一定要有圖");
   const token = env.INSTAGRAM_TOKEN;
   try {
     const account = await instagramAccount(env);
     const caption = instagramCaption(pick, text);
     let id;
-    if (images.length > 1) {
+    if (video) {
+      // IG 的單支影片一律是 Reels
+      ({ id } = await call("POST", `${IG_GRAPH}/${account.id}/media`, {
+        media_type: "REELS", video_url: `${env.PAGES_URL}${pick.video}`, caption, share_to_feed: "true", access_token: token,
+      }));
+    } else if (images.length > 1) {
       // 輪播：先建每張圖，再用這些圖建輪播（IG 最多 10 張）
       const children = [];
       for (const url of images.slice(0, 10)) {
@@ -1009,7 +1043,8 @@ async function publishInstagram(env, pick, text) {
     } else {
       ({ id } = await call("POST", `${IG_GRAPH}/${account.id}/media`, { image_url: images[0], caption, access_token: token }));
     }
-    for (let i = 0; i < POLL_ATTEMPTS; i++) {
+    for (let i = 0; i < (video ? VIDEO_POLL_ATTEMPTS : POLL_ATTEMPTS); i++) {
+      if (video) await sleep(VIDEO_POLL_INTERVAL_MS);
       const { status_code } = await call("GET", `${IG_GRAPH}/${id}`, { fields: "status_code", access_token: token });
       if (status_code === "FINISHED") {
         const published = await call("POST", `${IG_GRAPH}/${account.id}/media_publish`, { creation_id: id, access_token: token });
@@ -1018,8 +1053,8 @@ async function publishInstagram(env, pick, text) {
           .catch(() => ({}));
         return { id: published.id, permalink: permalink || `https://www.instagram.com/${account.username}/` };
       }
-      if (status_code === "ERROR" || status_code === "EXPIRED") throw new Error(`IG 處理圖片失敗（${status_code}）`);
-      await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS));
+      if (status_code === "ERROR" || status_code === "EXPIRED") throw new Error(`IG 處理${video ? "影片" : "圖片"}失敗（${status_code}）`);
+      if (!video) await sleep(POLL_INTERVAL_MS);
     }
     throw new Error("IG 處理太久，沒有發出去");
   } catch (e) {
@@ -1041,11 +1076,21 @@ async function retryInstagram(env, query, msg, day) {
   }
   const lock = `iglock:${day}`;
   if (await env.KV.get(lock)) return answer(env, query, "正在發 IG…");
+  if (done.video) {
+    // 影片要轉檔好幾分鐘，在 webhook 裡做會被中斷：清掉失敗的紀錄排進排程，publish 會只補 IG
+    if (done.igStarted) return answer(env, query, "正在發 IG…");
+    delete done.ig;
+    await env.KV.put(`post:${day}`, JSON.stringify(done));
+    await env.KV.delete(`lock:${day}`);
+    const text = query.message.caption ?? query.message.text ?? "";
+    await updateSchedule(env, (s) => { s[day] = { at: Date.now(), text, ...msg, topic: done.topic, now: true }; });
+    return answer(env, query, "1 分鐘內重新發到 IG，影片轉檔要幾分鐘");
+  }
   await env.KV.put(lock, "1", { expirationTtl: 300 });
   await answer(env, query, "重新發到 IG…");
   try {
     const text = stripTags(query.message.caption ?? query.message.text ?? "");
-    done.ig = await publishInstagram(env, await loadPick(env, day), text).catch((e) => ({ error: e.message }));
+    done.ig = await publishInstagram(env, await loadPick(env, day), text, done.video).catch((e) => ({ error: e.message }));
     await env.KV.put(`post:${day}`, JSON.stringify(done));
   } finally {
     await env.KV.delete(lock);
@@ -1177,10 +1222,14 @@ async function postExists(auth, id) {
   throw new Error(data.error?.message || `HTTP ${res.status}`);
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function createAndPublish(auth, params) {
   const { id } = await call("POST", "/v1.0/me/threads", { ...params, access_token: auth.token });
-  // Threads 要先處理完圖片才能發佈，處理狀態變成 FINISHED 再發
-  for (let i = 0; i < POLL_ATTEMPTS; i++) {
+  // Threads 要先處理完圖片或影片才能發佈，處理狀態變成 FINISHED 再發
+  const video = params.media_type === "VIDEO";
+  for (let i = 0; i < (video ? VIDEO_POLL_ATTEMPTS : POLL_ATTEMPTS); i++) {
+    if (video) await sleep(VIDEO_POLL_INTERVAL_MS);
     const { status, error_message } = await call("GET", `/v1.0/${id}`, {
       fields: "status,error_message",
       access_token: auth.token,
@@ -1193,7 +1242,7 @@ async function createAndPublish(auth, params) {
       return published.id;
     }
     if (status === "ERROR" || status === "EXPIRED") throw new Error(`Threads 處理失敗：${error_message || status}`);
-    await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS));
+    if (!video) await sleep(POLL_INTERVAL_MS);
   }
   throw new Error("Threads 處理太久，沒有發出去");
 }
@@ -1526,6 +1575,7 @@ async function sendStats(env, now) {
   groups("📅 星期幾（台北）：", settled, (p) => taipei(p.at).weekday, (d) => `星期${weekdays[d]}`);
   groups("🏷 頻道：", posts.filter((p) => p.topic !== undefined), (p) => p.topic || "不加頻道", escape);
   groups("🧩 內容類型：", posts.filter((p) => p.kind), (p) => p.kind, (k) => KIND_LABELS[k] || escape(k));
+  if (posts.some((p) => p.video)) groups("🎬 圖片和影片：", posts.filter((p) => p.kind === "stars" || p.kind === "daily"), (p) => (p.video ? "影片" : "圖片"), escape);
   lines.push("", "🏆 觀看最高：");
   for (const p of [...posts].sort((a, b) => b.metrics.views - a.metrics.views).slice(0, 5)) {
     lines.push(`　👀 ${p.metrics.views}・📤 ${p.metrics.shares || 0} <a href="${escape(p.permalink)}">${escape(p.hook || "（沒有文字）")}</a>（${shortDate(p.at)} ${pad(taipei(p.at).hour)} 點）`);
