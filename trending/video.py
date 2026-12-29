@@ -12,14 +12,16 @@ import logging
 import re
 import subprocess
 import tempfile
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
 
-from . import config, github, translate
+from . import config, github, translate, usage
 from .pick import CARD_SIZE, PICKS_DOCS, big_org, pick_file, screenshot
+from .report import save_json
 
 log = logging.getLogger(__name__)
 
@@ -31,13 +33,20 @@ MEDIA_TOP, FOOTER_HEIGHT, GAP = 330, 110, 24
 MEDIA_MAX = MAX_HEIGHT - MEDIA_TOP - FOOTER_HEIGHT
 FPS = 30
 MAX_CLIPS = 3
-MAX_CANDIDATES = 8  # 最多下載幾個素材來看
+MAX_CANDIDATES = 5  # 最多下載幾個素材來看，每個最多問一次 AI
 MAX_BYTES = 40_000_000
 MIN_SOURCE_WIDTH = 320
-CLIP_SECONDS = 10  # 一段最長幾秒；原片比較長就加速（最多 MAX_SPEED 倍），再長就只取一段
+# 短影音的長度比較有人看完：依段數決定每段最長幾秒，全長不超過 15 秒。原片比較長就加速（最多 MAX_SPEED 倍），再長就只取一段
+CLIP_SECONDS = {1: 10, 2: 6, 3: 4.5}
+STACKED_SECONDS = 8  # 兩段上下同時播
+MIN_SHOWN = 3  # 一段至少出現幾秒，太短的動畫重複播
 MAX_SPEED = 3
-STILL_SECONDS = 3.5
+STILL_SECONDS = 3
 MIN_MOTION_SECONDS = 1
+# 不超出免費額度：今天的 Workers AI 用量過半就不為影片用 AI，留給貼文；影片太大或太舊的不留在網站上
+AI_BUDGET = 5000
+MAX_OUTPUT_BYTES = 6_000_000
+KEEP_DAYS = 30
 
 NOT_DEMO = re.compile(r"badge|shields\.io|star-history|contrib\.rocks|logo|icon|avatar|sponsor|banner|\.svg(?:$|\?)", re.I)
 DEMO_PROMPT = (
@@ -71,15 +80,32 @@ def attach(post: dict) -> None:
     post.pop("video", None)
     out = PICKS_DOCS / f"{post['date']}.mp4"
     out.unlink(missing_ok=True)
+    prune(post["date"])
     if not wanted(post):
         return
     try:
-        if build(post, out):
+        if build(post, out) and out.stat().st_size > MAX_OUTPUT_BYTES:
+            raise RuntimeError(f"too big ({out.stat().st_size / 1e6:.1f} MB)")
+        if out.exists():
             post["video"] = f"picks/{out.name}"
             log.info("video %s (%.1f MB)", out.name, out.stat().st_size / 1e6)
     except Exception as e:  # noqa: BLE001 影片是附加的，做不出來就算了
         log.warning("no video for %s: %s", post["date"], e)
         out.unlink(missing_ok=True)
+
+
+def prune(post_id: str) -> None:
+    """刪掉 KEEP_DAYS 天以前的影片（發出去之後 Threads 和 IG 有自己的一份），貼文資料裡的路徑一起拿掉，才不會發到不存在的影片。"""
+    since = (date.fromisoformat(post_id[:10]) - timedelta(days=KEEP_DAYS)).isoformat()
+    for path in PICKS_DOCS.glob("????-??-??*.mp4"):
+        if path.stem[:10] >= since:
+            continue
+        path.unlink()
+        data = pick_file(path.stem)
+        if data.exists():
+            old = json.loads(data.read_text())
+            if old.pop("video", None):
+                save_json(data, old)
 
 
 def find_media(full_name: str) -> list[str]:
@@ -174,18 +200,18 @@ def _is_demo(frame: Path, moving: bool, about: str) -> bool:
     if not frame.exists():
         return False
     answer = translate.chat(DEMO_PROMPT, f"The project: {about}\nDoes this image show the software in use or its output?",
-                            image=frame.read_bytes(), temperature=0, max_tokens=5) if translate.enabled() else None
-    # 模型沒辦法用時：會動的多半是 demo，靜態圖多半是橫幅或架構圖
+                            image=frame.read_bytes(), temperature=0, max_tokens=5) if translate.enabled() and usage.today() < AI_BUDGET else None
+    # 模型沒辦法用或額度要省著用時：會動的多半是 demo，靜態圖多半是橫幅或架構圖
     return answer.strip().upper().startswith("Y") if answer else moving
 
 
-def _clips(post: dict, tmp: Path) -> list[dict]:
-    """下載素材，挑出是操作畫面或成果的，轉成同樣的影格率、去掉聲音。"""
-    clips = []
+def _sources(post: dict, tmp: Path) -> list[dict]:
+    """下載素材，挑出是操作畫面或成果的，最多 MAX_CLIPS 個。"""
+    sources = []
     repo = post["repo"]
     about = f"{repo['full_name']}: {repo.get('description') or ''}"
     for i, url in enumerate(find_media(repo["full_name"])[:MAX_CANDIDATES]):
-        raw, clip, frame = tmp / f"raw{i}", tmp / f"clip{i}.mp4", tmp / f"frame{i}.jpg"
+        raw, frame = tmp / f"raw{i}", tmp / f"frame{i}.jpg"
         fmt = _download(url, raw)
         info = _probe(fmt, raw) if fmt else None
         if not info or info[0] < MIN_SOURCE_WIDTH:
@@ -193,46 +219,55 @@ def _clips(post: dict, tmp: Path) -> list[dict]:
         w, h, seconds = info
         moving = seconds >= MIN_MOTION_SECONDS
         # 已經有會動的，就不混靜態截圖
-        if not moving and any(c["moving"] for c in clips):
+        if not moving and any(s["moving"] for s in sources):
             continue
-        fw, fh = _fit_size(w, h)
-        video = f"fps={FPS},scale={fw}:{fh}:flags=lanczos:out_range=tv,setsar=1,format=yuv420p"
-        encode = ["-an", "-sn", "-dn", "-map_metadata", "-1", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16"]
         try:
-            if moving:
-                speed = min(MAX_SPEED, max(1, seconds / CLIP_SECONDS))
-                length = min(seconds / speed, CLIP_SECONDS)
-                # 長片的開頭常是片頭字卡，從 15% 的地方開始
-                start = seconds * 0.15 if seconds > CLIP_SECONDS * MAX_SPEED else 0
-                _ffmpeg("-ss", f"{start:.2f}", *_source(fmt, raw), "-vf", f"setpts=PTS/{speed:.3f},{video}",
-                        "-t", f"{length:.2f}", *encode, clip)
-            else:
-                length = STILL_SECONDS
-                _ffmpeg("-loop", "1", *_source(fmt, raw), "-vf", video, "-t", length, *encode, clip)
-            _ffmpeg("-ss", f"{length / 2:.2f}", "-i", clip, "-frames:v", "1", "-vf", "scale='min(768,iw)':-2", frame)
+            at = ["-ss", f"{seconds * (0.2 if seconds > 30 else 0.5):.2f}"] if moving else []
+            _ffmpeg(*at, *_source(fmt, raw), "-frames:v", "1", "-vf", "scale='min(768,iw)':-2", frame)
         except (RuntimeError, subprocess.TimeoutExpired) as e:
             log.info("skipping %s: %s", url.split("?")[0], e)
             continue
         ok = _is_demo(frame, moving, about)
         log.info("%s %s (%dx%d, %.1fs)", "using" if ok else "not a demo:", url.split("?")[0], w, h, seconds)
         if ok:
-            clips.append({"path": clip, "w": fw, "h": fh, "seconds": length, "moving": moving})
-            if len(clips) == MAX_CLIPS:
+            fw, fh = _fit_size(w, h)
+            sources.append({"raw": raw, "fmt": fmt, "w": fw, "h": fh, "source_seconds": seconds, "moving": moving})
+            if len(sources) == MAX_CLIPS:
                 break
-    return clips
+    return sources
 
 
-def _layout(clips: list[dict]) -> tuple[list[dict], int, float]:
+def _encode(source: dict, limit: float, path: Path) -> dict:
+    """轉成同樣的影格率、去掉聲音，最長 limit 秒。"""
+    seconds, fmt = source["source_seconds"], source["fmt"]
+    video = f"fps={FPS},scale={source['w']}:{source['h']}:flags=lanczos:out_range=tv,setsar=1,format=yuv420p"
+    encode = ["-an", "-sn", "-dn", "-map_metadata", "-1", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", path]
+    if source["moving"]:
+        speed = min(MAX_SPEED, max(1, seconds / limit))
+        length = min(seconds / speed, limit)
+        # 長片的開頭常是片頭字卡，從 15% 的地方開始
+        start = seconds * 0.15 if seconds > limit * MAX_SPEED * 1.2 else 0
+        _ffmpeg("-ss", f"{start:.2f}", *_source(fmt, source["raw"]), "-vf", f"setpts=PTS/{speed:.3f},{video}",
+                "-t", f"{length:.2f}", *encode)
+    else:
+        length = STILL_SECONDS
+        _ffmpeg("-loop", "1", *_source(fmt, source["raw"]), "-vf", video, "-t", length, *encode)
+    return {"path": path, "w": source["w"], "h": source["h"], "seconds": length}
+
+
+def _layout(sources: list[dict], tmp: Path) -> tuple[list[dict], int, float]:
     """決定每段的位置和出現時間，回傳 (段落, 素材區高度, 總秒數)。前兩段都是寬的就上下放、同時播，其他的輪流播。"""
-    if len(clips) >= 2 and all(c["moving"] for c in clips[:2]) and clips[0]["h"] + GAP + clips[1]["h"] <= MEDIA_MAX:
-        a, b = clips[:2]
+    if len(sources) >= 2 and all(s["moving"] for s in sources[:2]) and sources[0]["h"] + GAP + sources[1]["h"] <= MEDIA_MAX:
+        a, b = (_encode(s, STACKED_SECONDS, tmp / f"clip{i}.mp4") for i, s in enumerate(sources[:2]))
         seconds = max(a["seconds"], b["seconds"])
         return [{**a, "y": 0, "start": 0, "end": seconds}, {**b, "y": a["h"] + GAP, "start": 0, "end": seconds}], a["h"] + GAP + b["h"], seconds
+    clips = [_encode(s, CLIP_SECONDS[len(sources)], tmp / f"clip{i}.mp4") for i, s in enumerate(sources)]
     height = max(c["h"] for c in clips)
     placed, t = [], 0.0
     for c in clips:
-        placed.append({**c, "y": (height - c["h"]) // 2, "start": t, "end": t + c["seconds"]})
-        t += c["seconds"]
+        shown = max(c["seconds"], MIN_SHOWN)
+        placed.append({**c, "y": (height - c["h"]) // 2, "start": t, "end": t + shown})
+        t += shown
     return placed, height, t
 
 
@@ -241,11 +276,11 @@ def build(post: dict, out: Path) -> bool:
 
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
-        clips = _clips(post, tmp)
-        if not clips:
+        sources = _sources(post, tmp)
+        if not sources:
             log.info("no demo material in the README of %s", post["repo"]["full_name"])
             return False
-        placed, media_height, seconds = _layout(clips)
+        placed, media_height, seconds = _layout(sources, tmp)
         height = max(MIN_HEIGHT, MEDIA_TOP + media_height + FOOTER_HEIGHT) // 2 * 2
         top = MEDIA_TOP + (height - FOOTER_HEIGHT - MEDIA_TOP - media_height) // 2
         label, tagline = _head(post)

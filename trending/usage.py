@@ -53,6 +53,17 @@ def exhausted() -> None:
     _run["exhausted"] = True
 
 
+def today() -> float:
+    """今天（UTC）到現在的 Workers AI Neurons，含這次執行還沒存的；額度用完了就回傳無限大。"""
+    try:
+        day = json.loads(FILE.read_text()).get(datetime.now(timezone.utc).date().isoformat(), {}) if FILE.exists() else {}
+    except ValueError:
+        day = {}
+    if _run.get("exhausted") or day.get("exhausted"):
+        return float("inf")
+    return day.get("workers", {}).get("neurons", 0) + _run.get("workers", {}).get("neurons", 0)
+
+
 def save() -> None:
     """把這次執行的用量加進檔案；沒用到 AI 就不寫。"""
     if not _run:

@@ -649,10 +649,14 @@ async function runSchedule(env, now) {
       if (!busy) await updateInflight(env, (jobs) => { jobs[day] = { ...job, startedAt: now }; });
       // 從排程拿掉，失敗也不會一直重試
       await updateSchedule(env, (s) => delete s[day]);
-      if (!busy) published = await publishJob(env, day, job);
+      // 失敗也算用掉了這次的請求，留言、成效等其他事下次再做，免得超過 50 個
+      if (!busy) {
+        await publishJob(env, day, job);
+        published = true;
+      }
     }
   }
-  await runFollowups(env, now).catch((e) => console.log(`followups failed: ${e.message}`));
+  if (!published) await runFollowups(env, now).catch((e) => console.log(`followups failed: ${e.message}`));
   return published;
 }
 
