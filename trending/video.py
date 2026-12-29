@@ -2,7 +2,7 @@
 
 - 只做星數里程碑，以及大公司或知名團隊的每日精選；授權不是寬鬆的（MIT、Apache、BSD…）不做
 - 只用專案自己公開的素材，不會執行專案的程式。影片最下面標明來源和授權，聲音一律拿掉（配樂可能有版權）
-- README 常有 logo、橫幅、架構圖，每個素材抽一格請看得懂圖的模型確認是操作畫面或成果才用
+- README 常有 logo、橫幅、架構圖，每個素材抽幾格請看得懂圖的模型確認是操作畫面或成果才用，出現證件、卡片等敏感畫面的不用
 - 做不出來就沒有影片，不影響原本的圖文
 """
 from __future__ import annotations
@@ -50,7 +50,10 @@ KEEP_DAYS = 30
 
 NOT_DEMO = re.compile(r"badge|shields\.io|star-history|contrib\.rocks|logo|icon|avatar|sponsor|banner|\.svg(?:$|\?)", re.I)
 DEMO_PROMPT = (
-    "You check images taken from the README of an open-source project. Answer YES only if the image shows the software "
+    "You check material taken from the README of an open-source project before it is posted on social media. A video is "
+    "shown as a grid of frames in order. First: if ANY frame shows an identity document (passport, ID card, driver's "
+    "license), a bank card, medical records, nudity or gore, answer NO, even if it is sample data. "
+    "Otherwise answer YES only if it shows the software "
     "in use or what it produces: a user interface, a terminal session, a generated result, a rendered 3D model, a before/after. "
     "Answer NO for logos, banners, title cards, mascots, avatars, badges, ads, architecture diagrams, tables, "
     "benchmark or star-history charts, and for blank or unreadable images. Answer with one word."
@@ -199,7 +202,7 @@ def _fit_size(w: int, h: int) -> tuple[int, int]:
 def _is_demo(frame: Path, moving: bool, about: str) -> bool:
     if not frame.exists():
         return False
-    answer = translate.chat(DEMO_PROMPT, f"The project: {about}\nDoes this image show the software in use or its output?",
+    answer = translate.chat(DEMO_PROMPT, f"The project: {about}\nDoes this show the software in use or its output?",
                             image=frame.read_bytes(), temperature=0, max_tokens=5) if translate.enabled() and usage.today() < AI_BUDGET else None
     # 模型沒辦法用或額度要省著用時：會動的多半是 demo，靜態圖多半是橫幅或架構圖
     return answer.strip().upper().startswith("Y") if answer else moving
@@ -222,8 +225,14 @@ def _sources(post: dict, tmp: Path) -> list[dict]:
         if not moving and any(s["moving"] for s in sources):
             continue
         try:
-            at = ["-ss", f"{seconds * (0.2 if seconds > 30 else 0.5):.2f}"] if moving else []
-            _ffmpeg(*at, *_source(fmt, raw), "-frames:v", "1", "-vf", "scale='min(768,iw)':-2", frame)
+            if moving:
+                # 會用到的那段（見 _encode）平均抽 9 格拼成一張，一次問完
+                longest = CLIP_SECONDS[1] * MAX_SPEED * 1.2
+                start, span = (seconds * 0.15, longest) if seconds > longest else (0, seconds)
+                _ffmpeg("-ss", f"{start:.2f}", *_source(fmt, raw), "-t", f"{span:.2f}", "-frames:v", "1",
+                        "-vf", f"fps={9 / span:.4f},scale=400:-2,tile=3x3", frame)
+            else:
+                _ffmpeg(*_source(fmt, raw), "-frames:v", "1", "-vf", "scale='min(768,iw)':-2", frame)
         except (RuntimeError, subprocess.TimeoutExpired) as e:
             log.info("skipping %s: %s", url.split("?")[0], e)
             continue
