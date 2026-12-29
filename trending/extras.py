@@ -19,7 +19,7 @@ import requests
 
 from . import config, github, translate
 from .pick import (PICKS_DOCS, _clip, _fetch_image, _fit, _parse_json, card_content, casual, daily_files,
-                   generate_background, pick_file, post_file, render_card, screenshot, write_post, write_tags)
+                   generate_background, big_org, pick_file, post_file, render_card, screenshot, write_post, write_tags)
 from .report import latest_report, save_json, today_local
 
 log = logging.getLogger(__name__)
@@ -302,7 +302,7 @@ def _ago(days: int) -> str:
 
 
 def find_milestone(day: date) -> tuple[dict, int, int] | None:
-    """之前介紹過、星數跨過門檻還沒發過的 repo，回傳 (精選, 門檻, 現在星數)；有好幾個時挑門檻最大的。
+    """之前介紹過、星數跨過門檻還沒發過的 repo，回傳 (精選, 門檻, 現在星數)；有好幾個時大公司的優先，再挑門檻最大的。
     介紹後至少要多 30%（最少 500 顆），不然只是剛好在門檻附近，沒什麼好說的。"""
     announced = json.loads(MILESTONES_FILE.read_text()) if MILESTONES_FILE.exists() else {}
     since = (day - timedelta(days=LOOKBACK_DAYS)).isoformat()
@@ -319,12 +319,12 @@ def find_milestone(day: date) -> tuple[dict, int, int] | None:
         crossed = [t for t in THRESHOLDS if old < t <= now and t not in announced.get(pick["full_name"], [])]
         if not crossed or now - old < max(500, old * 0.3):
             continue
-        key = (max(crossed), now / old)
+        key = (bool(big_org(pick["repo"])), max(crossed), now / old)
         if best is None or key > best[0]:
             best = (key, pick, now)
     if not best:
         return None
-    return best[1], best[0][0], best[2]
+    return best[1], best[0][1], best[2]
 
 
 def _growth(old: int, now: int) -> str:
@@ -336,7 +336,10 @@ def _stars_text(pick: dict, threshold: int, now: int, day: date) -> str:
     old, full_name = pick["repo"]["stars"], pick["full_name"]
     tagline = (pick.get("card") or {}).get("tagline") or pick["repo"].get("description_zh") or ""
     picked = date.fromisoformat(pick["date"])
-    lines = [f"🎉 {_ago((day - picked).days)}介紹的 {full_name.split('/')[1]} 已經破 {_stars_label(threshold)}{'' if threshold >= 10000 else ' '}顆星了", "",
+    org, name = big_org(pick["repo"]), full_name.split("/")[1]
+    if org and org.lower() not in name.lower():
+        name = f"{org} {name}"
+    lines = [f"🎉 {_ago((day - picked).days)}介紹的 {name} 已經破 {_stars_label(threshold)}{'' if threshold >= 10000 else ' '}顆星了", "",
              f"介紹那天 ⭐ {_stars_label(old)}，現在 ⭐ {_stars_label(now)}，{_growth(old, now)}。"]
     if tagline:
         lines += ["", tagline]

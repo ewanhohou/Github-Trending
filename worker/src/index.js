@@ -84,6 +84,15 @@ const FACT_RULES = [
   "- 素材很少就寫短一點，不要為了湊字數加內容",
 ].join("\n");
 
+// 要跟 trending/pick.py 的 HOOK_RULES 一致
+const HOOK_RULES = [
+  "開頭（第一行，比口吻說明優先）",
+  "- 素材有寫是大公司或知名團隊出品的，第一行就寫出公司名和它出了什麼",
+  "- 不是大公司的，用素材裡最具體的一件事開頭：它做得到什麼，或今天多了幾顆星加上它是什麼",
+  "- 不要用痛點或抱怨開頭，例如「如果你…」「寫…最怕…」「每次…都…」「…很累」",
+  "- 只看第一行就要知道這是什麼東西，不要只寫感想或只寫星數",
+].join("\n");
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -536,7 +545,8 @@ async function rewrite(env, day, draft, instruction) {
   const system = [
     env.VOICE_PROMPT || REWRITE_FALLBACK_VOICE,
     "",
-    FACT_RULES,
+    // 你自己打的要求優先，換一版時才套開頭規則
+    instruction ? FACT_RULES : `${HOOK_RULES}\n\n${FACT_RULES}`,
     "",
     "這次是改寫已經寫好的貼文：",
     instruction ? "- 照使用者的修改要求改，沒提到的地方盡量保留；要求裡寫的內容也算素材" : "- 換一個角度重寫，開頭和排法都不要跟之前的版本太像",
@@ -559,9 +569,9 @@ async function writeHooks(env, day, draft) {
   const system = [
     env.VOICE_PROMPT || REWRITE_FALLBACK_VOICE,
     "",
-    FACT_RULES,
+    `${HOOK_RULES}\n\n${FACT_RULES}`,
     "",
-    "這次只要寫貼文的第一行：給 3 個不同角度的開頭（例如一個講數字、一個講痛點、一個講反差），每個 15～25 字，不要跟目前的開頭太像。",
+    "這次只要寫貼文的第一行：給 3 個不同角度的開頭（例如一個講誰出的、一個講數字、一個講它做得到什麼），每個 15～25 字，不要跟目前的開頭太像。",
     "一行一個，不要編號、引號或其他說明。",
   ].join("\n");
   const user = `素材：\n${facts(await loadPick(env, day))}\n\n目前的貼文：\n${draft.text}`;

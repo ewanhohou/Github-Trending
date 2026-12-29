@@ -40,13 +40,15 @@ BIG_ORGS = {
 BIG_ORG_PREFIXES = ("nvidia", "google", "microsoft", "aws", "amazon", "meta-", "facebook", "apple", "anthropic", "openai",
                     "alibaba", "bytedance", "tencent", "baidu")
 SURGE_STARS = 1000  # 一天上千顆算暴增
+# 不是大公司、總星數又已經很高的，多半大家早就看過：2026-11 到 12 月這種的觀看中位數約 2,000，3 萬以下的約 5,000
+WELL_KNOWN_STARS = 30000
 CARD_SIZE = (1080, 1350)  # Threads / IG 直式 4:5
 
 CHOOSE_PROMPT = (
     "你是科技社群的編輯，每天從 GitHub Trending 挑一個最值得推薦的開源專案。"
     "挑選時依序考慮：1) 跟 AI 有關；2) 話題性：大公司或知名團隊推出的（標了「出品」的），或今天星數暴增的，"
     "這兩種最容易引起討論，條件差不多時優先選；3) 新奇：少見的點子、做法或用途，看了會想試試。"
-    "避免資源清單、教學合集，以及大家早就知道的老牌大專案。"
+    "避免資源清單、教學合集，以及大家早就知道的專案（標了「很多人看過」的），除非其他候選都明顯比較差。"
     "使用者會給你以 [編號] 開頭的候選清單。只輸出 JSON，格式為 "
     '{"pick": 編號, "reason": "一句話推薦理由，30 字以內，台灣繁體中文"}，不要輸出其他文字。'
 )
@@ -196,7 +198,8 @@ def score(repo: dict, day: date) -> float:
     if repo.get("kind") in LOW_NOVELTY_KINDS or "學習資源 / 清單" in repo.get("categories", []):
         s -= 25
     created = (repo.get("created_at") or "")[:10]
-    if created and (day - date.fromisoformat(created)).days > 3 * 365 and repo.get("stars", 0) > 30000:
+    old = bool(created) and (day - date.fromisoformat(created)).days > 3 * 365
+    if (repo.get("stars") or 0) >= WELL_KNOWN_STARS and (old or not big_org(repo)):
         s -= 12
     if (repo.get("streak") or 0) > 3:  # 已經紅了好幾天，新鮮感較低
         s -= 4
@@ -211,6 +214,8 @@ def _candidate_line(n: int, r: dict) -> str:
         tags.append(f"{big_org(r)} 出品")
     if (r.get("stars_period") or 0) >= SURGE_STARS:
         tags.append("星數暴增")
+    if (r.get("stars") or 0) >= WELL_KNOWN_STARS and not big_org(r):
+        tags.append("很多人看過")
     if r.get("first_time"):
         tags.append("首次上榜")
     if r.get("is_new_repo"):
@@ -370,6 +375,13 @@ FACT_RULES = """事實（比口吻說明優先）
 - 你沒有實際用過這個專案，不要寫「我試了」「我用了」「實測」「裝起來」這類經驗；可以說「想試」「看起來」和你的看法
 - 素材很少就寫短一點，不要為了湊字數加內容"""
 
+# 依實際成效訂的：第一行有大公司名或具體數字的觀看數明顯較高，用痛點開頭的較低。要跟 worker/src/index.js 的 HOOK_RULES 一致
+HOOK_RULES = """開頭（第一行，比口吻說明優先）
+- 素材有寫是大公司或知名團隊出品的，第一行就寫出公司名和它出了什麼
+- 不是大公司的，用素材裡最具體的一件事開頭：它做得到什麼，或今天多了幾顆星加上它是什麼
+- 不要用痛點或抱怨開頭，例如「如果你…」「寫…最怕…」「每次…都…」「…很累」
+- 只看第一行就要知道這是什麼東西，不要只寫感想或只寫星數"""
+
 
 def write_post(r: dict, reason: str, card: dict, brief: str | None = None) -> str:
     if not translate.enabled():
@@ -377,7 +389,7 @@ def write_post(r: dict, reason: str, card: dict, brief: str | None = None) -> st
     brief = brief or _repo_brief(r, reason)
     if card.get("points"):
         brief += "\n說明圖上的重點：" + "；".join(f"{p['title']} {p['text']}" for p in card["points"])
-    post = translate.chat(f"{voice_prompt()}\n\n{FACT_RULES}", brief, temperature=0.8, max_tokens=900) or ""
+    post = translate.chat(f"{voice_prompt()}\n\n{HOOK_RULES}\n\n{FACT_RULES}", brief, temperature=0.8, max_tokens=900) or ""
     post = re.sub(r"https?://\S+", "", post)
     post = casual(re.sub(r"[ \t]{2,}", " ", post).strip().strip("「」\""))
     return post[:480]
