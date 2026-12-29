@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-29",
+  "full_name": "0x0funky/agent-sprite-forge",
+  "reason": "透過 AI Agent 直接生成可遊玩的 2D 遊戲美術與完整遊戲。",
+  "repo": {
+    "full_name": "0x0funky/agent-sprite-forge",
+    "url": "https://github.com/0x0funky/agent-sprite-forge",
+    "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+    "description_zh": "將請求轉化為 2D 遊戲美術的 Agent skills：角色、動作、地圖，現在甚至能直接在瀏覽器中遊玩的完整遊戲。",
+    "language": "Python",
+    "stars": 10721,
+    "stars_period": 1492,
+    "forks": 924,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "遊戲 / 圖形"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/148287731?v=4",
+    "homepage": "",
+    "image": "https://raw.githubusercontent.com/0x0funky/agent-sprite-forge/HEAD/src/banner.png",
+    "rank": 1
+  },
+  "card": {
+    "hook": "一天暴增 1492 顆星！🔥",
+    "tagline": "用 AI Agent 直接把想法變成 2D 遊戲美術與完整遊戲",
+    "points": [
+      {
+        "icon": "🎨",
+        "title": "生成遊戲美術",
+        "text": "包含角色、動作與地圖設計"
+      },
+      {
+        "icon": "🕹️",
+        "title": "直接在瀏覽器玩",
+        "text": "不只生成圖，還能直接遊玩"
+      },
+      {
+        "icon": "📏",
+        "title": "精準 Grid Finder",
+        "text": "透過 FFT 與 comb 尋找精準像素網格"
+      }
+    ],
+    "audience": "遊戲開發者與 AI 玩家",
+    "image_prompt": "A magical blacksmith forge crafting tiny pixelated glowing cubes out of digital sparks. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#AI繪圖Agent",
+    "#2D遊戲美術",
+    "#PixelArt生成",
+    "#Python開發",
+    "#遊戲開發者"
+  ],
+  "brief": "專案：0x0funky/agent-sprite-forge\n描述：將請求轉化為 2D 遊戲美術的 Agent skills：角色、動作、地圖，現在甚至能直接在瀏覽器中遊玩的完整遊戲。\n介紹：語言：English | 繁體中文 | 簡體中文 | 日本語 | 한국어\n功能：pixel_look.py ask-redraw 與 redraw (generate2dsprite)：核准的設計會成為預定高度的 ruler ( --ruler hibit|pixel , --…；更精準的 grid finder。透過 FFT 與 comb 來尋找自由圖片（master，透過 reference）的 grid：一張主要由形狀構成的圖片…；pixel_motion.py (video2dsprite)：動作會獲得所需的空間（頭部上方保留半個 sprite 的高度，腳部位置較低，工作區域則作為…；同樣包含你規劃的大小。規劃每個角色的高度（顯示高度乘以其在螢幕上的比例），並將 ruler 與…並排查看；又是 Forge Bot。吉祥物已根據大小重新繪製，並使用新的預設值進行動畫處理。；完整的流程，包含你接受的內容與時機：references/pixel-looks.md 。\n分類：AI Agent、大型語言模型 / LLM、遊戲 / 圖形　語言：Python\n星數：10721，今天新增 1492\n今天一天暴增 1492 顆星，開頭可以點出來\n推薦理由：透過 AI Agent 直接生成可遊玩的 2D 遊戲美術與完整遊戲。",
+  "image": "picks/2026-12-29.jpg"
+}

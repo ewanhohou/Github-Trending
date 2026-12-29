@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-29-stars",
+  "day": "2026-12-29",
+  "kind": "stars",
+  "quote": "2026-12-24",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/kalil0321/reverse-api-engineer\">kalil0321/reverse-api-engineer</a> 破 1萬 星（12/24 介紹）"
+  ],
+  "image": "picks/2026-12-29-stars.jpg",
+  "repo": {
+    "full_name": "kalil0321/reverse-api-engineer",
+    "url": "https://github.com/kalil0321/reverse-api-engineer",
+    "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+    "description_zh": "將任何網站反向工程為具備型別的 API client。支援 Claude Code、Codex、Cursor 與 OpenCode。",
+    "language": "Python",
+    "stars": 14688,
+    "stars_period": 851,
+    "forks": 854,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "後端 / API"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/92564081?v=4",
+    "homepage": "https://reverseapi.dev",
+    "image": "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png",
+    "rank": 17
+  },
+  "tags": [
+    "#ReverseEngineering",
+    "#APIClient",
+    "#LLMAgent",
+    "#Python",
+    "#Cursor"
+  ],
+  "milestone": 10000
+}
