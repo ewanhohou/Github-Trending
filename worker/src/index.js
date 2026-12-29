@@ -33,6 +33,7 @@ const POLL_ATTEMPTS = 15;
 // 影片要轉檔，比圖片久很多。隔久一點問，免得 Threads 加 IG 用掉太多請求（一次執行最多 50 個）
 const VIDEO_POLL_INTERVAL_MS = 12000;
 const VIDEO_POLL_ATTEMPTS = 10;
+const VIDEO_WAIT = { attempts: VIDEO_POLL_ATTEMPTS, interval: VIDEO_POLL_INTERVAL_MS, delay: VIDEO_POLL_INTERVAL_MS };
 
 const HOUR = 3600 * 1000;
 const DAY = 24 * HOUR;
@@ -220,7 +221,7 @@ async function refreshToken(env) {
 // ig:<日期>       IG 沒發成功時重試
 // regen:<日期>    換一版                hooks:<日期>    給 3 個開頭選
 // edit:<日期>     打字說要怎麼改        hook:<日期>:<第幾個或 x=都不要>
-// undo:<日期>     回上一版              video:<日期>:<1 或 0>  用影片發／改回圖片（在影片預覽那則）
+// undo:<日期>     回上一版              video:<日期>:<1 或 0>  影片加原圖一起發／改回只發圖（在影片預覽那則）
 // 舊訊息的 post:<日期>:<第幾個或 n> 是「選了頻道就馬上發」
 
 async function onTelegram(request, env) {
@@ -315,14 +316,14 @@ async function chooseVideo(env, query, msg, day, on) {
   if (await env.KV.get(`lock:${day}`)) return answer(env, query, "已經在發了，來不及換");
   if (on) await env.KV.put(`video:${day}`, "1", { expirationTtl: 14 * 24 * 3600 });
   else await env.KV.delete(`video:${day}`);
-  await answer(env, query, on ? "這篇會用影片發" : "改回用圖片發");
+  await answer(env, query, on ? "這篇會發影片加原圖，IG 發 Reels" : "改回只發圖");
   return setKeyboard(env, msg, videoKeyboard(day, on));
 }
 
 function videoKeyboard(day, on) {
   return { inline_keyboard: [[on
-    ? { text: "✅ 會用影片發・改回圖片", callback_data: `video:${day}:0` }
-    : { text: "🎬 改用影片發", callback_data: `video:${day}:1` }]] };
+    ? { text: "✅ 會發影片加原圖・改回只發圖", callback_data: `video:${day}:0` }
+    : { text: "🎬 影片加原圖一起發", callback_data: `video:${day}:1` }]] };
 }
 
 const usesVideo = async (env, day) => (await env.KV.get(`video:${day}`)) === "1";
@@ -670,7 +671,7 @@ async function publishJob(env, day, job) {
     console.error(`publish ${day} failed: ${e.message}`);
     await env.KV.delete(`lock:${day}`);
     await setKeyboard(env, msg, await mainKeyboard(env, day)).catch(() => {});
-    const tip = (await usesVideo(env, day)) ? "\n這篇選了影片，影片一直不行的話，到影片預覽那則改回圖片再發。" : "";
+    const tip = (await usesVideo(env, day)) ? "\n這篇選了影片，影片一直不行的話，到影片預覽那則改回只發圖再發。" : "";
     await notify(env, (job.now
       ? `❌ 發到 Threads 失敗：${e.message}\n修好之後可以再按一次按鈕。`
       : `❌ 排程發文失敗：${e.message}\n修好之後按那則的「🚀 現在發」或重新排程。`) + tip);
@@ -863,8 +864,18 @@ async function publish(env, day, text, topic) {
     const images = imagesOf(env, pick);
     const video = pick.video && (await usesVideo(env, day));
     let post;
-    if (video) {
+    let wait;
+    if (video && images.length) {
+      // 影片放第一張，說明圖放第二張。影片要先轉檔好才能放進輪播
+      const item = async (params) => (await call("POST", "/v1.0/me/threads", { ...params, is_carousel_item: "true", access_token: auth.token })).id;
+      const clip = await item({ media_type: "VIDEO", video_url: `${env.PAGES_URL}${pick.video}` });
+      await waitForThreads(auth, clip, VIDEO_WAIT);
+      const children = [clip, await item({ media_type: "IMAGE", image_url: images[0] })];
+      post = { media_type: "CAROUSEL", children: children.join(","), text };
+      wait = { attempts: 6, interval: 5000 };
+    } else if (video) {
       post = { media_type: "VIDEO", video_url: `${env.PAGES_URL}${pick.video}`, text };
+      wait = VIDEO_WAIT;
     } else if (images.length > 1) {
       const children = [];
       for (const url of images) {
@@ -878,7 +889,7 @@ async function publish(env, day, text, topic) {
       if (images.length) post.image_url = images[0];
     }
     if (topic) post.topic_tag = topic;
-    done.postId = await createAndPublish(auth, post);
+    done.postId = await createAndPublish(auth, post, wait);
     done.topic = topic;
     done.video = Boolean(video);
     done.at = Date.now();
@@ -1029,7 +1040,7 @@ async function publishInstagram(env, pick, text, useVideo = false) {
     const caption = instagramCaption(pick, text);
     let id;
     if (video) {
-      // IG 的單支影片一律是 Reels
+      // IG 只發影片（Reels）：Reels 會推給沒追蹤的人，放進輪播就不會；重點文字影片裡也有
       ({ id } = await call("POST", `${IG_GRAPH}/${account.id}/media`, {
         media_type: "REELS", video_url: `${env.PAGES_URL}${pick.video}`, caption, share_to_feed: "true", access_token: token,
       }));
@@ -1228,25 +1239,23 @@ async function postExists(auth, id) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function createAndPublish(auth, params) {
+async function createAndPublish(auth, params, wait) {
   const { id } = await call("POST", "/v1.0/me/threads", { ...params, access_token: auth.token });
-  // Threads 要先處理完圖片或影片才能發佈，處理狀態變成 FINISHED 再發
-  const video = params.media_type === "VIDEO";
-  for (let i = 0; i < (video ? VIDEO_POLL_ATTEMPTS : POLL_ATTEMPTS); i++) {
-    if (video) await sleep(VIDEO_POLL_INTERVAL_MS);
+  await waitForThreads(auth, id, wait);
+  return (await call("POST", "/v1.0/me/threads_publish", { creation_id: id, access_token: auth.token })).id;
+}
+
+// Threads 要先處理完圖片或影片才能發佈，處理狀態變成 FINISHED 再繼續
+async function waitForThreads(auth, id, { attempts = POLL_ATTEMPTS, interval = POLL_INTERVAL_MS, delay = 0 } = {}) {
+  if (delay) await sleep(delay);
+  for (let i = 0; i < attempts; i++) {
+    if (i) await sleep(interval);
     const { status, error_message } = await call("GET", `/v1.0/${id}`, {
       fields: "status,error_message",
       access_token: auth.token,
     });
-    if (status === "FINISHED") {
-      const published = await call("POST", "/v1.0/me/threads_publish", {
-        creation_id: id,
-        access_token: auth.token,
-      });
-      return published.id;
-    }
+    if (status === "FINISHED") return;
     if (status === "ERROR" || status === "EXPIRED") throw new Error(`Threads 處理失敗：${error_message || status}`);
-    if (!video) await sleep(POLL_INTERVAL_MS);
   }
   throw new Error("Threads 處理太久，沒有發出去");
 }

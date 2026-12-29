@@ -99,15 +99,15 @@ def _send_text(text: str, markup: dict | None = None) -> None:
 
 
 def send_video(pick: dict) -> None:
-    """demo 影片（video.py）另外一則預覽，按按鈕才會改用影片發。要跟 worker/src/index.js 的 videoKeyboard 一致。"""
+    """demo 影片（video.py）另外一則預覽，按按鈕才會跟說明圖一起發。要跟 worker/src/index.js 的 videoKeyboard 一致。"""
     path = config.DOCS_DIR / pick["video"] if pick.get("video") else None
     if not (path and path.exists()):
         return
     extra = {"caption": "🎬 影片版預覽，畫面來自專案的 README"}
     if config.THREADS_PUBLISH:
-        extra["caption"] += "\n要用影片發的話先按下面的按鈕，再到貼文那則按發文；沒按就照常發圖"
+        extra["caption"] += "\n要用的話先按下面的按鈕，再到貼文那則按發文：影片放第一張、原本的圖放第二張，IG 只發影片（Reels）。沒按就照常只發圖"
         extra["reply_markup"] = json.dumps({"inline_keyboard": [[
-            {"text": "🎬 改用影片發", "callback_data": f"video:{pick['date']}:1"}]]})
+            {"text": "🎬 影片加原圖一起發", "callback_data": f"video:{pick['date']}:1"}]]})
     try:
         with path.open("rb") as f:
             _telegram("sendVideo", files={"video": (path.name, f, "video/mp4")}, chat_id=config.TELEGRAM_CHAT_ID,

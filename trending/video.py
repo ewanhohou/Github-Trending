@@ -1,4 +1,4 @@
-"""Demo 影片：把專案 README 裡的動畫、影片或截圖合成一支直式短片（docs/picks/<id>.mp4），發文時可以選擇用影片代替說明圖。
+"""Demo 影片：把專案 README 裡的動畫、影片或截圖合成一支直式短片（docs/picks/<id>.mp4），發文時可以選擇跟說明圖一起發（影片在前）。
 
 - 只做星數里程碑，以及大公司或知名團隊的每日精選；授權不是寬鬆的（MIT、Apache、BSD…）不做
 - 只用專案自己公開的素材，不會執行專案的程式。影片最下面標明來源和授權，聲音一律拿掉（配樂可能有版權）
@@ -27,10 +27,11 @@ log = logging.getLogger(__name__)
 
 LICENSES = {"MIT", "MIT-0", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "Unlicense", "CC0-1.0", "CC-BY-4.0", "Zlib"}
 WIDTH = CARD_SIZE[0]
-MIN_HEIGHT, MAX_HEIGHT = 1080, CARD_SIZE[1]
+HEIGHT = CARD_SIZE[1]  # 跟說明圖同樣大小，放在同一篇輪播裡才不會被裁切
 MEDIA_LEFT, MEDIA_WIDTH = 60, 960
 MEDIA_TOP, FOOTER_HEIGHT, GAP = 330, 110, 24
-MEDIA_MAX = MAX_HEIGHT - MEDIA_TOP - FOOTER_HEIGHT
+MEDIA_MAX = HEIGHT - MEDIA_TOP - FOOTER_HEIGHT
+POINTS_HEIGHT = 252  # 素材比較矮時，下面放說明圖上的 3 個重點
 FPS = 30
 MAX_CLIPS = 3
 MAX_CANDIDATES = 5  # 最多下載幾個素材來看，每個最多問一次 AI
@@ -66,8 +67,8 @@ def wanted(post: dict, force: bool = False) -> bool:
     return repo.get("license") in LICENSES and (force or post.get("kind") == "stars" or bool(big_org(repo)))
 
 
-def _head(post: dict) -> tuple[str, str]:
-    """影片上方的 (小標, 一句說明)。里程碑用介紹那天的說明，小標是星數的變化。"""
+def _head(post: dict) -> tuple[str, str, list[dict]]:
+    """影片上的 (小標, 一句說明, 3 個重點)。里程碑用介紹那天的說明，小標是星數的變化。"""
     card, label = post.get("card") or {}, f"{org} 開源" if (org := big_org(post["repo"])) else "GitHub Trending 熱門專案"
     if post.get("kind") == "stars":
         from .extras import _stars_label
@@ -76,7 +77,7 @@ def _head(post: dict) -> tuple[str, str]:
         milestone = _stars_label(post["milestone"])
         label = (f"🎉 破 {milestone}{'' if milestone.endswith('萬') else ' '}星　⭐ {_stars_label(original['repo']['stars'])}"
                  f" → {_stars_label(post['repo']['stars'])}")
-    return label, card.get("tagline") or post["repo"].get("description_zh") or ""
+    return label, card.get("tagline") or post["repo"].get("description_zh") or "", card.get("points") or []
 
 
 def attach(post: dict, force: bool = False) -> None:
@@ -291,14 +292,18 @@ def build(post: dict, out: Path) -> bool:
             log.info("no demo material in the README of %s", post["repo"]["full_name"])
             return False
         placed, media_height, seconds = _layout(sources, tmp)
-        height = max(MIN_HEIGHT, MEDIA_TOP + media_height + FOOTER_HEIGHT) // 2 * 2
-        top = MEDIA_TOP + (height - FOOTER_HEIGHT - MEDIA_TOP - media_height) // 2
-        label, tagline = _head(post)
+        label, tagline, points = _head(post)
+        spare = MEDIA_MAX - media_height
+        if points and spare >= POINTS_HEIGHT:
+            spare -= POINTS_HEIGHT
+            top = MEDIA_TOP + spare // 3
+        else:
+            points, top = [], MEDIA_TOP + spare // 2
         html = _env().get_template("video.html").render(
             r=post["repo"], label=label, tagline=tagline,
-            width=WIDTH, height=height)
+            points=points, points_top=HEIGHT - FOOTER_HEIGHT - POINTS_HEIGHT, width=WIDTH, height=HEIGHT)
         frame = tmp / "background.jpg"
-        if not screenshot([html], [frame], height=height):
+        if not screenshot([html], [frame]):
             return False
         # 太短的重複播，至少 6 秒；同時播的兩段長度不同時，短的也重複
         loops = max(1, round(6 / seconds)) if seconds < 6 else 1

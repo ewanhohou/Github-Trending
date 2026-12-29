@@ -1,4 +1,4 @@
-// 用 demo 影片代替說明圖發文：切換按鈕、Threads VIDEO、IG Reels、IG 重試、改回圖片。用法：node test/video.test.mjs <打包出來的 index.js>
+// demo 影片加說明圖一起發：切換按鈕、Threads 輪播（影片在前）、IG Reels、IG 重試、改回圖片。用法：node test/video.test.mjs <打包出來的 index.js>
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
@@ -21,12 +21,13 @@ let pick = {
 };
 let calls = [];
 let seq = 0;
-let polls = 0; // 問幾次之後才處理好
+let slow = false; // 影片要問 10 次才處理好，其他一次就好
 let igFail = false;
 let threadsFail = false;
 const left = new Map();
+const videos = new Set();
 const status = (id) => {
-  left.set(id, (left.get(id) ?? polls) - 1);
+  left.set(id, (left.get(id) ?? (slow && videos.has(id) ? 9 : 0)) - 1);
   return left.get(id) < 0 ? "FINISHED" : "IN_PROGRESS";
 };
 globalThis.setTimeout = (fn) => { fn(); return 0; };
@@ -41,14 +42,22 @@ globalThis.fetch = async (input, init = {}) => {
   if (url.host === "api.telegram.org") return json({ ok: true, result: { message_id: 900 + seq++ } });
   if (url.host === "raw.example") return json(pick);
   if (url.host === "graph.threads.com") {
-    if (method === "POST") return json({ id: `t${seq++}` });
+    if (method === "POST") {
+      const made = `t${seq++}`;
+      if (body.media_type === "VIDEO") videos.add(made);
+      return json({ id: made });
+    }
     if (fields === "status,error_message") return threadsFail ? json({ status: "ERROR", error_message: "UNKNOWN" }) : json({ status: status(id) });
     if (fields === "permalink") return json({ permalink: `https://threads.com/p/${id}` });
     return json({ id });
   }
   if (url.host === "graph.facebook.com") {
     if (id === "assigned_instagram_accounts") return json({ data: [{ id: "17841", username: "otto.scope" }] });
-    if (method === "POST") return json({ id: `i${seq++}` });
+    if (method === "POST") {
+      const made = `i${seq++}`;
+      if (body.media_type === "REELS") videos.add(made);
+      return json({ id: made });
+    }
     if (fields === "status_code") return json({ status_code: igFail ? "ERROR" : status(id) });
     return json({ permalink: `https://instagram.com/reel/${id}` });
   }
@@ -76,7 +85,7 @@ assert.equal(posts()[0].media_type, "IMAGE");
 assert.equal(ig()[0].image_url, "https://pages.example/picks/x.jpg");
 console.log("image by default ok");
 
-// 2. 選了影片：Threads 發 VIDEO、IG 發 Reels；轉檔久一點也等得到，請求數在免費方案的 50 個以內
+// 2. 選了影片：Threads 發影片加說明圖、IG 發 Reels；轉檔久一點也等得到，請求數在免費方案的 50 個以內
 calls = [];
 await press("video:b:1", 8);
 let kb = sent("editMessageReplyMarkup").at(-1);
@@ -84,17 +93,25 @@ assert.equal(kb.message_id, 8);
 assert.equal(kb.reply_markup.inline_keyboard[0][0].callback_data, "video:b:0");
 await press("post:b");
 assert.match(sent("answerCallbackQuery").at(-1).text, /影片版/);
-polls = 9;
+slow = true;
 calls = [];
 await tick();
-polls = 0;
-assert.equal(posts()[0].media_type, "VIDEO");
-assert.equal(posts()[0].video_url, "https://pages.example/picks/x.mp4");
-assert.equal(posts()[0].image_url, undefined);
-assert.equal(posts()[1].media_type, "TEXT");
+slow = false;
+const [clip, card, carousel, reply] = posts();
+assert.equal(clip.media_type, "VIDEO");
+assert.equal(clip.video_url, "https://pages.example/picks/x.mp4");
+assert.equal(clip.is_carousel_item, "true");
+assert.equal(card.image_url, "https://pages.example/picks/x.jpg");
+assert.equal(carousel.media_type, "CAROUSEL");
+assert.equal(carousel.children.split(",").length, 2);
+assert.equal(carousel.text, "GNM 破 1萬顆星了");
+assert.equal(reply.media_type, "TEXT");
+// 影片轉檔好之後才建圖片和輪播
+const order = calls.filter((c) => c.host === "graph.threads.com").map((c) => c.method);
+assert.ok(order.indexOf("POST", 1) >= 10);
 assert.equal(ig()[0].media_type, "REELS");
 assert.equal(ig()[0].video_url, "https://pages.example/picks/x.mp4");
-assert.ok(external() <= 44, `用了 ${external()} 個請求`);
+assert.ok(external() <= 46, `用了 ${external()} 個請求`);
 assert.equal(JSON.parse(store.get("history")).posts.at(-1).video, true);
 console.log(`video to threads and reels ok (${external()} requests)`);
 
@@ -126,7 +143,7 @@ await press("post:d");
 threadsFail = true;
 calls = [];
 await tick();
-assert.match(sent("sendMessage").at(-1).text, /改回圖片/);
+assert.match(sent("sendMessage").at(-1).text, /改回只發圖/);
 threadsFail = false;
 await press("video:d:0", 8);
 await press("post:d");

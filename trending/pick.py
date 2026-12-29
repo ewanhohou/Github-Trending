@@ -467,8 +467,8 @@ def render_card(pick: dict, out_path, **extra) -> bool:
     return screenshot([html], [out_path])
 
 
-def screenshot(pages: list[str], out_paths: list, height: int = CARD_SIZE[1]) -> bool:
-    """把 1080 寬（預設 1350 高）的 HTML 截成 JPEG。沒裝 Playwright 或找不到瀏覽器時回傳 False。"""
+def screenshot(pages: list[str], out_paths: list) -> bool:
+    """把 1080×1350 的 HTML 截成 JPEG。沒裝 Playwright 或找不到瀏覽器時回傳 False。"""
     try:
         from playwright.sync_api import Error, sync_playwright
     except ImportError:
@@ -485,7 +485,7 @@ def screenshot(pages: list[str], out_paths: list, height: int = CARD_SIZE[1]) ->
         if not browser:
             log.warning("no browser available, skipping the card image")
             return False
-        page = browser.new_page(viewport={"width": CARD_SIZE[0], "height": height})
+        page = browser.new_page(viewport={"width": CARD_SIZE[0], "height": CARD_SIZE[1]})
         for html, out_path in zip(pages, out_paths):
             page.set_content(html, wait_until="load")
             page.evaluate("document.fonts.ready")
