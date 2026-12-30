@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-30",
+  "full_name": "thisnick/agent-wechat",
+  "reason": "星數暴增且能讓 AI Agent 操控微信，自動化潛力極大。",
+  "repo": {
+    "full_name": "thisnick/agent-wechat",
+    "url": "https://github.com/thisnick/agent-wechat",
+    "description": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
+    "description_zh": "用於桌面端、CLI、API 與 AI agents 的開源 WeChat 客戶端替代方案 (OpenClaw) · 開源微信客戶端",
+    "language": "Rust",
+    "stars": 5120,
+    "stars_period": 1877,
+    "forks": 2118,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "後端 / API",
+      "開發者工具"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/11659178?v=4",
+    "homepage": "https://thisnick.github.io/agent-wechat/",
+    "image": "https://raw.githubusercontent.com/thisnick/agent-wechat/HEAD/docs/public/demo/desktop.jpg",
+    "rank": 4
+  },
+  "card": {
+    "hook": "一天暴增 1877 星！微信自動化神器",
+    "tagline": "用 Rust 打造的開源 WeChat 客戶端替代方案",
+    "points": [
+      {
+        "icon": "🦀",
+        "title": "底層 Rust 開發",
+        "text": "無需 GUI 點擊或記憶體鉤子，直接與微信通訊"
+      },
+      {
+        "icon": "🤖",
+        "title": "AI Agent 必備",
+        "text": "提供 API 與 CLI，讓 AI 也能收發私訊與群組"
+      },
+      {
+        "icon": "🔌",
+        "title": "多樣化接入",
+        "text": "支援桌面端、HTTP/WebSocket 與 Node.js 嵌入"
+      }
+    ],
+    "audience": "AI 開發者與自動化工程師",
+    "image_prompt": "A glowing mechanical crab made of rust and silver circuits. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#WeChatAPI",
+    "#Rust",
+    "#AIAgent",
+    "#自動化",
+    "#開發者工具"
+  ],
+  "brief": "專案：thisnick/agent-wechat\n描述：用於桌面端、CLI、API 與 AI agents 的開源 WeChat 客戶端替代方案 (OpenClaw) · 開源微信客戶端\n介紹：用於桌面端、AI agents 與自動化的開源 WeChat 客戶端替代方案。\n功能：無需官方 App 或 RPA。使用 Rust 直接與 WeChat 通訊 — 無需 GUI 點擊、輔助功能爬蟲 (accessibility scraping)、VNC 容器，或 Windows DLL/記憶體鉤子 (memory hoo…；提供對您 WeChat 帳號的完整 API 與 CLI 存取。端到端涵蓋日常 WeChat 功能：私訊 (DMs)、群組、原始照片與影片、語音...；實現自動化的功能對等。桌面 App、wx CLI、HTTP/WebSocket API 以及 OpenClaw plugin 皆共用同一個後端 — 提供更精細的控制...；相容於官方 Linux 設定檔 (profiles)。在官方 App 關閉時，直接讀取與寫入原位的支援 WeChat for Linux 設定檔...；可嵌入 Rust、WebAssembly 與 Node.js。需要完整的底層控制嗎？\n分類：AI Agent、後端 / API、開發者工具　語言：Rust\n星數：5120，今天新增 1877\n今天一天暴增 1877 顆星，開頭可以點出來\n推薦理由：星數暴增且能讓 AI Agent 操控微信，自動化潛力極大。",
+  "image": "picks/2026-12-30.jpg"
+}

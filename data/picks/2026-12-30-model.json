@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-30-model",
+  "day": "2026-12-30",
+  "kind": "model",
+  "model_id": "TelegramMessenger/TinyASR",
+  "repo": {
+    "full_name": "TelegramMessenger/TinyASR",
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+    "categories": [
+      "大型語言模型 / LLM"
+    ]
+  },
+  "card": {
+    "hook": "超輕量語音轉文字模型 TinyASR",
+    "tagline": "支援 75 種語言，體積極小卻跑得超快",
+    "points": [
+      {
+        "icon": "📦",
+        "title": "體積超小",
+        "text": "模型僅 30–38 MiB，RAM 佔用約 100 MiB"
+      },
+      {
+        "icon": "⚡",
+        "title": "推論極速",
+        "text": "Apple Silicon 可達 120 倍實時速度"
+      },
+      {
+        "icon": "🌐",
+        "title": "多語言支援",
+        "text": "內建 75 種語言 ASR 與 78 種語言辨識"
+      }
+    ],
+    "audience": "開發行動裝置或 Web 端 ASR 功能的人",
+    "image_prompt": "A tiny, glowing hummingbird made of digital circuits hovering near a massive sound wave. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "title": "🤗 本週 AI 模型",
+  "summary": [
+    "<a href=\"https://huggingface.co/TelegramMessenger/TinyASR\">TelegramMessenger/TinyASR</a>｜語音轉文字"
+  ],
+  "image": "picks/2026-12-30-model.jpg",
+  "reply": "🔗 模型頁面 https://huggingface.co/TelegramMessenger/TinyASR",
+  "ig_link": "🔗 Hugging Face huggingface.co/TelegramMessenger/TinyASR",
+  "tags": [
+    "#語音轉文字",
+    "#ASR模型",
+    "#Zipformer",
+    "#端側AI",
+    "#Rust開發"
+  ],
+  "brief": "這次介紹的是 Hugging Face 上這週最熱門的開源 AI 模型（不是 GitHub 專案），可以下載到自己的電腦或伺服器上跑。\n模型：TelegramMessenger/TinyASR\n作者：Telegram Messenger\n用途：語音轉文字\n授權：apache-2.0\n讚數：1937，最近 30 天下載 0 次\n建立日期：2026-12-17\n模型說明（英文，節錄）：# tinyasr **tinyasr** is a lightweight speech recognition library and collection of quantized INT4 Zipformer models (with corresponding float32 checkpoints) bringing competitive, multilingual ASR accuracy at a tiny download size (~30–38 MiB per model) for 75 languages to every device — mobile, desktop, and browser (WebAssembly). - **GitHub Repository (Rust / C API / WebAssembly)**: https://github.com/dkaraush/tinyasr - **Live Web Demo**: https://dkaraush.github.io/tinyasr/web/ - **Full Benchmark**: https://dkaraush.github.io/tinyasr/benchmark.html ## Features - **Tiny download & memory footprint**: \\~30–38 MiB gzipped models covering 75 languages and script variants, taking ~100 MiB in RAM. - **Fast on-device inference**: \\~39× realtime on Samsung Galaxy Z Fold7, \\~120× realtime on Apple Silicon (M5 Pro, 4 threads), \\~60× realtime on Chrome (M5 Pro, 4 threads) in full-context second-pass mode (`beam=4`). - **Streaming + second pass**: live streaming with real-time updates for the open sentence, plus a higher-accuracy full-context pass over finished recordings. - **Ready-to-use output**: punctuation, capitalization, word timestamps, automatic paragraph splitting for long text (>300 chars via 700 KB `tinypar`), built-in Silero VAD, and end-of-turn detection. - **Spoken language identification**: `tinylid` (78 languages, 4-bit Whisper-tiny encoder, `models/tinylid.bin.gz`, ~4 MiB) is included alongside the ASR models, with its own C API (`include/tinylid.h`), and hears only the speech Silero VAD finds. - **Portable & zero dependencies**: multi-threaded Rust library with SIMD kernels for ARM (`i8mm`, `dotprod`, NEON), x86_64 (AVX-512 VNNI, AVX-VNNI, AVX2, AVX), and WebAssembly (SIMD128). ## Repository Contents - [`models/`](models/): Shipped quantized INT4 runtime models (`*.tzf.gz`, 38 ASR language packs), `tinylid.bin.gz` (78-language spoken LID), `tinypar.tpar.gz` (paragraph segmentation), and `silero_vad.onnx.gz` (Silero VAD). - [`checkpoints/float32/`](checkpoints/README.md): Float32 checkpoints in `.safetensors` format for all 40 models (30 original training/master checkpoints as `model.safetensors`, plus 10 dequantized runtime checkpoints as `model.dequantized.safetensors`), along with `config.json`, `tokens.json`, recovered SentencePiece tokenizers, and `checkpoints/manifest.json`. - [`train/`](train/README.md): Example scripts and recipes for data preparation, tokenizer training, training from scratch, fine-tuning float32 checkpoints, checkpoint averaging, quantization-aware training (QAT), and exporting back to `.tzf.gz`. ## Quick Start ### Inference Build the native library from [github.com/dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) (the git repository already includes the quantized models in `models/`): You can also download individual quantized packs or float32 checkpoints directly from Hugging Face without cloning the full repository: For a real-world integration reference — including spoken language identification (`tinylid`), video/audio captioning, and live dictation — see [Telegram-Android](https://github.com/TelegramMessenger/Telegram-Android). ### Training & Fine-Tuning See [`train/README.md`](train/README.md) for full instructions on preparing audio cuts, training tokenizers, fine-tuning float32 checkpoints, checkpoint averaging, QAT, and exporting `.tzf.gz` runtime models. ## Models & Benchmarks **Full Benchmark**: https://dkaraush.github.io/tinyasr/benchmark.html Size Language FLEURS (WER / CER) Common Vo…"
+}

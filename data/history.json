@@ -356,14 +356,15 @@
         "2026-10-29",
         "2026-10-30",
         "2026-10-31",
-        "2026-11-01"
+        "2026-11-01",
+        "2026-12-30"
       ],
       "summary": {
-        "intro": "Design guidance for AI coding agents. 1 skill, 24 commands, live browser iteration, and 62 deterministic detector rules for AI-generated frontend design.",
+        "intro": "The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with critique and audit .",
         "features": [
-          "One setup flow. /impeccable init records durable product truth in PRODUCT.md , so later commands know the audience, purpose, operating conte…",
-          "24 commands. A shared design vocabulary with your AI: polish , audit , critique , distill , animate , bolder , quieter , and more.",
-          "62 deterministic detector rules plus LLM-only critique checks. The CLI and browser extension run the deterministic rules with no LLM and no…"
+          "Words for what you want. \"Make it pop\" leaves your agent to guess. /impeccable bolder the pricing cards loads a playbook written for that on…",
+          "A reviewer. critique scores the design against usability heuristics and ranks what to fix first.",
+          "A slop detector. 63 deterministic rules flag the tells above, plus quality problems like cramped padding and skipped headings."
         ],
         "categories": [
           "AI Agent"
@@ -376,30 +377,30 @@
           "design",
           "slop"
         ],
-        "image": "",
-        "image_is_og": true,
+        "image": "https://github.com/pbakaus/impeccable/raw/main/docs/images/readme-without.webp",
+        "image_is_og": false,
         "og_image": "https://opengraph.githubassets.com/1/pbakaus/impeccable",
         "homepage": "https://impeccable.style",
         "license": "Apache-2.0",
         "created_at": "2025-11-16T01:52:04Z",
-        "open_issues": 46,
+        "open_issues": 78,
         "owner_avatar": "https://avatars.githubusercontent.com/u/43004?v=4",
-        "description_zh": "專為您的 coding agent 設計的設計詞彙表。透過 polish 與 bolder 進行引導，透過 critique 與 audit 進行審查，在 AI slop 出貨前將其攔截。",
-        "intro_zh": "AI coding agents 的設計指南。1 種技能、24 個指令、即時瀏覽器迭代，以及 62 條針對 AI 生成前端設計的確定性偵測規則 (deterministic detector rules)。",
+        "description_zh": "專為您的 coding agent 設計的設計詞彙表。以 polish 與 bolder 進行引導，透過 critique 與 audit 進行審查，在 AI slop 發布前將其攔截。",
+        "intro_zh": "當您使用 AI agents 進行開發時，產品交付品質的新標準。在您的 agent 內部，Impeccable 能移除 slop、優化現有內容、創造新內容，並透過 critique 與 audit 檢查結果。",
         "features_zh": [
-          "單一設定流程。/impeccable init 會在 PRODUCT.md 中記錄持久的產品事實，以便後續指令了解受眾、目的、操作情境...",
-          "24 個指令。與您的 AI 共用的設計詞彙表：polish、audit、critique、distill、animate、bolder、quieter 等等。",
-          "62 條確定性偵測規則加上僅限 LLM 的 critique 檢查。CLI 與瀏覽器擴充功能會在不使用 LLM 的情況下執行確定性規則，且不需..."
+          "用於表達您需求的詞彙。「Make it pop」會讓您的 agent 陷入猜測。/impeccable bolder the pricing cards loads a playbook written for that on…",
+          "一個審查者。critique 會根據可用性啟發式評估（usability heuristics）對設計進行評分，並排列出優先修復的項目。",
+          "一個 slop 偵測器。63 個確定性規則（deterministic rules）會標記上述的徵兆，以及像是 padding 過於擁擠或遺漏標題等品質問題。"
         ],
         "translated": true,
-        "description_src": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
-        "translation_version": 2
+        "translation_version": 2,
+        "description_src": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships."
       },
-      "summary_date": "2026-10-28",
+      "summary_date": "2026-12-30",
       "last": {
         "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
         "language": "Rust",
-        "stars": 98550,
+        "stars": 133000,
         "url": "https://github.com/pbakaus/impeccable"
       }
     },
@@ -1472,7 +1473,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-30"
       ],
       "summary": {
         "intro": "My agent skills that I use every day to do real engineering - not vibe coding.",
@@ -1490,18 +1492,18 @@
         "created_at": "2026-02-03T11:15:53Z",
         "open_issues": 228,
         "owner_avatar": "https://avatars.githubusercontent.com/u/28293365?v=4",
-        "description_zh": "真實工程師所需的技能。直接取自我的 .agents 目錄。",
+        "description_zh": "專業工程師的技能。直接取自我的 .agents 目錄。",
         "intro_zh": "我每天用來進行真實工程（而非 vibe coding）的 agent 技能。",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "Skills for Real Engineers. Straight from my .agents directory."
       },
-      "summary_date": "2026-12-16",
+      "summary_date": "2026-12-30",
       "last": {
         "description": "Skills for Real Engineers. Straight from my .agents directory.",
         "language": "Shell",
-        "stars": 353056,
+        "stars": 360785,
         "url": "https://github.com/mattpocock/skills"
       }
     },
@@ -3351,7 +3353,8 @@
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "summary": {
         "intro": "Good reads are scattered across feeds, forums, and timelines, while your attention is finite. Horizon collects, filters, and deduplicates them, then brings the worthwhile ones to you with context and community discussion.",
@@ -3405,7 +3408,7 @@
       "last": {
         "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
         "language": "Python",
-        "stars": 22639,
+        "stars": 23768,
         "url": "https://github.com/Thysrael/Horizon"
       }
     },
@@ -8961,7 +8964,8 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "summary": {
         "intro": "\"Another AI hacker? Let us guess — it runs nmap and writes a report.\"",
@@ -9001,7 +9005,7 @@
       "last": {
         "description": "Autonomous Hacking Agent for Red Team",
         "language": "Python",
-        "stars": 28225,
+        "stars": 30387,
         "url": "https://github.com/BitterSecurity/Decepticon"
       }
     },
@@ -10131,10 +10135,11 @@
         "2026-12-13",
         "2026-12-14",
         "2026-12-15",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-30"
       ],
       "summary": {
-        "intro": "The self-improving AI agent built by Nous Research . It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions.",
+        "intro": "Hermes remembers your preferences, searches past conversations, and turns complex tasks into reusable skills. Run it on your laptop or a server and pick up the conversation from your phone.",
         "features": [
           "300+ models — pick any of them with /model <name>",
           "Tool Gateway — web search, image generation (FAL), text-to-speech (OpenAI), cloud browser (Browser Use), all routed through your sub."
@@ -10160,23 +10165,23 @@
         "homepage": "https://hermesagent.com",
         "license": "NOASSERTION",
         "created_at": "2025-07-22T22:22:28Z",
-        "open_issues": 57704,
+        "open_issues": 58286,
         "owner_avatar": "https://avatars.githubusercontent.com/u/134168893?v=4",
         "description_zh": "與你一同成長的 Agent",
-        "intro_zh": "由 Nous Research 開發的自我改進 AI Agent。它是唯一內建學習迴圈的 Agent —— 它能從經驗中創造技能、在使用過程中進行改進、促使自己持久化知識、搜尋過去的對話紀錄，並在不同對話階段中建立起對你個人特質日益深入的模型。",
+        "intro_zh": "Hermes 會記住你的偏好、搜尋過去的對話，並將複雜的任務轉化為可重複使用的技能。你可以在筆記型電腦或伺服器上執行它，並從手機上接續對話。",
         "features_zh": [
-          "300+ 個模型 —— 使用 /model <name> 即可挑選任何模型",
-          "工具閘道 (Tool Gateway) —— 網頁搜尋、圖像生成 (FAL)、文字轉語音 (OpenAI)、雲端瀏覽器 (Browser Use)，全部透過你的訂閱進行路由。"
+          "300 多種模型 — 使用 /model <name> 即可選擇其中任何一個",
+          "Tool Gateway — 網頁搜尋、圖像生成 (FAL)、文字轉語音 (OpenAI)、雲端瀏覽器 (Browser Use)，全部透過你的 subscription 進行路由。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "The agent that grows with you"
       },
-      "summary_date": "2026-12-20",
+      "summary_date": "2026-12-30",
       "last": {
         "description": "The agent that grows with you",
         "language": "Python",
-        "stars": 274596,
+        "stars": 277503,
         "url": "https://github.com/NousResearch/hermes-agent"
       }
     },
@@ -14605,7 +14610,8 @@
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "summary": {
         "intro": "Languages: English | 繁體中文 | 简体中文 | 日本語 | 한국어",
@@ -14659,7 +14665,7 @@
       "last": {
         "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
         "language": "Python",
-        "stars": 10721,
+        "stars": 13003,
         "url": "https://github.com/0x0funky/agent-sprite-forge"
       }
     },
@@ -15044,7 +15050,8 @@
       "first_seen": "2026-12-28",
       "dates": [
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "summary": {
         "intro": "让你的 AI 读懂小红书、B站、YouTube、Reddit —— 不只是搜个标题",
@@ -15094,7 +15101,7 @@
       "last": {
         "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
         "language": "Python",
-        "stars": 128613,
+        "stars": 130236,
         "url": "https://github.com/Panniantong/Agent-Reach"
       }
     },
@@ -15199,7 +15206,8 @@
     "HeyPuter/everything": {
       "first_seen": "2026-12-28",
       "dates": [
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-30"
       ],
       "summary": {
         "intro": "The Everything Project is an effort to rebuild and open-source the world’s software from scratch. From Office to Slack and Photoshop to AutoCAD, we are recreating free, open-source alternatives to all proprietary software. This is a mono-repository containing all the applications and tools developed under the project.",
@@ -15234,7 +15242,7 @@
       "last": {
         "description": "We're rebuilding and open-sourcing the world’s software from scratch.",
         "language": "JavaScript",
-        "stars": 14454,
+        "stars": 17475,
         "url": "https://github.com/HeyPuter/everything"
       }
     },
@@ -15347,7 +15355,8 @@
     "thisnick/agent-wechat": {
       "first_seen": "2026-12-29",
       "dates": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "summary": {
         "intro": "Open source WeChat client alternative for desktop, AI agents, and automation.",
@@ -15390,8 +15399,128 @@
       "last": {
         "description": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
         "language": "Rust",
-        "stars": 3509,
+        "stars": 5120,
         "url": "https://github.com/thisnick/agent-wechat"
+      }
+    },
+    "shinyobjectz/raea": {
+      "first_seen": "2026-12-30",
+      "dates": [
+        "2026-12-30"
+      ],
+      "summary": {
+        "intro": "Tell your AI what to make. Videos, motion graphics, 3D and games, written as React and TypeScript (the code your AI already writes) and rendered on your own GPU.",
+        "features": [
+          "Video and motion graphics. Layout, text, Tailwind, SVG and animation, composited on the GPU and encoded in hardware where the machine has it…",
+          "Games. Input, physics, sound and 3D, played live with raea play , and exported as a program of their own ( raea export-game ).",
+          "3D. Scenes in TypeScript drawn by Bevy 0.20: cameras, lights, materials, glTF models, Gaussian splats, and Bevy plugins compiled into the en…",
+          "Sound. One mixer for live play and offline render, instruments and effects, and local models for foley and instrument notes ( raea make sao…",
+          "Built for agents. Everything it draws stays queryable as data, so an agent can render a frame, look at it, and fix what's wrong without a pe…"
+        ],
+        "categories": [
+          "遊戲 / 圖形",
+          "AI Agent",
+          "大型語言模型 / LLM"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "3d",
+          "agent-skills",
+          "ai-agents",
+          "ai-video",
+          "bevy",
+          "claude-code",
+          "game-engine",
+          "gpu"
+        ],
+        "image": "https://raw.githubusercontent.com/shinyobjectz/raea/HEAD/docs/readme/goose-learns-raea.jpg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/shinyobjectz/raea",
+        "homepage": "https://raea.io",
+        "license": "NOASSERTION",
+        "created_at": "2026-10-18T18:08:48Z",
+        "open_issues": 19,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/198368214?v=4",
+        "description_zh": "Render Anything Engine：告訴你的 AI 要製作什麼。影片、動態圖形、3D 與遊戲皆以 React 和 TypeScript 呈現，並在您自己的 GPU 上進行渲染。支援 Rust + Bevy，適用於 macOS、Linux 與 Windows。",
+        "intro_zh": "告訴你的 AI 要製作什麼。影片、動態圖形、3D 與遊戲，以 React 和 TypeScript（您的 AI 已經會寫的程式碼）撰寫，並在您自己的 GPU 上進行渲染。",
+        "features_zh": [
+          "影片與動態圖形。佈局、文字、Tailwind、SVG 與動畫，在 GPU 上進行合成，並在機器具備硬體支援的情況下進行硬體編碼……",
+          "遊戲。輸入、物理、聲音與 3D，透過 raea play 即時遊玩，並可匯出為獨立的程式（ raea export-game ）。",
+          "3D。由 Bevy 0.20 繪製的 TypeScript 場景：攝影機、燈光、材質、glTF 模型、Gaussian splats，以及編譯進引擎中的 Bevy plugins……",
+          "聲音。用於即時播放與離線渲染的單一混音器、樂器與效果器，以及用於擬音（foley）與樂器音符的本地模型（ raea make sao…",
+          "為 Agent 而生。它所繪製的一切皆可作為資料進行查詢，因此 Agent 可以渲染一幀、觀察它，並在不需……的情況下修正錯誤。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows."
+      },
+      "summary_date": "2026-12-30",
+      "last": {
+        "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+        "language": "TypeScript",
+        "stars": 7767,
+        "url": "https://github.com/shinyobjectz/raea"
+      }
+    },
+    "infiniflow/ragflow": {
+      "first_seen": "2026-12-30",
+      "dates": [
+        "2026-12-30"
+      ],
+      "summary": {
+        "intro": "RAGFlow is a leading open-source Retrieval-Augmented Generation ( RAG ) engine that fuses cutting-edge RAG with Agent capabilities to create a superior context layer for LLMs. It offers a streamlined RAG workflow adaptable to enterprises of any scale.",
+        "features": [
+          "2026-11-06 RAGFlow 1.0.0 released.",
+          "2026-09-29 RAGFlow 1.0.0-rc1 released.",
+          "2026-09-10 Added website content ingestion through sitemaps.",
+          "2026-08-19 Introduced Knowledge Compilation to generate Wikis, Graphs, Trees, PageIndex, Mind Maps, Timelines, and Skills at the document an…",
+          "2026-08-19 Introduced Agentic RAG with Low, Medium, High, and Ultra thinking modes.",
+          "2026-07-02 Added Google BigQuery data source ingestion and incremental synchronization."
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "DevOps / 雲端"
+        ],
+        "kind": "",
+        "topics": [
+          "agent-harness",
+          "agent-native-database",
+          "agentic-ai",
+          "agentic-retrieval",
+          "agentic-search",
+          "ai",
+          "ai-agents",
+          "context-engine"
+        ],
+        "image": "https://raw.githubusercontent.com/infiniflow/ragflow-docs/refs/heads/image/image/ragflow-octoverse.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/infiniflow/ragflow",
+        "homepage": "https://ragflow.io",
+        "license": "Apache-2.0",
+        "created_at": "2023-12-12T06:13:13Z",
+        "open_issues": 1001,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/69962740?v=4",
+        "description_zh": "RAGFlow 是一個 Agent-native 資料庫：一個從檢索增強生成 (RAG) 引擎演進而成的上下文基礎設施 (context infrastructure)。",
+        "intro_zh": "RAGFlow 是一個領先的開源檢索增強生成 (RAG) 引擎，它將尖端的 RAG 與 Agent 能力相結合，為 LLMs 打造卓越的上下文層。它提供了一套精簡的 RAG 工作流，可適應任何規模的企業。",
+        "features_zh": [
+          "2026-11-06 RAGFlow 1.0.0 已發佈。",
+          "2026-09-29 RAGFlow 1.0.0-rc1 已發佈。",
+          "2026-09-10 新增透過 sitemaps 進行網站內容擷取的功能。",
+          "2026-08-19 引入 Knowledge Compilation，可在文件層級生成 Wikis、Graphs、Trees、PageIndex、Mind Maps、Timelines 與 Skills...",
+          "2026-08-19 引入具有 Low、Medium、High 與 Ultra 思考模式的 Agentic RAG。",
+          "2026-07-02 新增 Google BigQuery 資料來源擷取與增量同步功能。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure."
+      },
+      "summary_date": "2026-12-30",
+      "last": {
+        "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+        "language": "Go",
+        "stars": 96665,
+        "url": "https://github.com/infiniflow/ragflow"
       }
     }
   }
