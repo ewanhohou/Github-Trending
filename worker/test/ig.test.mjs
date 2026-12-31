@@ -52,7 +52,7 @@ globalThis.fetch = async (input, init = {}) => {
     if (params.fields === "status,error_message") return json({ status: "FINISHED" });
     if (params.fields === "permalink") return json({ permalink: `https://threads.com/p/${id}` });
     if (params.fields === "text") return threadsDeleted.has(id) ? json({ error: { message: "gone", code: 100 } }, 400) : json({ text: `舊貼文 ${id}\n#開源` });
-    if (params.fields === "id") return threadsDeleted.has(id) ? json({ error: { message: "gone", code: 100 } }, 400) : json({ id });
+    if (params.fields === "id") return threadsDeleted.has(id) ? json({ error: { message: "gone", code: 100, error_subcode: 33 } }, 400) : json({ id });
     return json({});
   }
 

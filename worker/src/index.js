@@ -35,6 +35,15 @@ const VIDEO_POLL_INTERVAL_MS = 12000;
 const VIDEO_POLL_ATTEMPTS = 10;
 const VIDEO_WAIT = { attempts: VIDEO_POLL_ATTEMPTS, interval: VIDEO_POLL_INTERVAL_MS, delay: VIDEO_POLL_INTERVAL_MS };
 
+// 剛建好的圖或貼文，Threads 有時候要過幾秒才找得到。這兩種錯誤都代表還沒發出去，再試不會重複發：
+// 4279004 輪播裡的圖找不到、4279009 要發的貼文找不到
+const NOT_FOUND_YET = [4279004, 4279009];
+const RETRY_WAITS_MS = [3000, 6000, 12000];
+// 輪播的圖全部加起來，最多多問幾次處理好了沒（一次執行最多 50 個請求）
+const ITEM_EXTRA_POLLS = 8;
+// 當場再試還是不行，就重新排進排程從頭建圖，最多幾次
+const MAX_REQUEUES = 2;
+
 const HOUR = 3600 * 1000;
 const DAY = 24 * HOUR;
 const TAIPEI_OFFSET = 8 * HOUR;
@@ -748,8 +757,16 @@ async function publishJob(env, day, job) {
   } catch (e) {
     console.error(`publish ${day} failed: ${e.message}`);
     await env.KV.delete(`lock:${day}`);
+    const tries = job.tries || 0;
+    if (NOT_FOUND_YET.includes(e.subcode) && tries < MAX_REQUEUES) {
+      // Threads 那邊還沒準備好，1 分鐘後從頭再來。publish 會接著沒做完的做，已經發出去的不會重發
+      await updateSchedule(env, (s) => { s[day] ??= { ...job, at: Date.now() + 60 * 1000, tries: tries + 1 }; });
+      await setKeyboard(env, msg, await mainKeyboard(env, day)).catch(() => {});
+      return false;
+    }
     await setKeyboard(env, msg, await mainKeyboard(env, day)).catch(() => {});
-    const tip = (await usesVideo(env, day)) ? "\n這篇選了影片，影片一直不行的話，到影片預覽那則改回只發圖再發。" : "";
+    const tip = (tries ? `\n已經自動重試 ${tries} 次了。` : "")
+      + ((await usesVideo(env, day)) ? "\n這篇選了影片，影片一直不行的話，到影片預覽那則改回只發圖再發。" : "");
     await notify(env, (job.now
       ? `❌ 發到 Threads 失敗：${e.message}\n修好之後可以再按一次按鈕。`
       : `❌ 排程發文失敗：${e.message}\n修好之後按那則的「🚀 現在發」或重新排程。`) + tip);
@@ -974,10 +991,11 @@ async function publish(env, day, text, topic) {
     let wait;
     if (video && images.length) {
       // 影片放第一張，說明圖放第二張。影片要先轉檔好才能放進輪播
-      const item = async (params) => (await call("POST", "/v1.0/me/threads", { ...params, is_carousel_item: "true", access_token: auth.token })).id;
-      const clip = await item({ media_type: "VIDEO", video_url: `${env.PAGES_URL}${pick.video}` });
+      const clip = await carouselItem(auth, { media_type: "VIDEO", video_url: `${env.PAGES_URL}${pick.video}` });
       await waitForThreads(auth, clip, VIDEO_WAIT);
-      const children = [clip, await item({ media_type: "IMAGE", image_url: images[0] })];
+      const card = await carouselItem(auth, { media_type: "IMAGE", image_url: images[0] });
+      await waitForItems(auth, [card]);
+      const children = [clip, card];
       post = { media_type: "CAROUSEL", children: children.join(","), text };
       wait = { attempts: 6, interval: 5000 };
     } else if (video) {
@@ -985,11 +1003,8 @@ async function publish(env, day, text, topic) {
       wait = VIDEO_WAIT;
     } else if (images.length > 1) {
       const children = [];
-      for (const url of images) {
-        children.push((await call("POST", "/v1.0/me/threads", {
-          media_type: "IMAGE", image_url: url, is_carousel_item: "true", access_token: auth.token,
-        })).id);
-      }
+      for (const url of images) children.push(await carouselItem(auth, { media_type: "IMAGE", image_url: url }));
+      await waitForItems(auth, children);
       post = { media_type: "CAROUSEL", children: children.join(","), text };
     } else {
       post = { media_type: images.length ? "IMAGE" : "TEXT", text };
@@ -1335,21 +1350,46 @@ async function alreadyPosted(env, day) {
   return (await postExists(await loadAuth(env), done.postId)) ? done : null;
 }
 
-// 貼文還在嗎？被刪掉會回 4xx；token 失效或 Threads 出問題時丟錯誤，免得誤判成刪掉而重複發文
+// 貼文還在嗎？只有明確說找不到才算被刪掉；token 失效、額度用完、帳號被限制也會回 4xx，
+// 那些都丟錯誤，免得誤判成刪掉而重複發文
 async function postExists(auth, id) {
   const res = await fetch(`${GRAPH}/v1.0/${id}?${new URLSearchParams({ fields: "id", access_token: auth.token })}`);
   const data = await res.json().catch(() => ({}));
   if (res.ok && !data.error) return true;
-  if (res.status >= 400 && res.status < 500 && data.error?.code !== 190) return false;
+  if (data.error?.code === 24 || (data.error?.code === 100 && data.error.error_subcode === 33)) return false;
   throw new Error(data.error?.message || `HTTP ${res.status}`);
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function createAndPublish(auth, params, wait) {
-  const { id } = await call("POST", "/v1.0/me/threads", { ...params, access_token: auth.token });
+  const { id } = await untilFound(() => call("POST", "/v1.0/me/threads", { ...params, access_token: auth.token }));
   await waitForThreads(auth, id, wait);
-  return (await call("POST", "/v1.0/me/threads_publish", { creation_id: id, access_token: auth.token })).id;
+  // 同一個 creation_id 只能發一次，再試不會重複發
+  return (await untilFound(() => call("POST", "/v1.0/me/threads_publish", { creation_id: id, access_token: auth.token }))).id;
+}
+
+// 只有「還找不到」才隔幾秒再試，其他錯誤直接丟出去
+async function untilFound(run) {
+  for (const ms of RETRY_WAITS_MS) {
+    try {
+      return await run();
+    } catch (e) {
+      if (!NOT_FOUND_YET.includes(e.subcode)) throw e;
+      await sleep(ms);
+    }
+  }
+  return run();
+}
+
+async function carouselItem(auth, params) {
+  return (await call("POST", "/v1.0/me/threads", { ...params, is_carousel_item: "true", access_token: auth.token })).id;
+}
+
+// 輪播的每張圖都處理好才能組起來，不然會說圖不存在。一張一張等，等第一張的時候後面的也在處理
+async function waitForItems(auth, ids) {
+  let extra = ITEM_EXTRA_POLLS;
+  for (const id of ids) extra -= await waitForThreads(auth, id, { attempts: extra + 1 });
 }
 
 // Threads 要先處理完圖片或影片才能發佈，處理狀態變成 FINISHED 再繼續
@@ -1361,7 +1401,7 @@ async function waitForThreads(auth, id, { attempts = POLL_ATTEMPTS, interval = P
       fields: "status,error_message",
       access_token: auth.token,
     });
-    if (status === "FINISHED") return;
+    if (status === "FINISHED") return i; // 多問了幾次
     if (status === "ERROR" || status === "EXPIRED") throw new Error(`Threads 處理失敗：${error_message || status}`);
   }
   throw new Error("Threads 處理太久，沒有發出去");
@@ -1881,7 +1921,7 @@ async function call(method, path, params) {
     const message = err.error_user_msg || err.message || err.error_message || `HTTP ${res.status}`;
     // 附上錯誤代碼，才查得出是權限、token 還是 app 被限制
     const code = [err.code, err.error_subcode].filter((v) => v !== undefined && v !== null).join("/");
-    throw new Error(code ? `${message}（代碼 ${code}）` : message);
+    throw Object.assign(new Error(code ? `${message}（代碼 ${code}）` : message), { subcode: err.error_subcode });
   }
   return data;
 }
