@@ -1,0 +1,32 @@
+{
+ "date": "2027-01-01-special",
+ "day": "2027-01-01",
+ "kind": "special",
+ "post_at": "2027-01-01T00:05:00+08:00",
+ "title": "🎆 跨年特輯：謝謝大家 回顧 2026",
+ "summary": [
+  "按「⏰ 排 1/1 00:05」就會在台灣跨年後自動發（雪梨 03:05）"
+ ],
+ "image": "picks/2027-01-01-special-0.jpg",
+ "images": [
+  "picks/2027-01-01-special-0.jpg",
+  "picks/2027-01-01-special-1.jpg",
+  "picks/2027-01-01-special-2.jpg",
+  "picks/2027-01-01-special-3.jpg",
+  "picks/2027-01-01-special-4.jpg"
+ ],
+ "replies": [
+  "🔗 2026 誕生的專案 星數前 5 名\n1. github.com/morluto/rea\n2. github.com/mattpocock/skills\n3. github.com/affaan-m/ECC\n4. github.com/deepseek-ai/deepseek-harness\n5. github.com/multica-ai/andrej-karpathy-skills",
+  "📈 介紹之後長最快的 4 個\n1. github.com/Leonxlnx/cinetic\n2. github.com/NVIDIA/auto-ontology\n3. github.com/elementalsouls/Claude-BugHunter\n4. github.com/pingdotgg/t3code\n📊 每天的熱門榜 https://ewanhohou.github.io/Github-Trending/"
+ ],
+ "ig_link": "🔗 2026 誕生的專案 星數前 5 名\n1. github.com/morluto/rea\n2. github.com/mattpocock/skills\n3. github.com/affaan-m/ECC\n4. github.com/deepseek-ai/deepseek-harness\n5. github.com/multica-ai/andrej-karpathy-skills",
+ "tags": [
+  "#跨年",
+  "#台北101",
+  "#GitHub",
+  "#開源",
+  "#AI工具"
+ ],
+ "brief": "跨年特輯，在台灣 2027/1/1 剛過半夜時發，感謝讀者並回顧 2026。\n從 2026/10/29 起每天精選一個 GitHub 開源專案，到 12/31 共 64 個，這 64 個從介紹那天到 12/31 一共多了約 76 萬顆星。\n這段期間登上每日熱門榜的有 288 個不同的專案，139 個跟 AI Agent 有關。\n介紹後長最快：cinetic 4.2 倍、auto-ontology 3.7 倍、Claude-BugHunter 3.2 倍、t3code 3.1 倍。\n2026 年建立、星數最高的 5 個：rea 51.7 萬（讓 agent 拆解 app 和網站）、mattpocock/skills 36.3 萬（agent 技能）、ECC 33.2 萬（替 coding agent 加記憶和技能）、deepseek-harness 30.3 萬（DeepSeek 官方 agent 框架）、andrej-karpathy-skills 24.4 萬（整理自 Karpathy 觀察的 CLAUDE.md），都跟 AI coding agent 有關。",
+ "_note": "2026-12-31 台北 21 點左右查的。星數與建立日期：GitHub API（search created:2026-01-01..2026-12-31 sort:stars；graphql stargazerCount）。介紹當天的星數和熱門榜：這個 repo 的 data/picks、data/daily（2026-10-28～12-31）。"
+}

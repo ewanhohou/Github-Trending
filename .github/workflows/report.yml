@@ -15,14 +15,15 @@ on:
         # deploy：只重新部署網站（部署失敗、圖片 404 時用）
         # video：替 post_id 那篇做 demo 影片，只送影片預覽到 Telegram
         # resend：不重新產生，只把今天已有的報告、精選和其他貼文重送到 Telegram
-        options: [daily, weekly, pick, repost, translate, top5, model, stars, deploy, resend, video]
+        # special：送出 post_id 那篇特輯。圖和資料先放進 repo，貼文放在 SPECIAL_POST secret（不進公開 repo）
+        options: [daily, weekly, pick, repost, translate, top5, model, stars, deploy, resend, video, special]
         default: daily
       notify:
         description: 是否發送 Telegram 通知
         type: boolean
         default: true
       post_id:
-        description: kind=video 時要做影片的貼文（例如 2026-12-29 或 2026-12-29-stars），留空是今天全部
+        description: kind=video 時要做影片的貼文（例如 2026-12-29 或 2026-12-29-stars），留空是今天全部；kind=special 時是特輯的 id
         default: ""
       only_if_missing:
         description: 今天的報告已經有了就不跑（Worker 觸發時用）
@@ -104,7 +105,7 @@ jobs:
 
       # 說明圖用 runner 內建的 Google Chrome 截圖，只需要補中文與 emoji 字型
       - name: Install card fonts
-        if: ${{ !contains(fromJSON('["translate", "deploy"]'), steps.mode.outputs.kind) }}
+        if: ${{ !contains(fromJSON('["translate", "deploy", "special"]'), steps.mode.outputs.kind) }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk fonts-noto-color-emoji
@@ -133,7 +134,7 @@ jobs:
       # 每日精選以外的貼文：週日每週 Top 5 輪播，週三、六 AI 模型，其他天星數里程碑（有的話）
       - name: Extra post
         id: extra
-        if: ${{ !contains(fromJSON('["translate", "pick", "repost", "deploy", "resend", "video"]'), steps.mode.outputs.kind) }}
+        if: ${{ !contains(fromJSON('["translate", "pick", "repost", "deploy", "resend", "video", "special"]'), steps.mode.outputs.kind) }}
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -264,6 +265,20 @@ jobs:
           for f in $(if [ -n "$POST_ID" ]; then echo "data/picks/$POST_ID.json"; else ls data/picks/"$d"*.json; fi); do
             python -m trending video "$(basename "$f" .json)" --notify
           done
+
+      - name: Send the special post
+        if: steps.mode.outputs.kind == 'special' && inputs.notify && (steps.deploy.outcome == 'success' || steps.deploy_retry.outcome == 'success')
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          THREADS_PUBLISH: ${{ vars.THREADS_PUBLISH }}
+          SPECIAL_POST: ${{ secrets.SPECIAL_POST }}
+          POST_ID: ${{ inputs.post_id }}
+        run: |
+          [ -n "$SPECIAL_POST" ] && [ -f "data/picks/$POST_ID.json" ] || { echo "::error::SPECIAL_POST or data/picks/$POST_ID.json is missing"; exit 1; }
+          printf '%s\n' "$SPECIAL_POST" > "data/picks/$POST_ID.post.txt"
+          python -m trending notify extra "$POST_ID"
 
       - name: Report deploy failure
         if: steps.deploy.outcome == 'failure' && steps.deploy_retry.outcome != 'success'

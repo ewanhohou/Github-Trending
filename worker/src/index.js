@@ -41,7 +41,7 @@ const TAIPEI_OFFSET = 8 * HOUR;
 const METRICS = ["views", "likes", "replies", "reposts", "quotes", "shares"];
 // 自己的貼文累積到這麼多篇有成效資料，才改用自己的數據挑時段
 const MIN_POSTS_FOR_BEST_TIME = 10;
-const KIND_LABELS = { daily: "每日精選", weekly: "每週 Top 5", model: "AI 模型", stars: "星數里程碑" };
+const KIND_LABELS = { daily: "每日精選", weekly: "每週 Top 5", model: "AI 模型", stars: "星數里程碑", special: "特輯" };
 const HISTORY_LIMIT = 100;
 // 免費方案每次執行最多 50 個對外請求，成效分批更新
 const INSIGHTS_PER_RUN = 20;
@@ -336,13 +336,27 @@ function videoKeyboard(day, on) {
 
 const usesVideo = async (env, day) => (await env.KV.get(`video:${day}`)) === "1";
 
+// 特輯（id 是 <日期>-special）可以在資料裡用 post_at 指定發文時間，例如跨年後；時間過了或沒指定就是 null
+async function presetTime(env, day) {
+  if (!day.endsWith("-special")) return null;
+  const at = Date.parse((await loadPick(env, day).catch(() => ({}))).post_at);
+  return at > Date.now() ? at : null;
+}
+
+function presetLabel(at) {
+  const t = taipei(at);
+  return `⏰ 排 ${shortDate(at)} ${pad(t.hour)}:${pad(t.minute)}（台北）`;
+}
+
 // 說明圖下面的按鈕。沒排程、沒改過、預設頻道時要跟 trending/notify.py 的 _publish_button 一致
 async function mainKeyboard(env, day) {
   const topic = await chosenTopic(env, day);
   const scheduled = (await getJSON(env, "schedule", {}))[day];
+  const preset = scheduled ? null : await presetTime(env, day);
   const rows = [[scheduled
     ? { text: `⏰ ${slotLabel(env, scheduled.at)}・取消`, callback_data: `cancel:${day}` }
-    : { text: "⏰ 排到最佳時段", callback_data: `later:${day}` },
+    : preset ? { text: presetLabel(preset), callback_data: `at:${day}:${preset / 60000}` }
+      : { text: "⏰ 排到最佳時段", callback_data: `later:${day}` },
   ], [
     { text: scheduled ? "🕒 改時間" : "🕒 選時間", callback_data: `times:${day}` },
     { text: "🚀 現在發", callback_data: `post:${day}` },
@@ -634,7 +648,7 @@ async function rewrite(env, day, draft, instruction) {
     env.VOICE_PROMPT || REWRITE_FALLBACK_VOICE,
     "",
     // 你自己打的要求優先，換一版時才套開頭規則
-    instruction ? FACT_RULES : `${HOOK_RULES}\n\n${FACT_RULES}`,
+    instruction || pick.kind === "special" ? FACT_RULES : `${HOOK_RULES}\n\n${FACT_RULES}`,
     "",
     "這次是改寫已經寫好的貼文：",
     instruction ? "- 照使用者的修改要求改，沒提到的地方盡量保留；要求裡寫的內容也算素材" : "- 換一個角度重寫，開頭和排法都不要跟之前的版本太像",

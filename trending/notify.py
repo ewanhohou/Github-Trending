@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import logging
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -122,7 +123,12 @@ def _publish_button(pick: dict) -> dict | None:
     if not (config.THREADS_PUBLISH and full_post(pick)):
         return None
     day = pick["date"]
-    rows = [[{"text": "⏰ 排到最佳時段", "callback_data": f"later:{day}"}],
+    best = {"text": "⏰ 排到最佳時段", "callback_data": f"later:{day}"}
+    if pick.get("post_at"):  # 特輯指定的發文時間（帶時區）
+        at = datetime.fromisoformat(pick["post_at"]).astimezone(timezone(timedelta(hours=8)))
+        best = {"text": f"⏰ 排 {at.month}/{at.day} {at:%H:%M}（台北）",
+                "callback_data": f"at:{day}:{int(at.timestamp()) // 60}"}
+    rows = [[best],
             [{"text": "🕒 選時間", "callback_data": f"times:{day}"},
              {"text": "🚀 現在發", "callback_data": f"post:{day}"}],
             [{"text": "🔄 換一版", "callback_data": f"regen:{day}"},
