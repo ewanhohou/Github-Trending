@@ -129,7 +129,8 @@
         "2026-12-04",
         "2026-12-16",
         "2026-12-18",
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.",
@@ -154,20 +155,20 @@
         "homepage": "",
         "license": "MIT",
         "created_at": "2025-10-09T19:45:18Z",
-        "open_issues": 242,
+        "open_issues": 256,
         "owner_avatar": "https://avatars.githubusercontent.com/u/45416?v=4",
-        "description_zh": "一套行之有效的 Agentic skills 框架與軟體開發方法論。",
-        "intro_zh": "Superpowers 是一套為您的 coding agents 量身打造的完整軟體開發方法論，建立在一組可組合的 skills 以及確保您的 agent 會使用這些 skills 的初始指令之上。",
+        "description_zh": "一套行之有效的 Agentic skills framework 與軟體開發方法論。",
+        "intro_zh": "Superpowers 是一套為你的 coding agents 量身打造的完整軟體開發方法論，建立在一組可組合的 skills 以及確保你的 agent 會使用這些 skills 的初始 instructions 之上。",
         "features_zh": [],
         "translated": true,
         "translation_version": 2,
         "description_src": "An agentic skills framework & software development methodology that works."
       },
-      "summary_date": "2026-12-16",
+      "summary_date": "2026-12-31",
       "last": {
         "description": "An agentic skills framework & software development methodology that works.",
         "language": "Shell",
-        "stars": 340436,
+        "stars": 346120,
         "url": "https://github.com/obra/superpowers"
       }
     },
@@ -357,7 +358,8 @@
         "2026-10-30",
         "2026-10-31",
         "2026-11-01",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with critique and audit .",
@@ -400,7 +402,7 @@
       "last": {
         "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
         "language": "Rust",
-        "stars": 133000,
+        "stars": 133996,
         "url": "https://github.com/pbakaus/impeccable"
       }
     },
@@ -529,7 +531,8 @@
         "2026-10-29",
         "2026-10-30",
         "2026-10-31",
-        "2026-11-02"
+        "2026-11-02",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "A curated collection of system prompts, persona locks, workspace policies, and agent operating specifications for frontier, open-weight, and free stealth models.",
@@ -552,26 +555,26 @@
         "homepage": "",
         "license": "",
         "created_at": "2026-06-18T18:21:25Z",
-        "open_issues": 14,
+        "open_issues": 86,
         "owner_avatar": "https://avatars.githubusercontent.com/u/222877182?v=4",
-        "translated": true,
         "description_zh": "我所有的 Jailbreak 清單",
         "intro_zh": "針對 Frontier、Open-weight 及免費 Stealth 模型所整理的 System Prompts、Persona Locks、Workspace Policies 與 Agent Operating Specifications 集合。",
         "features_zh": [
           "可透過 OpenCode Zen 使用的免費 Stealth 模型",
-          "包含 GLM、DeepSeek、Kimi、Qwen、Gemma 與 GPT-OSS 的 Open-weight 系列模型",
-          "包含 Claude、Gemini、Grok 與 Mistral 的 Closed Frontier 模型",
+          "包括 GLM、DeepSeek、Kimi、Qwen、Gemma 與 GPT-OSS 的 Open-weight 系列模型",
+          "包括 Claude、Gemini、Grok 與 Mistral 的 Closed Frontier 模型",
           "Coding-agent 與 Workspace 指令格式",
-          "Ollama Modelfiles 與 Harness 特定配置"
+          "Ollama Modelfiles 與 Harness-specific 配置"
         ],
+        "translated": true,
         "translation_version": 2,
         "description_src": "LIST OF ALL MY JAILBREAKS"
       },
-      "summary_date": "2026-10-28",
+      "summary_date": "2026-12-31",
       "last": {
         "description": "LIST OF ALL MY JAILBREAKS",
         "language": "",
-        "stars": 13191,
+        "stars": 32940,
         "url": "https://github.com/togg53192-cmd/jailbreaks"
       }
     },
@@ -1474,7 +1477,8 @@
         "2026-12-18",
         "2026-12-19",
         "2026-12-20",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "My agent skills that I use every day to do real engineering - not vibe coding.",
@@ -1503,7 +1507,7 @@
       "last": {
         "description": "Skills for Real Engineers. Straight from my .agents directory.",
         "language": "Shell",
-        "stars": 360785,
+        "stars": 362375,
         "url": "https://github.com/mattpocock/skills"
       }
     },
@@ -6841,11 +6845,19 @@
         "2026-12-03",
         "2026-12-04",
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "Official Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own .cursor-plugin/plugin.json manifest.",
-        "features": [],
+        "features": [
+          "It only adds files inside one new third_party/<name>/ folder, adds that plugin's entry to .cursor-plugin/marketplace.json , and adds its row…",
+          "The new folder holds only .cursor-plugin/plugin.json , mcp.json , README.md , CHANGELOG.md , LICENSE , and images in assets/ .",
+          "The plugin has no skills, rules, hooks, commands, or agents, and every MCP server is a fixed https:// URL rather than a local command.",
+          "The README row's description matches the marketplace entry.",
+          "The Validate plugins workflow passed.",
+          "The review bot posted a success commit status with the context plugin-review/tests , and that is the newest status with that context."
+        ],
         "categories": [
           "開發者工具"
         ],
@@ -6857,20 +6869,27 @@
         "homepage": "",
         "license": "",
         "created_at": "2026-01-23T01:57:42Z",
-        "open_issues": 733,
+        "open_issues": 821,
         "owner_avatar": "https://avatars.githubusercontent.com/u/126759922?v=4",
-        "description_zh": "Cursor 插件規範與官方插件",
-        "intro_zh": "針對熱門開發者工具、框架與 SaaS 產品的官方 Cursor 插件。每個插件都是位於 repository 根目錄下的獨立目錄，並擁有各自的 .cursor-plugin/plugin.json manifest。",
-        "features_zh": [],
+        "description_zh": "Cursor plugin 規範與官方 plugins",
+        "intro_zh": "針對熱門開發工具、frameworks 與 SaaS 產品的官方 Cursor plugins。每個 plugin 都是位於 repository 根目錄下的獨立目錄，並擁有各自的 .cursor-plugin/plugin.json manifest。",
+        "features_zh": [
+          "它只會在一個新的 third_party/<name>/ 資料夾內新增檔案，將該 plugin 的項目新增至 .cursor-plugin/marketplace.json，並新增其對應的列…",
+          "新資料夾僅包含 .cursor-plugin/plugin.json、mcp.json、README.md、CHANGELOG.md、LICENSE 以及 assets/ 中的 images。",
+          "該 plugin 沒有 skills、rules、hooks、commands 或 agents，且每個 MCP server 都是固定的 https:// URL，而非 local command。",
+          "README 中的描述列與 marketplace 的項目一致。",
+          "Validate plugins workflow 已通過。",
+          "review bot 已發布成功 commit status，其 context 為 plugin-review/tests，且該為該 context 下最新的 status。"
+        ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Cursor plugin specification and official plugins"
       },
-      "summary_date": "2026-12-02",
+      "summary_date": "2026-12-31",
       "last": {
         "description": "Cursor plugin specification and official plugins",
         "language": "TypeScript",
-        "stars": 21893,
+        "stars": 32657,
         "url": "https://github.com/cursor/plugins"
       }
     },
@@ -7491,7 +7510,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-03",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "Knowledge infrastructure to make your agents smarter.",
@@ -7522,24 +7542,24 @@
         "homepage": "https://firecrawl.dev",
         "license": "AGPL-3.0",
         "created_at": "2024-04-15T21:02:29Z",
-        "open_issues": 879,
+        "open_issues": 1263,
         "owner_avatar": "https://avatars.githubusercontent.com/u/135057108?v=4",
-        "description_zh": "Firecrawl 是讓您的 agents 更聰明的知識基礎設施。它將您的 agents 連接到 Web，以及我們的全方位資源庫 Alexandria。",
+        "description_zh": "Firecrawl 是讓您的 agents 更聰明的知識基礎設施。它將您的 agents 連接到網路，以及我們的全方位圖書館 Alexandria。",
         "intro_zh": "讓您的 agents 更聰明的知識基礎設施。",
         "features_zh": [
           "Firecrawl Local。在您自己的機器上執行單一 binary。乾淨的 Markdown、供您的 agent 使用的 MCP server，以及運行在 localhost 的 Firecrawl API。",
-          "Firecrawl Cloud。具備 Local 版的所有功能，但可大規模擴展且無需自行運行。Cloud 版增加了 search 與 Alexandria 功能。",
+          "Firecrawl Cloud。具備 Local 版的所有功能，但可大規模擴展且無需自行運行。Cloud 版額外增加了 search 與 Alexandria 功能。",
           "Self-hosting。從 apps/api 開始，在您自己的基礎設施上部署完整的 Firecrawl server。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else."
       },
-      "summary_date": "2026-12-04",
+      "summary_date": "2026-12-31",
       "last": {
         "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
         "language": "TypeScript",
-        "stars": 216247,
+        "stars": 226385,
         "url": "https://github.com/firecrawl/firecrawl"
       }
     },
@@ -8965,7 +8985,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "\"Another AI hacker? Let us guess — it runs nmap and writes a report.\"",
@@ -9005,7 +9026,7 @@
       "last": {
         "description": "Autonomous Hacking Agent for Red Team",
         "language": "Python",
-        "stars": 30387,
+        "stars": 32083,
         "url": "https://github.com/BitterSecurity/Decepticon"
       }
     },
@@ -10136,7 +10157,8 @@
         "2026-12-14",
         "2026-12-15",
         "2026-12-16",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "Hermes remembers your preferences, searches past conversations, and turns complex tasks into reusable skills. Run it on your laptop or a server and pick up the conversation from your phone.",
@@ -10181,7 +10203,7 @@
       "last": {
         "description": "The agent that grows with you",
         "language": "Python",
-        "stars": 277503,
+        "stars": 278217,
         "url": "https://github.com/NousResearch/hermes-agent"
       }
     },
@@ -14611,7 +14633,8 @@
         "2026-12-27",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "Languages: English | 繁體中文 | 简体中文 | 日本語 | 한국어",
@@ -14665,7 +14688,7 @@
       "last": {
         "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
         "language": "Python",
-        "stars": 13003,
+        "stars": 14760,
         "url": "https://github.com/0x0funky/agent-sprite-forge"
       }
     },
@@ -14942,7 +14965,8 @@
       "dates": [
         "2026-12-27",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "Turn complex PDFs, images, and office documents into AI-ready Markdown and structured data . Try the web demo or run MinerU locally .",
@@ -14990,7 +15014,7 @@
       "last": {
         "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
         "language": "Python",
-        "stars": 88314,
+        "stars": 89711,
         "url": "https://github.com/opendatalab/MinerU"
       }
     },
@@ -15145,7 +15169,8 @@
       "first_seen": "2026-12-28",
       "dates": [
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "Moltskin is a local-first, MIT open-source anti-detect fingerprint browser built on patched Chromium 159 . Each window runs in an isolated profile directory with its own coherent hardware/OS fingerprint, cookies, and proxy — designed both for visual multi-account operations and as a profile-isolated browser for Antigra…",
@@ -15199,7 +15224,7 @@
       "last": {
         "description": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
         "language": "Python",
-        "stars": 1683,
+        "stars": 2805,
         "url": "https://github.com/yushui2022/Moltskin-Browser"
       }
     },
@@ -15356,7 +15381,8 @@
       "first_seen": "2026-12-29",
       "dates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "Open source WeChat client alternative for desktop, AI agents, and automation.",
@@ -15382,24 +15408,24 @@
         "created_at": "2026-02-01T10:54:54Z",
         "open_issues": 67,
         "owner_avatar": "https://avatars.githubusercontent.com/u/11659178?v=4",
-        "description_zh": "用於桌面端、CLI、API 與 AI agents 的開源 WeChat 客戶端替代方案 (OpenClaw) · 開源微信客戶端",
-        "intro_zh": "用於桌面端、AI agents 與自動化的開源 WeChat 客戶端替代方案。",
+        "description_zh": "已暫停。更新資訊：thisnick.me/updates",
+        "intro_zh": "開源的桌面端 WeChat 替代方案，支援 AI agents 與自動化。",
         "features_zh": [
-          "無需官方 App 或 RPA。使用 Rust 直接與 WeChat 通訊 — 無需 GUI 點擊、輔助功能爬蟲 (accessibility scraping)、VNC 容器，或 Windows DLL/記憶體鉤子 (memory hooking)...",
-          "提供對您 WeChat 帳號的完整 API 與 CLI 存取。端到端涵蓋日常 WeChat 功能：私訊 (DMs)、群組、原始照片與影片、語音...",
-          "實現自動化的功能對等。桌面 App、wx CLI、HTTP/WebSocket API 以及 OpenClaw plugin 皆共用同一個後端 — 提供更精細的控制...",
-          "相容於官方 Linux 設定檔 (profiles)。在官方 App 關閉時，直接讀取與寫入原位的支援 WeChat for Linux 設定檔...",
-          "可嵌入 Rust、WebAssembly 與 Node.js。需要完整的底層控制嗎？"
+          "無官方 App 或 RPA。使用 Rust 直接與 WeChat 通訊 —— 無需 GUI 點擊、無障礙功能爬蟲、無 VNC containers，也無需 Windows DLL/memory hooking。",
+          "提供對您 WeChat 帳號的完整 API 與 CLI 存取。端到端涵蓋日常 WeChat 功能：私訊、群組、原始照片與影片、語音...",
+          "自動化功能的特性對等。Desktop app、wx CLI、HTTP/WebSocket API 以及 OpenClaw plugin 皆共用同一個 backend —— 提供更精細的控制...",
+          "相容於官方 Linux profiles。可在原地讀取與寫入受支援的 WeChat for Linux profiles（在官方 App 關閉時），...",
+          "可嵌入 Rust、WebAssembly 與 Node.js。需要完整的低階控制嗎？"
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端"
+        "description_src": "Paused. Updates: thisnick.me/updates"
       },
       "summary_date": "2026-12-29",
       "last": {
-        "description": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
-        "language": "Rust",
-        "stars": 5120,
+        "description": "Paused. Updates: thisnick.me/updates",
+        "language": "HTML",
+        "stars": 5776,
         "url": "https://github.com/thisnick/agent-wechat"
       }
     },
@@ -15465,7 +15491,8 @@
     "infiniflow/ragflow": {
       "first_seen": "2026-12-30",
       "dates": [
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "summary": {
         "intro": "RAGFlow is a leading open-source Retrieval-Augmented Generation ( RAG ) engine that fuses cutting-edge RAG with Agent capabilities to create a superior context layer for LLMs. It offers a streamlined RAG workflow adaptable to enterprises of any scale.",
@@ -15519,8 +15546,174 @@
       "last": {
         "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
         "language": "Go",
-        "stars": 96665,
+        "stars": 97206,
         "url": "https://github.com/infiniflow/ragflow"
+      }
+    },
+    "OpenBMB/VoxCPM": {
+      "first_seen": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ],
+      "summary": {
+        "intro": "VoxCPM is a tokenizer-free Text-to-Speech system that directly generates continuous speech representations via an end-to-end diffusion autoregressive architecture , bypassing discrete tokenization to achieve highly natural and expressive synthesis.",
+        "features": [
+          "🌍 30-Language Multilingual — Input text in any of the 30 supported languages and synthesize directly, no language tag needed",
+          "🎨 Voice Design — Create a brand-new voice from a natural-language description alone (gender, age, tone, emotion, pace …), no reference audio…",
+          "🎛️ Controllable Cloning — Clone any voice from a short reference clip, with optional style guidance to steer emotion, pace, and expression w…",
+          "🎙️ Ultimate Cloning — Reproduce every vocal nuance: provide both reference audio and its transcript, and the model continues seamlessly from…",
+          "🔊 48kHz High-Quality Audio — Accepts 16kHz reference audio and directly outputs 48kHz studio-quality audio via AudioVAE V2's asymmetric enco…",
+          "🧠 Context-Aware Synthesis — Automatically infers appropriate prosody and expressiveness from text content"
+        ],
+        "categories": [
+          "機器學習 / 深度學習",
+          "多媒體"
+        ],
+        "kind": "",
+        "topics": [
+          "audio",
+          "deeplearning",
+          "minicpm",
+          "multilingual",
+          "python",
+          "pytorch",
+          "speech",
+          "speech-synthesis"
+        ],
+        "image": "https://raw.githubusercontent.com/OpenBMB/VoxCPM/HEAD/assets/voxcpm_logo.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/OpenBMB/VoxCPM",
+        "homepage": "https://voxcpm.com",
+        "license": "Apache-2.0",
+        "created_at": "2025-09-16T03:41:49Z",
+        "open_issues": 211,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/89920203?v=4",
+        "description_zh": "VoxCPM2：用於多語言語音生成、創意聲音設計與真實克隆的 Tokenizer-Free TTS",
+        "intro_zh": "VoxCPM 是一個無需 tokenizer 的 Text-to-Speech 系統，透過端到端（end-to-end）的 diffusion autoregressive 架構直接生成連續語音表示，跳過離散的 tokenization 過程，以實現高度自然且具表現力的合成。",
+        "features_zh": [
+          "🌍 30 種語言多語言支援 — 輸入 30 種支援語言中的任何一種文字即可直接合成，無需語言標籤（language tag）",
+          "🎨 聲音設計 — 僅透過自然語言描述（性別、年齡、音調、情緒、節奏…）即可創建全新的聲音，無需參考音訊…",
+          "🎛️ 可控克隆 — 從一段短暫的參考片段克隆任何聲音，並可選擇風格引導來控制情緒、節奏與表達方式…",
+          "🎙️ 極致克隆 — 重現每一處聲音細節：同時提供參考音訊及其逐字稿，模型即可從中無縫銜接…",
+          "🔊 48kHz 高品質音訊 — 接受 16kHz 參考音訊，並透過 AudioVAE V2 的非對稱編碼器直接輸出 48kHz 工作室品質音訊",
+          "🧠 上下文感知合成 — 自動從文本內容中推斷適當的韻律（prosody）與表現力"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning"
+      },
+      "summary_date": "2026-12-31",
+      "last": {
+        "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+        "language": "Python",
+        "stars": 46696,
+        "url": "https://github.com/OpenBMB/VoxCPM"
+      }
+    },
+    "coreyhaines31/marketingskills": {
+      "first_seen": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ],
+      "summary": {
+        "intro": "A collection of AI agent skills focused on marketing tasks. Built for technical marketers and founders who want AI coding agents to help with conversion optimization, copywriting, SEO, analytics, and growth engineering.",
+        "features": [],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "資料庫 / 資料工程"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "agent-skills",
+          "ai-agents",
+          "ai-seo",
+          "claude",
+          "claude-code",
+          "claude-code-plugin",
+          "claude-skills",
+          "codex"
+        ],
+        "image": "",
+        "image_is_og": true,
+        "og_image": "https://opengraph.githubassets.com/1/coreyhaines31/marketingskills",
+        "homepage": "https://marketing-skills.com",
+        "license": "MIT",
+        "created_at": "2026-01-15T19:45:23Z",
+        "open_issues": 129,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/34802794?v=4",
+        "description_zh": "適用於 Claude Code 與 AI agents 的行銷技能。包含 CRO、copywriting、SEO、analytics 與 growth engineering。",
+        "intro_zh": "專注於行銷任務的 AI agent 技能集合。專為希望透過 AI coding agents 協助進行 conversion optimization、copywriting、SEO、analytics 與 growth engineering 的技術行銷人員與創辦人所打造。",
+        "features_zh": [],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering."
+      },
+      "summary_date": "2026-12-31",
+      "last": {
+        "description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+        "language": "JavaScript",
+        "stars": 69917,
+        "url": "https://github.com/coreyhaines31/marketingskills"
+      }
+    },
+    "physicsdolphin/nv-uefi-unlocker": {
+      "first_seen": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ],
+      "summary": {
+        "intro": "你的 GeForce 正以半速跑 AI——这个工具在驱动加载前把它修复。",
+        "features": [
+          "所有解锁状态均易失，每次引导由 loader 重放，完全断电即复原。 tpc_unlock / gpc_unlock 与 ReBAR 等拓扑改动不兼容 S3（S3 恢复不经过 loader），请用 S4 或冷启。",
+          "算力速率：20/30/40 系解除的是出厂半速的 FP32 累加张量路径；FP16（FP16acc）/INT8/INT16/INT32/FP32/FP64 本为全速，不在解锁范围。CMP 矿卡另有 ÷32 全路钳制（理论上限 32×）。",
+          "开核只回收健康 [OFF] TPC，保留工厂 [DEF] /DISABLE_CP；强开 [DEF] 会导致驱动崩溃或非法地址错误（见 Turing TPC 解锁矩阵 ）。",
+          "16 系标准流程 = 四门 64 KB 金标 + 易失 fuse-shadow Row-0/1 re-sense + clean post-Gen3 FLR（四门保持 OPEN；Windows 接受由下游 cmp30hx-unlocker 实测打通）；同时清三条 Gen3 禁用影…",
+          "Quadro 默认开启（20/30/40 系；16 系跳过），只影响 GL_LINE_SMOOTH 、 GL_LIGHT_MODEL_TWO_SIDE 、CAD 线框等特定硬件路径（约 26–39×），不是通用算力提升； quadro = false 或 \\tx-no-quadr…",
+          "不支持族：Pascal 及更早 / GA100 / Hopper / RTX 50。Blackwell（RTX 50）引导链无 SEC2 段，载具不存在。"
+        ],
+        "categories": [
+          "系統 / 底層"
+        ],
+        "kind": "",
+        "topics": [
+          "ad10x",
+          "ada",
+          "ampere",
+          "ga10x",
+          "gpc",
+          "gpu-unlock",
+          "linux",
+          "nv-uefi-unlocker"
+        ],
+        "image": "https://raw.githubusercontent.com/physicsdolphin/nv-uefi-unlocker/HEAD/docs/evidence/bilibili-2026-11-02/318661261937-1.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/physicsdolphin/nv-uefi-unlocker",
+        "homepage": "https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html",
+        "license": "GPL-2.0",
+        "created_at": "2026-10-26T06:22:24Z",
+        "open_issues": 100,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/93106514?v=4",
+        "description_zh": "用於 Windows、Linux、Hackintosh 及所有 EFI 可開機系統的 UEFI pre-driver NVIDIA GPU unlocker (SS+rebar+GPC/TPC etc.) (Rust)：SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload。已在大多數 RTX 20 30 40 & GTX 16 Series 上驗證。",
+        "intro_zh": "你的 GeForce 正以半速執行 AI——這個工具會在驅動程式載入前將其修復。",
+        "features_zh": [
+          "所有解鎖狀態皆為易失性，每次開機由 loader 重放，完全斷電即恢復原狀。tpc_unlock / gpc_unlock 與 ReBAR 等拓撲變更與 S3 不相容（S3 恢復不經過 loader），請使用 S4 或冷啟動。",
+          "算力速率：20/30/40 系列解鎖的是出廠半速的 FP32 累加張量路徑；FP16 (FP16acc) / INT8 / INT16 / INT32 / FP32 / FP64 本身即為全速，不在解鎖範圍內。CMP 礦卡另有 ÷32 全路徑鉗制（理論上限 32×）。",
+          "解鎖僅回收健康的 [OFF] TPC，保留原廠 [DEF] / DISABLE_CP；強行開啟 [DEF] 會導致驅動程式崩潰或非法位址錯誤（參見 Turing TPC 解鎖矩陣）。",
+          "16 系列標準流程 = 四門 64 KB 金標 + 易失 fuse-shadow Row-0/1 re-sense + clean post-Gen3 FLR（四門保持 OPEN；Windows 接受由下游 cmp30hx-unlocker 實測打通）；同時清除三條 Gen3 禁用影…",
+          "Quadro 預設開啟（20/30/40 系列；16 系列跳過），僅影響 GL_LINE_SMOOTH、GL_LIGHT_MODEL_TWO_SIDE、CAD 線框等特定硬體路徑（約 26–39×），並非通用的算力提升；quadro = false 或 \\tx-no-quadr…",
+          "不支援系列：Pascal 及更早 / GA100 / Hopper / RTX 50。Blackwell (RTX 50) 開機鏈無 SEC2 段，載體不存在。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series."
+      },
+      "summary_date": "2026-12-31",
+      "last": {
+        "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+        "language": "Rust",
+        "stars": 5854,
+        "url": "https://github.com/physicsdolphin/nv-uefi-unlocker"
       }
     }
   }

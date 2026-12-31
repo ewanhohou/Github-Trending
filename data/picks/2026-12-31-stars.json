@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-31-stars",
+  "day": "2026-12-31",
+  "kind": "stars",
+  "quote": "2026-12-23",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/NVIDIA/NOCA\">NVIDIA/NOCA</a> 破 1萬 星（12/23 介紹）"
+  ],
+  "image": "picks/2026-12-31-stars.jpg",
+  "repo": {
+    "full_name": "NVIDIA/NOCA",
+    "url": "https://github.com/NVIDIA/NOCA",
+    "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+    "description_zh": "NVIDIA Open Computer Agent (NOCA)：一個用於隔離目標機器上的桌面、瀏覽器與終端機工作流程的電腦使用代理（computer-use agent）與 CLI。",
+    "language": "Python",
+    "stars": 14968,
+    "stars_period": 2518,
+    "forks": 775,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent",
+      "開發者工具",
+      "自動化 / 爬蟲"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/1728152?v=4",
+    "homepage": "https://docs.nvidia.com/noca/docs/overview",
+    "image": "https://raw.githubusercontent.com/NVIDIA/NOCA/HEAD/docs/readme/noca-light.svg",
+    "rank": 1
+  },
+  "tags": [
+    "#NVIDIA",
+    "#AIAgent",
+    "#ComputerUse",
+    "#AI安全",
+    "#Python"
+  ],
+  "milestone": 10000,
+  "video": "picks/2026-12-31-stars.mp4"
+}

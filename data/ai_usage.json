@@ -47,5 +47,12 @@
       "failures": 0,
       "neurons": 335
     }
+  },
+  "2026-12-31": {
+    "workers": {
+      "calls": 19,
+      "failures": 0,
+      "neurons": 238
+    }
   }
 }

@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-31",
+  "full_name": "OpenBMB/VoxCPM",
+  "reason": "OpenBMB 出品，無需 Tokenizer 的新一代高表現力語音合成技術。",
+  "repo": {
+    "full_name": "OpenBMB/VoxCPM",
+    "url": "https://github.com/OpenBMB/VoxCPM",
+    "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+    "description_zh": "VoxCPM2：用於多語言語音生成、創意聲音設計與真實克隆的 Tokenizer-Free TTS",
+    "language": "Python",
+    "stars": 46696,
+    "stars_period": 495,
+    "forks": 5283,
+    "license": "Apache-2.0",
+    "categories": [
+      "機器學習 / 深度學習",
+      "多媒體"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/89920203?v=4",
+    "homepage": "https://voxcpm.com",
+    "image": "https://raw.githubusercontent.com/OpenBMB/VoxCPM/HEAD/assets/voxcpm_logo.png",
+    "rank": 4
+  },
+  "card": {
+    "hook": "OpenBMB 出品！不用 Tokenizer 的 TTS",
+    "tagline": "直接生成連續語音表示，超自然的端到端語音合成系統",
+    "points": [
+      {
+        "icon": "🌍",
+        "title": "30 種語言支援",
+        "text": "輸入文字直接合成，不需要語言標籤"
+      },
+      {
+        "icon": "🎨",
+        "title": "自然語言聲音設計",
+        "text": "用描述性文字就能創造全新聲音"
+      },
+      {
+        "icon": "🔊",
+        "title": "48kHz 高品質音訊",
+        "text": "輸出工作室等級音質，細節超豐富"
+      }
+    ],
+    "audience": "機器學習與多媒體開發者",
+    "image_prompt": "A continuous flowing river of golden liquid sound waves. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#VoxCPM",
+    "#TTS語音合成",
+    "#Diffusion模型",
+    "#聲音克隆",
+    "#OpenBMB"
+  ],
+  "brief": "專案：OpenBMB/VoxCPM\n描述：VoxCPM2：用於多語言語音生成、創意聲音設計與真實克隆的 Tokenizer-Free TTS\n介紹：VoxCPM 是一個無需 tokenizer 的 Text-to-Speech 系統，透過端到端（end-to-end）的 diffusion autoregressive 架構直接生成連續語音表示，跳過離散的 tokenization 過程，以實現高度自然且具表現力的合成。\n功能：🌍 30 種語言多語言支援 — 輸入 30 種支援語言中的任何一種文字即可直接合成，無需語言標籤（language tag）；🎨 聲音設計 — 僅透過自然語言描述（性別、年齡、音調、情緒、節奏…）即可創建全新的聲音，無需參考音訊…；🎛️ 可控克隆 — 從一段短暫的參考片段克隆任何聲音，並可選擇風格引導來控制情緒、節奏與表達方式…；🎙️ 極致克隆 — 重現每一處聲音細節：同時提供參考音訊及其逐字稿，模型即可從中無縫銜接…；🔊 48kHz 高品質音訊 — 接受 16kHz 參考音訊，並透過 AudioVAE V2 的非對稱編碼器直接輸出 48kHz 工作室品質音訊；🧠 上下文感知合成 — 自動從文本內容中推斷適當的韻律（prosody）與表現力\n分類：機器學習 / 深度學習、多媒體　語言：Python\n星數：46696，今天新增 495\n出品：OpenBMB（大公司或知名團隊，開頭可以點出來）\n今天第一次上 GitHub Trending\n推薦理由：OpenBMB 出品，無需 Tokenizer 的新一代高表現力語音合成技術。",
+  "image": "picks/2026-12-31.jpg"
+}
