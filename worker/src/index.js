@@ -41,6 +41,9 @@ const NOT_FOUND_YET = [4279004, 4279009];
 const RETRY_WAITS_MS = [3000, 6000, 12000];
 // 輪播的圖全部加起來，最多多問幾次處理好了沒（一次執行最多 50 個請求）
 const ITEM_EXTRA_POLLS = 8;
+// 輪播裡的動畫（motion）只有幾秒，轉檔快，問得比長影片勤。全部的動畫加起來最多問這麼多次
+const CLIP_POLLS = 8;
+const CLIP_POLL_INTERVAL_MS = 10000;
 // 當場再試還是不行，就重新排進排程從頭建圖，最多幾次
 const MAX_REQUEUES = 2;
 
@@ -1002,10 +1005,9 @@ async function publish(env, day, text, topic) {
       post = { media_type: "VIDEO", video_url: `${env.PAGES_URL}${pick.video}`, text };
       wait = VIDEO_WAIT;
     } else if (images.length > 1) {
-      const children = [];
-      for (const url of images) children.push(await carouselItem(auth, { media_type: "IMAGE", image_url: url }));
-      await waitForItems(auth, children);
+      const children = await albumItems(env, auth, pick);
       post = { media_type: "CAROUSEL", children: children.join(","), text };
+      if (pick.motion) wait = { attempts: 6, interval: 5000 };
     } else {
       post = { media_type: images.length ? "IMAGE" : "TEXT", text };
       if (images.length) post.image_url = images[0];
@@ -1384,6 +1386,36 @@ async function untilFound(run) {
 
 async function carouselItem(auth, params) {
   return (await call("POST", "/v1.0/me/threads", { ...params, is_carousel_item: "true", access_token: auth.token })).id;
+}
+
+// 多張圖的輪播。pick.motion 是 { 圖的路徑: 動畫的路徑 }，有的話那張改放動畫，只用在 Threads，IG 還是放圖。
+// 動畫處理失敗或太久就放回原本的圖，不要讓整篇發不出去
+async function albumItems(env, auth, pick) {
+  const still = (path) => carouselItem(auth, { media_type: "IMAGE", image_url: `${env.PAGES_URL}${path}` });
+  const items = [];
+  for (const path of pick.images) {
+    const clip = pick.motion?.[path];
+    const id = clip
+      ? await carouselItem(auth, { media_type: "VIDEO", video_url: `${env.PAGES_URL}${clip}` }).catch(() => null)
+      : await still(path);
+    items.push({ path, id, clip: Boolean(clip) });
+  }
+  let polls = CLIP_POLLS;
+  let delay = CLIP_POLL_INTERVAL_MS;
+  for (const item of items.filter((i) => i.clip)) {
+    try {
+      if (!item.id) throw new Error("建立失敗");
+      polls -= await waitForThreads(auth, item.id, { attempts: polls, interval: CLIP_POLL_INTERVAL_MS, delay });
+    } catch (e) {
+      console.warn(`motion ${item.path} replaced with the still image: ${e.message}`);
+      polls = 1; // 其他動畫已經一起等很久了，再看一次就好
+      item.clip = false;
+      item.id = await still(item.path);
+    }
+    delay = 0;
+  }
+  await waitForItems(auth, items.filter((i) => !i.clip).map((i) => i.id));
+  return items.map((i) => i.id);
 }
 
 // 輪播的每張圖都處理好才能組起來，不然會說圖不存在。一張一張等，等第一張的時候後面的也在處理

@@ -12,7 +12,7 @@ const DAY = "2026-12-15";
 const images = (n) => Array.from({ length: n }, (_, i) => `picks/x-${i}.jpg`);
 
 // slowMs：每張圖建好後多久才處理好；ghost：建輪播時回幾次 4279004；lost：發佈時回幾次 4279009；replyLost：發留言時的
-async function setup({ pick, slowMs = 0, ghost = 0, lost = 0, replyLost = 0, createError, gone, video = false }) {
+async function setup({ pick, slowMs = 0, clipMs = 0, clipFail = false, ghost = 0, lost = 0, replyLost = 0, createError, gone, video = false }) {
   const store = new Map([
     ["webhook_secret", "s"],
     ["auth", JSON.stringify({ token: "tt", refreshedAt: clock, expiresAt: clock + 1e10 })],
@@ -28,8 +28,8 @@ async function setup({ pick, slowMs = 0, ghost = 0, lost = 0, replyLost = 0, cre
     KV, TELEGRAM_BOT_TOKEN: "b", TELEGRAM_CHAT_ID: "42", INSTAGRAM_TOKEN: "ig",
     PICKS_URL: "https://raw.example/picks/", PAGES_URL: "https://pages.example/", OWNER_TZ: "Australia/Sydney", OWNER_HOURS: "8-24",
   };
-  const s = { store, env, early: 0, carousels: 0, posts: [], replies: [], notices: [], perRun: [], ghost, lost, replyLost, gone };
   const made = new Map();
+  const s = { store, env, made, ig: [], early: 0, carousels: 0, posts: [], replies: [], notices: [], perRun: [], ghost, lost, replyLost, gone };
   let seq = 0;
   let count = 0;
   globalThis.fetch = async (input, init = {}) => {
@@ -55,7 +55,7 @@ async function setup({ pick, slowMs = 0, ghost = 0, lost = 0, replyLost = 0, cre
           if (body.children.split(",").some((c) => made.get(c).ready > clock)) { s.early++; return fail(100, 4279004); }
         }
         const key = `t${seq++}`;
-        made.set(key, { body, ready: clock + (body.is_carousel_item ? slowMs : 0) });
+        made.set(key, { body, ready: clock + (body.media_type === "VIDEO" ? clipMs || slowMs : body.is_carousel_item ? slowMs : 0) });
         return json({ id: key });
       }
       if (url.pathname === "/v1.0/me/threads_publish") {
@@ -65,6 +65,7 @@ async function setup({ pick, slowMs = 0, ghost = 0, lost = 0, replyLost = 0, cre
         (reply ? s.replies : s.posts).push(made.get(body.creation_id).body);
         return json({ id: `p${seq++}` });
       }
+      if (fields === "status,error_message" && clipFail && made.get(id).body.media_type === "VIDEO") return json({ status: "ERROR", error_message: "UNKNOWN" });
       if (fields === "status,error_message") return json({ status: made.get(id).ready <= clock ? "FINISHED" : "IN_PROGRESS" });
       if (fields === "id" && s.gone) return fail(...s.gone);
       if (fields === "permalink") return json({ permalink: "https://threads.com/p/x" });
@@ -73,7 +74,7 @@ async function setup({ pick, slowMs = 0, ghost = 0, lost = 0, replyLost = 0, cre
     }
     if (url.host === "graph.facebook.com") {
       if (id === "assigned_instagram_accounts") return json({ data: [{ id: "17841", username: "otto.scope" }] });
-      if (method === "POST") return json({ id: `i${seq++}` });
+      if (method === "POST") { s.ig.push(body); return json({ id: `i${seq++}` }); }
       if (fields === "status_code") return json({ status_code: "FINISHED" });
       return json({ permalink: "https://instagram.com/p/y" });
     }
@@ -176,3 +177,28 @@ assert.equal(s.posts.length, 1);
 assert.equal(s.posts[0].media_type, "CAROUSEL");
 assert.ok(s.perRun[0] <= 50);
 console.log("ok 影片加圖");
+
+// 9. 輪播裡放動畫：照原本的順序，IG 還是放圖；動畫轉檔慢、失敗都發得出去
+const moving = { ...album, images: images(5), motion: { "picks/x-0.jpg": "picks/x-0.mp4", "picks/x-4.jpg": "picks/x-4.mp4" } };
+const kinds = (s) => s.posts[0].children.split(",").map((id) => s.made.get(id).body.media_type).join(" ");
+s = await setup({ pick: moving, clipMs: 45000 });
+await s.tick();
+assert.equal(s.posts.length, 1);
+assert.equal(kinds(s), "VIDEO IMAGE IMAGE IMAGE VIDEO");
+assert.equal(s.made.get(s.posts[0].children.split(",")[0]).body.video_url, "https://pages.example/picks/x-0.mp4");
+assert.equal(s.ig.filter((b) => b.image_url).length, 5);
+assert.ok(s.ig.every((b) => !b.video_url));
+assert.equal(s.early, 0);
+assert.ok(s.perRun[0] <= 50);
+const normal = s.perRun[0];
+s = await setup({ pick: moving, clipFail: true });
+await s.tick();
+assert.equal(kinds(s), "IMAGE IMAGE IMAGE IMAGE IMAGE");
+assert.deepEqual(s.failures(), []);
+s = await setup({ pick: moving, clipMs: 1e7 });
+await s.tick();
+assert.equal(s.posts.length, 1);
+assert.equal(kinds(s), "IMAGE IMAGE IMAGE IMAGE IMAGE");
+assert.equal(s.replies.length, 2);
+assert.ok(s.perRun[0] <= 50, `用了 ${s.perRun[0]} 個請求`);
+console.log(`ok 輪播放動畫（${normal} 個請求，最慢 ${s.perRun[0]} 個）`);

@@ -15,6 +15,10 @@
   "picks/2027-01-01-special-3.jpg",
   "picks/2027-01-01-special-4.jpg"
  ],
+ "motion": {
+  "picks/2027-01-01-special-0.jpg": "picks/2027-01-01-special-0.mp4",
+  "picks/2027-01-01-special-4.jpg": "picks/2027-01-01-special-4.mp4"
+ },
  "replies": [
   "🔗 2026 誕生的專案 星數前 5 名\n1. github.com/morluto/rea\n2. github.com/mattpocock/skills\n3. github.com/affaan-m/ECC\n4. github.com/deepseek-ai/deepseek-harness\n5. github.com/multica-ai/andrej-karpathy-skills",
   "📈 介紹之後長最快的 4 個\n1. github.com/Leonxlnx/cinetic\n2. github.com/NVIDIA/auto-ontology\n3. github.com/elementalsouls/Claude-BugHunter\n4. github.com/pingdotgg/t3code\n📊 每天的熱門榜 https://ewanhohou.github.io/Github-Trending/"
