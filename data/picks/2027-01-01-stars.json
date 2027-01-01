@@ -1,0 +1,40 @@
+{
+  "date": "2027-01-01-stars",
+  "day": "2027-01-01",
+  "kind": "stars",
+  "quote": "2026-11-18",
+  "title": "🎉 星數里程碑",
+  "summary": [
+    "<a href=\"https://github.com/google-research/paper-orchestra\">google-research/paper-orchestra</a> 破 5,000 星（11/18 介紹）"
+  ],
+  "image": "picks/2027-01-01-stars.jpg",
+  "repo": {
+    "full_name": "google-research/paper-orchestra",
+    "url": "https://github.com/google-research/paper-orchestra",
+    "description": "PaperOrchestra is a multi-agent framework for automated AI research paper writing.",
+    "description_zh": "PaperOrchestra 是一個用於自動化 AI 研究論文寫作的多代理人（multi-agent）框架。",
+    "language": "Python",
+    "stars": 8540,
+    "stars_period": 1072,
+    "forks": 444,
+    "license": "Apache-2.0",
+    "categories": [
+      "AI Agent"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/43830688?v=4",
+    "homepage": "https://yiwen-song.github.io/paper_orchestra/",
+    "image": "https://raw.githubusercontent.com/google-research/paper-orchestra/HEAD/assets/overview.png",
+    "rank": 15
+  },
+  "tags": [
+    "#AI論文寫作",
+    "#MultiAgent",
+    "#LaTeX自動化",
+    "#Python框架",
+    "#學術研究工具",
+    "#AI研究員"
+  ],
+  "milestone": 5000
+}

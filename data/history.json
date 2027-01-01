@@ -1478,7 +1478,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
       "summary": {
         "intro": "My agent skills that I use every day to do real engineering - not vibe coding.",
@@ -1507,7 +1508,7 @@
       "last": {
         "description": "Skills for Real Engineers. Straight from my .agents directory.",
         "language": "Shell",
-        "stars": 362375,
+        "stars": 363595,
         "url": "https://github.com/mattpocock/skills"
       }
     },
@@ -7511,7 +7512,8 @@
         "2026-12-02",
         "2026-12-03",
         "2026-12-04",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
       "summary": {
         "intro": "Knowledge infrastructure to make your agents smarter.",
@@ -7559,7 +7561,7 @@
       "last": {
         "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
         "language": "TypeScript",
-        "stars": 226385,
+        "stars": 227365,
         "url": "https://github.com/firecrawl/firecrawl"
       }
     },
@@ -10778,7 +10780,8 @@
       "first_seen": "2026-12-14",
       "dates": [
         "2026-12-14",
-        "2026-12-15"
+        "2026-12-15",
+        "2027-01-01"
       ],
       "summary": {
         "intro": "Git worktrees, run limits and OpenAI cyber access checks : scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts.",
@@ -10812,27 +10815,27 @@
         "homepage": "https://keygraph.io/",
         "license": "AGPL-3.0",
         "created_at": "2025-09-27T01:51:47Z",
-        "open_issues": 28,
+        "open_issues": 31,
         "owner_avatar": "https://avatars.githubusercontent.com/u/182008209?v=4",
         "description_zh": "Shannon 是一款針對 Web 應用程式與 API 的 AI 滲透測試工具。它會分析您的原始碼、識別攻擊向量，並執行真實的漏洞利用（exploit），在漏洞進入正式環境前進行驗證。",
-        "intro_zh": "Git worktrees、執行限制與 OpenAI 網路存取檢查：直接掃描 worktree、針對慢速模型端點調整掃描設定，並在掃描開始前攔截缺失的 OpenAI 存取權限。",
+        "intro_zh": "Git worktrees、執行限制與 OpenAI 網路存取檢查：直接掃描 worktree、針對慢速模型端點調整掃描設定，並在掃描開始前捕捉缺失的 OpenAI 存取權限。",
         "features_zh": [
-          "無漏洞利用，不產出報告：僅針對透過可重現的概念驗證（PoC）確認過的漏洞產出報告，減少掃描器產生的推測性雜訊。",
+          "無漏洞利用，不產出報告：僅針對透過可重現的概念驗證（PoC）確認過的漏洞進行報告，減少掃描器產生的推測性雜訊。",
           "進階程式碼分析：在發送具公信力的攻擊路徑之前，先繪製架構、信任邊界、介面、資料流與關鍵資產。",
-          "自主執行：透過單一指令即可執行偵察、分析、漏洞利用與報告產出。",
+          "自主執行：透過單一指令即可執行偵察、分析、漏洞利用與報告。",
           "即時終端機體驗：簡化掃描設定，並顯示 Agent 的進度與結果，而不會暴露編排（orchestration）日誌。",
           "驗證測試：透過配置支援憑證、登入流程、TOTP、電子郵件驗證、重點區域以及交戰規則（rules of engagement）。",
-          "以 OWASP 為核心的涵蓋範圍：測試可利用的注入（injection）、XSS、SSRF、身分驗證失效（broken authentication）以及授權失效（broken authorization）。"
+          "以 OWASP 為核心的覆蓋範圍：測試可利用的注入（injection）、XSS、SSRF、身分驗證失效（broken authentication）以及授權失效（broken authorization）。"
         ],
         "translated": true,
         "translation_version": 2,
         "description_src": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production."
       },
-      "summary_date": "2026-12-14",
+      "summary_date": "2027-01-01",
       "last": {
         "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
         "language": "TypeScript",
-        "stars": 54059,
+        "stars": 55999,
         "url": "https://github.com/KeygraphHQ/shannon"
       }
     },
@@ -14634,7 +14637,8 @@
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
       "summary": {
         "intro": "Languages: English | 繁體中文 | 简体中文 | 日本語 | 한국어",
@@ -14688,7 +14692,7 @@
       "last": {
         "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
         "language": "Python",
-        "stars": 14760,
+        "stars": 15935,
         "url": "https://github.com/0x0funky/agent-sprite-forge"
       }
     },
@@ -14966,7 +14970,8 @@
         "2026-12-27",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
       "summary": {
         "intro": "Turn complex PDFs, images, and office documents into AI-ready Markdown and structured data . Try the web demo or run MinerU locally .",
@@ -15014,7 +15019,7 @@
       "last": {
         "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
         "language": "Python",
-        "stars": 89711,
+        "stars": 90576,
         "url": "https://github.com/opendatalab/MinerU"
       }
     },
@@ -15432,7 +15437,8 @@
     "shinyobjectz/raea": {
       "first_seen": "2026-12-30",
       "dates": [
-        "2026-12-30"
+        "2026-12-30",
+        "2027-01-01"
       ],
       "summary": {
         "intro": "Tell your AI what to make. Videos, motion graphics, 3D and games, written as React and TypeScript (the code your AI already writes) and rendered on your own GPU.",
@@ -15467,24 +15473,24 @@
         "created_at": "2026-10-18T18:08:48Z",
         "open_issues": 19,
         "owner_avatar": "https://avatars.githubusercontent.com/u/198368214?v=4",
-        "description_zh": "Render Anything Engine：告訴你的 AI 要製作什麼。影片、動態圖形、3D 與遊戲皆以 React 和 TypeScript 呈現，並在您自己的 GPU 上進行渲染。支援 Rust + Bevy，適用於 macOS、Linux 與 Windows。",
-        "intro_zh": "告訴你的 AI 要製作什麼。影片、動態圖形、3D 與遊戲，以 React 和 TypeScript（您的 AI 已經會寫的程式碼）撰寫，並在您自己的 GPU 上進行渲染。",
+        "description_zh": "Render Anything Engine：告訴你的 AI 要製作什麼。使用 TypeScript、Solid 與 Three.js 製作影片、動態圖形、3D 與遊戲，並在您自己的 GPU 上進行渲染。支援 macOS、Linux 與 Windows。",
+        "intro_zh": "告訴你的 AI 要製作什麼。使用 React 與 TypeScript（您的 AI 已經會寫的程式碼）編寫影片、動態圖形、3D 與遊戲，並在您自己的 GPU 上進行渲染。",
         "features_zh": [
-          "影片與動態圖形。佈局、文字、Tailwind、SVG 與動畫，在 GPU 上進行合成，並在機器具備硬體支援的情況下進行硬體編碼……",
-          "遊戲。輸入、物理、聲音與 3D，透過 raea play 即時遊玩，並可匯出為獨立的程式（ raea export-game ）。",
+          "影片與動態圖形。包含佈局、文字、Tailwind、SVG 與動畫，在 GPU 上進行合成，並在機器具備硬體支援的情況下進行硬體編碼……",
+          "遊戲。包含輸入、物理、聲音與 3D，透過 raea play 即時遊玩，並可匯出為獨立程式 ( raea export-game )。",
           "3D。由 Bevy 0.20 繪製的 TypeScript 場景：攝影機、燈光、材質、glTF 模型、Gaussian splats，以及編譯進引擎中的 Bevy plugins……",
-          "聲音。用於即時播放與離線渲染的單一混音器、樂器與效果器，以及用於擬音（foley）與樂器音符的本地模型（ raea make sao…",
-          "為 Agent 而生。它所繪製的一切皆可作為資料進行查詢，因此 Agent 可以渲染一幀、觀察它，並在不需……的情況下修正錯誤。"
+          "聲音。用於即時播放與離線渲染的單一混音器、樂器與特效，以及用於擬音 (foley) 與樂器音符的本地模型 ( raea make sao…",
+          "為 Agent 量身打造。它所繪製的一切都保持為可查詢的資料，因此 Agent 可以渲染一幀、觀察它，並在不需……的情況下修正錯誤。"
         ],
         "translated": true,
         "translation_version": 2,
-        "description_src": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows."
+        "description_src": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows."
       },
       "summary_date": "2026-12-30",
       "last": {
-        "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+        "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",
         "language": "TypeScript",
-        "stars": 7767,
+        "stars": 9561,
         "url": "https://github.com/shinyobjectz/raea"
       }
     },
@@ -15660,7 +15666,8 @@
     "physicsdolphin/nv-uefi-unlocker": {
       "first_seen": "2026-12-31",
       "dates": [
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
       "summary": {
         "intro": "你的 GeForce 正以半速跑 AI——这个工具在驱动加载前把它修复。",
@@ -15712,8 +15719,238 @@
       "last": {
         "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
         "language": "Rust",
-        "stars": 5854,
+        "stars": 7767,
         "url": "https://github.com/physicsdolphin/nv-uefi-unlocker"
+      }
+    },
+    "soxoj/maigret": {
+      "first_seen": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ],
+      "summary": {
+        "intro": "Maigret collects a dossier on a person by username only , checking for accounts on a huge number of sites and gathering all the available information from web pages. No API keys required. AI profiling (demo) .",
+        "features": [
+          "Supports 30,000+ sites ( see full list ). A default run checks the 500 highest-ranked sites by traffic; pass -a to scan everything, or --tag…",
+          "Embeddable in Python projects — import maigret and run searches programmatically (see library usage ).",
+          "Extracts all available information about the account owner from profile pages and site APIs, including links to other accounts.",
+          "Performs recursive search using discovered usernames and other IDs.",
+          "Allows filtering by tags (site categories, countries).",
+          "Detects and partially bypasses blocks, censorship, and CAPTCHA."
+        ],
+        "categories": [
+          "資訊安全",
+          "開發者工具",
+          "自動化 / 爬蟲"
+        ],
+        "kind": "命令列工具",
+        "topics": [
+          "cli",
+          "cybersecurity",
+          "identification",
+          "information-gathering",
+          "infosec",
+          "investigation",
+          "open-source",
+          "osint"
+        ],
+        "image": "https://raw.githubusercontent.com/soxoj/maigret/main/static/maigret.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/soxoj/maigret",
+        "homepage": "https://maigret.app/gh",
+        "license": "MIT",
+        "created_at": "2020-06-27T14:16:42Z",
+        "open_issues": 84,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/31013580?v=4",
+        "description_zh": "🕵️‍♂️ 從 3 萬個網站透過使用者名稱收集個人的檔案",
+        "intro_zh": "Maigret 僅需透過使用者名稱即可收集個人的檔案，檢查大量網站上的帳號並從網頁中收集所有可用資訊。不需要 API keys。AI profiling (demo)。",
+        "features_zh": [
+          "支援 30,000+ 個網站（參閱完整列表）。預設執行會檢查流量排名前 500 的網站；使用 -a 參數可掃描所有內容，或使用 --tag…",
+          "可嵌入 Python 專案中 — 透過 import maigret 並以程式化方式執行搜尋（參閱 library usage）。",
+          "從個人檔案頁面與網站 API 中提取關於帳號持有人的所有可用資訊，包括指向其他帳號的連結。",
+          "使用發現的使用者名稱與其他 ID 進行遞迴搜尋。",
+          "允許透過標籤（網站分類、國家）進行篩選。",
+          "偵測並部分繞過封鎖、審查與 CAPTCHA。"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites"
+      },
+      "summary_date": "2027-01-01",
+      "last": {
+        "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+        "language": "Python",
+        "stars": 42931,
+        "url": "https://github.com/soxoj/maigret"
+      }
+    },
+    "hatchet-dev/hatchet": {
+      "first_seen": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ],
+      "summary": {
+        "intro": "Hatchet is a platform for orchestrating background tasks, AI agents, and durable workflows at scale. It supports applications written in Python, TypeScript, Go and Ruby, and can be used as a service through Hatchet Cloud or self-hosting .",
+        "features": [
+          "Background tasks : Hatchet supports one-off background tasks defined as simple functions.",
+          "Retries : flexible and configurable retry policies for tasks, with optional exponential backoff",
+          "Cron jobs and scheduled runs for scheduling tasks at some point in the future",
+          "Task routing based on strict conditions, like worker labels , or more complex, weighted scheduling rules using worker affinity",
+          "Event-based triggering and listeners to build event-driven, highly distributed systems",
+          "Webhook-based triggering for easily triggering Hatchet tasks from upstream data sources"
+        ],
+        "categories": [
+          "自動化 / 爬蟲",
+          "AI Agent",
+          "後端 / API"
+        ],
+        "kind": "應用程式",
+        "topics": [
+          "concurrency",
+          "dag",
+          "distributed",
+          "distributed-systems",
+          "durable-execution",
+          "event-driven",
+          "fastapi",
+          "golang"
+        ],
+        "image": "https://raw.githubusercontent.com/hatchet-dev/hatchet/HEAD/assets/hatchet_logo_light.svg",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/hatchet-dev/hatchet",
+        "homepage": "https://hatchet.run",
+        "license": "MIT",
+        "created_at": "2023-12-15T17:50:29Z",
+        "open_issues": 62,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/118301880?v=4",
+        "description_zh": "🪓 用於背景任務、AI agents 與持久化工作流（durable workflows）的編排引擎",
+        "intro_zh": "Hatchet 是一個用於大規模編排背景任務、AI agents 與持久化工作流的平台。它支援使用 Python、TypeScript、Go 與 Ruby 編寫的應用程式，並可以透過 Hatchet Cloud 或自行託管（self-hosting）作為服務使用。",
+        "features_zh": [
+          "背景任務：Hatchet 支援定義為簡單函式的單次（one-off）背景任務。",
+          "重試機制：針對任務提供靈活且可配置的重試策略，並可選擇指數退避（exponential backoff）",
+          "Cron jobs 與排程執行：用於在未來特定時間點排程任務",
+          "任務路由：基於嚴格條件（如 worker labels）或更複雜的加權排程規則（使用 worker affinity）進行任務路由",
+          "事件驅動觸發與監聽器：用於構建事件驅動且高度分散的系統",
+          "Webhook 觸發：可輕鬆地從上游資料來源觸發 Hatchet 任務"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows"
+      },
+      "summary_date": "2027-01-01",
+      "last": {
+        "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+        "language": "Go",
+        "stars": 8756,
+        "url": "https://github.com/hatchet-dev/hatchet"
+      }
+    },
+    "bytedance/deer-flow": {
+      "first_seen": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ],
+      "summary": {
+        "intro": "On February 28th, 2026, DeerFlow claimed the 🏆 #1 spot on GitHub Trending following the launch of version 2. Thanks a million to our incredible community — you made this happen! 💪🔥",
+        "features": [
+          "Daniel Walnut",
+          "Henry Li"
+        ],
+        "categories": [
+          "AI Agent",
+          "大型語言模型 / LLM",
+          "自動化 / 爬蟲"
+        ],
+        "kind": "Agent Skills / 提示詞",
+        "topics": [
+          "agent",
+          "agentic",
+          "agentic-framework",
+          "agentic-workflow",
+          "ai",
+          "ai-agents",
+          "deep-research",
+          "harness"
+        ],
+        "image": "https://camo.githubusercontent.com/be4135abf768863e04a101a4090c164ed2a653014a6b1d46b4d37d15a303ba32/68747470733a2f2f736631362d73672e74696b746f6b63646e2e636f6d2f6f626a2f6564656e2d73672f6875627365683762736270732f32303235313230382d3136303130382e706e67",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/bytedance/deer-flow",
+        "homepage": "https://deerflow.tech",
+        "license": "MIT",
+        "created_at": "2025-05-07T02:50:19Z",
+        "open_issues": 971,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/4158466?v=4",
+        "description_zh": "一個開源的長時程 (long-horizon) SuperAgent 框架，具備研究、編碼與創作能力。透過 sandbox、memory、tools、skill、subagents 與 message gateway 的協助，它能處理從數分鐘到數小時不等、不同難度的任務。",
+        "intro_zh": "在 2026 年 2 月 28 日，DeerFlow 在推出 version 2 後，成功奪下 GitHub Trending 的 🏆 第一名。萬分感謝我們不可思議的社群 — 是你們讓這一切成為可能！💪🔥",
+        "features_zh": [
+          "Daniel Walnut",
+          "Henry Li"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours."
+      },
+      "summary_date": "2027-01-01",
+      "last": {
+        "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+        "language": "Python",
+        "stars": 88278,
+        "url": "https://github.com/bytedance/deer-flow"
+      }
+    },
+    "OpenBMB/MiniCPM-o": {
+      "first_seen": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ],
+      "summary": {
+        "intro": "MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model . Built on a 35B-A3B MoE architecture, it extends full-duplex interaction from conversation to autonomous action. It continuously processes live video and audio while speaking, reasoning, and calling tools.",
+        "features": [
+          "🛠️ Native full-duplex omni-modal tool calling: With OmniAgent-Flow , MiniCPM-o 5.5 uses time-division multiplexing (TDM) to interleave live…",
+          "🏆 Open-source full-duplex omni-modal SOTA: MiniCPM-o 5.5 achieves SOTA among sub-100B omni-modal models .",
+          "🧩 Customizable full-duplex interaction: MiniCPM-o 5.5 natively supports DuFlex , enabling flexible customization of full-duplex interactions…",
+          "🖥️ Parallel foreground and background execution: MiniCPM-o 5.5 acts as a real-time full-duplex front-end while delegating computer use (CUA)…",
+          "⚡ Low-latency on-device inference: MiniCPM-o 5.5 runs in real time locally on M4 iPad , accelerated by Lookahead Expert Scheduling 2.0 (LES…",
+          "🔌 Broad hardware and serving ecosystem: MiniCPM-o 5.5 supports Huawei Ascend, Intel, AMD, MetaX, Houmo AI, and Calculet on Day 0, with wider…"
+        ],
+        "categories": [
+          "多媒體"
+        ],
+        "kind": "",
+        "topics": [
+          "minicpm",
+          "minicpm-o",
+          "minicpm-v",
+          "multi-modal"
+        ],
+        "image": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/HEAD/assets/minicpmo5dot5/minicpm-o-5_5.png",
+        "image_is_og": false,
+        "og_image": "https://opengraph.githubassets.com/1/OpenBMB/MiniCPM-o",
+        "homepage": "",
+        "license": "Apache-2.0",
+        "created_at": "2024-01-29T05:30:33Z",
+        "open_issues": 85,
+        "owner_avatar": "https://avatars.githubusercontent.com/u/89920203?v=4",
+        "description_zh": "在思考與行動的同時，進行視覺、聽覺與語言互動。",
+        "intro_zh": "MiniCPM-o 5.5 是全球首個原生全雙工全模態 Agent 模型。基於 35B-A3B MoE 架構，它將全雙工互動從對話擴展到自主行動。它在說話、推理與呼叫工具的同時，能持續處理即時影片與音訊。",
+        "features_zh": [
+          "🛠️ 原生全雙工全模態工具呼叫：透過 OmniAgent-Flow，MiniCPM-o 5.5 使用時分多工 (TDM) 技術來交錯處理即時……",
+          "🏆 開源全雙工全模態 SOTA：MiniCPM-o 5.5 在 100B 以下的全模態模型中達到了 SOTA 水準。",
+          "🧩 可自定義的全雙工互動：MiniCPM-o 5.5 原生支援 DuFlex，實現了全雙工互動的靈活自定義……",
+          "🖥️ 前景與背景並行執行：MiniCPM-o 5.5 作為即時全雙工前端運作，同時將電腦使用 (CUA) 委派給……",
+          "⚡ 低延遲裝置端推論：MiniCPM-o 5.5 可在 M4 iPad 上進行本地即時執行，並透過 Lookahead Expert Scheduling 2.0 (LES) 加速……",
+          "🔌 廣泛的硬體與服務生態系：MiniCPM-o 5.5 在 Day 0 即支援 Huawei Ascend、Intel、AMD、MetaX、Houmo AI 與 Calculet，並隨著……"
+        ],
+        "translated": true,
+        "translation_version": 2,
+        "description_src": "See, listen, and speak while thinking and acting."
+      },
+      "summary_date": "2027-01-01",
+      "last": {
+        "description": "See, listen, and speak while thinking and acting.",
+        "language": "Python",
+        "stars": 28041,
+        "url": "https://github.com/OpenBMB/MiniCPM-o"
       }
     }
   }

@@ -1,0 +1,60 @@
+{
+  "date": "2027-01-01",
+  "full_name": "bytedance/deer-flow",
+  "reason": "字節跳動出品的長時程 SuperAgent 框架，具備強大自主能力。",
+  "repo": {
+    "full_name": "bytedance/deer-flow",
+    "url": "https://github.com/bytedance/deer-flow",
+    "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+    "description_zh": "一個開源的長時程 (long-horizon) SuperAgent 框架，具備研究、編碼與創作能力。透過 sandbox、memory、tools、skill、subagents 與 message gateway 的協助，它能處理從數分鐘到數小時不等、不同難度的任務。",
+    "language": "Python",
+    "stars": 88278,
+    "stars_period": 376,
+    "forks": 12642,
+    "license": "MIT",
+    "categories": [
+      "AI Agent",
+      "大型語言模型 / LLM",
+      "自動化 / 爬蟲"
+    ],
+    "first_time": true,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/4158466?v=4",
+    "homepage": "https://deerflow.tech",
+    "image": "https://camo.githubusercontent.com/be4135abf768863e04a101a4090c164ed2a653014a6b1d46b4d37d15a303ba32/68747470733a2f2f736631362d73672e74696b746f6b63646e2e636f6d2f6f626a2f6564656e2d73672f6875627365683762736270732f32303235313230382d3136303130382e706e67",
+    "rank": 9
+  },
+  "card": {
+    "hook": "字節跳動新出的 GitHub 第一名專案！",
+    "tagline": "能研究、能寫 Code、能創作的長時程 SuperAgent 框架",
+    "points": [
+      {
+        "icon": "⏳",
+        "title": "長時程任務",
+        "text": "能處理數分鐘到數小時不等的高難度任務"
+      },
+      {
+        "icon": "🧠",
+        "title": "強大自主能力",
+        "text": "透過 memory 與 subagents 協助執行"
+      },
+      {
+        "icon": "🛠️",
+        "title": "豐富工具鏈",
+        "text": "具備 sandbox、tools 與 skill 等功能"
+      }
+    ],
+    "audience": "需要自動化 AI Agent 的開發者",
+    "image_prompt": "A majestic deer made of flowing liquid light running through a digital forest. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#ByteDance",
+    "#SuperAgent",
+    "#LongHorizon",
+    "#Python",
+    "#AI自動化"
+  ],
+  "brief": "專案：bytedance/deer-flow\n描述：一個開源的長時程 (long-horizon) SuperAgent 框架，具備研究、編碼與創作能力。透過 sandbox、memory、tools、skill、subagents 與 message gateway 的協助，它能處理從數分鐘到數小時不等、不同難度的任務。\n介紹：在 2026 年 2 月 28 日，DeerFlow 在推出 version 2 後，成功奪下 GitHub Trending 的 🏆 第一名。萬分感謝我們不可思議的社群 — 是你們讓這一切成為可能！💪🔥\n功能：Daniel Walnut；Henry Li\n分類：AI Agent、大型語言模型 / LLM、自動化 / 爬蟲　語言：Python\n星數：88278，今天新增 376\n出品：字節跳動（大公司或知名團隊，開頭可以點出來）\n今天第一次上 GitHub Trending\n推薦理由：字節跳動出品的長時程 SuperAgent 框架，具備強大自主能力。",
+  "image": "picks/2027-01-01.jpg",
+  "video": "picks/2027-01-01.mp4"
+}
