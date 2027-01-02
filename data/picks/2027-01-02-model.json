@@ -1,0 +1,51 @@
+{
+  "date": "2027-01-02-model",
+  "day": "2027-01-02",
+  "kind": "model",
+  "model_id": "openbmb/MiniCPM-o-5_5",
+  "repo": {
+    "full_name": "openbmb/MiniCPM-o-5_5",
+    "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "categories": [
+      "大型語言模型 / LLM"
+    ]
+  },
+  "card": {
+    "hook": "能看、能聽、能說的 AI 代理人",
+    "tagline": "MiniCPM-o 5.5 是具備全雙工能力的強大多模態模型",
+    "points": [
+      {
+        "icon": "👁️",
+        "title": "全雙工多模態",
+        "text": "能同時處理即時視訊、音訊與推理"
+      },
+      {
+        "icon": "🛠️",
+        "title": "自主工具調用",
+        "text": "在對話時能持續執行任務與工具"
+      },
+      {
+        "icon": "⚡",
+        "title": "低延遲推論",
+        "text": "透過 MoE 架構優化，減少記憶體佔用"
+      }
+    ],
+    "audience": "想開發 AI Agent 的開發者",
+    "image_prompt": "A futuristic translucent jellyfish pulsing with glowing neural networks and flowing data streams. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "title": "🤗 本週 AI 模型",
+  "summary": [
+    "<a href=\"https://huggingface.co/openbmb/MiniCPM-o-5_5\">openbmb/MiniCPM-o-5_5</a>｜多模態"
+  ],
+  "image": "picks/2027-01-02-model.jpg",
+  "reply": "🔗 模型頁面 https://huggingface.co/openbmb/MiniCPM-o-5_5",
+  "ig_link": "🔗 Hugging Face huggingface.co/openbmb/MiniCPM-o-5_5",
+  "tags": [
+    "#MiniCPM-o",
+    "#多模態模型",
+    "#MoE架構",
+    "#AI智能體",
+    "#即時語音視覺"
+  ],
+  "brief": "這次介紹的是 Hugging Face 上這週最熱門的開源 AI 模型（不是 GitHub 專案），可以下載到自己的電腦或伺服器上跑。\n模型：openbmb/MiniCPM-o-5_5\n作者：OpenBMB\n用途：多模態\n參數量：36B\n授權：apache-2.0\n讚數：1083，最近 30 天下載 6204 次\n建立日期：2026-12-28\n模型說明（英文，節錄）：MiniCPM-o 5.5 See, listen, and speak while thinking and acting Try It Live &nbsp; Global / CN &emsp;·&emsp; API Guide &nbsp; Global / CN Quick Start &nbsp;·&nbsp; Examples &nbsp;·&nbsp; Model Weights &nbsp;·&nbsp; Evaluation &nbsp;·&nbsp; GitHub &nbsp;·&nbsp; Blog &ensp;|&ensp; 中文 MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**. Built on a **35B-A3B MoE** architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions. ## Highlights - **🛠️ Native full-duplex omni-modal tool calling:** Extending Omni-Flow into **OmniAgent-Flow**, MiniCPM-o 5.5 uses time-division multiplexing (TDM) to interleave continuous video and audio perception, speech generation, variable-length reasoning, and tool execution on a unified timeline. The model continues perceiving the scene and conversing while tools execute, dynamically adapting to user barge-in and intent shifts in real time. - **🏆 Open-source full-duplex omni-modal SOTA:** MiniCPM-o 5.5 achieves **SOTA among omni-modal models under 100B parameters**, scoring **76.6** on **Omni-StreamingEval**, **86.4** on **FDB v1.5**, and **60.0** on **FDB v3**, surpassing **Doubao-Seed-Realtime-1.0** (61.5), **GPT-Live-1** (80.1), and **Gemini 4 Live** (59.0), respectively. It delivers the strongest sub-100B audio and omni-modal understanding without trade-offs, preserving strong general vision-language and reasoning performance. - **🧩 Customizable full-duplex interaction:** **[DuFlex](https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/DuFlex_en.md)** is a native full-duplex interaction paradigm that makes the model's real-time perception, turn-taking, and action policies directly steerable through lightweight harness design. By configuring multimodal context streams, behavioral prompts, and tool schemas without external state-machine scaffolding, developers can specify what the model monitors, when it speaks proactively or acts silently, and whether outputs render as speech or structured UI. - **🖥️ Parallel foreground–background agent execution:** **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** decouples low-latency foreground duplex interaction from asynchronous, long-horizon background execution, integrating external coding and working agents such as **Codex** and **Claude Code**. Through **AgentBus** and shared memory, MiniCPM-o 5.5 dispatches, updates, and cancels background tasks without blocking live conversation. - **⚡ Low-latency on-device MoE inference:** **Lookahead Expert Scheduling 2.0 (LES 2.0)** extends cross-layer lookahead expert scheduling from decoding to the prefill stage. Combined with on-device memory and quantization optimizations, it reduces memory footprint by **82%** (**42.4 → 7.58 GiB**) and P95 frame-level decision latency from **2.28 s to 0.88 s**, enabling real-time local full-duplex interaction on **M4 iPad**. - **🔌 Broad hardware and serving ecosystem:** Day-0 hardware adaptations cover **Huawei Ascend, Intel, MetaX, and Houmo AI**, with broader multi-chip support via **FlagOS (FlagRelease)** and ready-to-run inference across **vLLM, vLLM-Omni, SGLang-Omni, llama.cpp, and llama.cpp-omni**. ## Evaluation We evaluate MiniCPM-o 5.5 along two dimensions: full-duplex interaction and foundational capabilities across modalities. ### Full-Duplex Interaction and Agent Capabilities ### Foundatio…"
+}

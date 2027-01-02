@@ -1,0 +1,58 @@
+{
+  "date": "2027-01-02",
+  "full_name": "OpenBMB/MiniCPM-o",
+  "reason": "全球首個原生全雙工全模態 Agent，實現邊說邊看邊動。",
+  "repo": {
+    "full_name": "OpenBMB/MiniCPM-o",
+    "url": "https://github.com/OpenBMB/MiniCPM-o",
+    "description": "See, listen, and speak while thinking and acting.",
+    "description_zh": "在思考與行動的同時，進行視覺、聽覺與語言互動。",
+    "language": "Python",
+    "stars": 28369,
+    "stars_period": 362,
+    "forks": 2228,
+    "license": "Apache-2.0",
+    "categories": [
+      "多媒體"
+    ],
+    "first_time": false,
+    "is_new_repo": false,
+    "owner_avatar": "https://avatars.githubusercontent.com/u/89920203?v=4",
+    "homepage": "",
+    "image": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/HEAD/assets/minicpmo5dot5/minicpm-o-5_5.png",
+    "rank": 6
+  },
+  "card": {
+    "hook": "OpenBMB 出手！邊說邊看邊動",
+    "tagline": "全球首個原生全雙工全模態 Agent 模型",
+    "points": [
+      {
+        "icon": "🎙️",
+        "title": "全雙工互動",
+        "text": "邊說話、邊推理、邊呼叫工具"
+      },
+      {
+        "icon": "👁️",
+        "title": "即時多模態",
+        "text": "持續處理即時影片與音訊資訊"
+      },
+      {
+        "icon": "⚡",
+        "title": "低延遲推論",
+        "text": "可在 M4 iPad 進行本地即時執行"
+      }
+    ],
+    "audience": "AI 開發者與 Agent 研究員",
+    "image_prompt": "A multi-sensory prism refracting light, sound waves, and flowing digital data streams simultaneously. Isometric 3D render of a single centered subject floating in empty space, dark navy background, glowing neon green and cyan rim light, cinematic lighting, soft depth of field, minimalist. Pure illustration: no text, no letters, no numbers, no words, no logos, no signs, no screens, no user interface."
+  },
+  "tags": [
+    "#MiniCPM-o",
+    "#MultimodalAgent",
+    "#MoE架構",
+    "#全雙工互動",
+    "#AI開發者"
+  ],
+  "brief": "專案：OpenBMB/MiniCPM-o\n描述：在思考與行動的同時，進行視覺、聽覺與語言互動。\n介紹：MiniCPM-o 5.5 是全球首個原生全雙工全模態 Agent 模型。基於 35B-A3B MoE 架構，它將全雙工互動從對話擴展到自主行動。它在說話、推理與呼叫工具的同時，能持續處理即時影片與音訊。\n功能：🛠️ 原生全雙工全模態工具呼叫：透過 OmniAgent-Flow，MiniCPM-o 5.5 使用時分多工 (TDM) 技術來交錯處理即時……；🏆 開源全雙工全模態 SOTA：MiniCPM-o 5.5 在 100B 以下的全模態模型中達到了 SOTA 水準。；🧩 可自定義的全雙工互動：MiniCPM-o 5.5 原生支援 DuFlex，實現了全雙工互動的靈活自定義……；🖥️ 前景與背景並行執行：MiniCPM-o 5.5 作為即時全雙工前端運作，同時將電腦使用 (CUA) 委派給……；⚡ 低延遲裝置端推論：MiniCPM-o 5.5 可在 M4 iPad 上進行本地即時執行，並透過 Lookahead Expert Scheduling 2.0 (LES) 加速……；🔌 廣泛的硬體與服務生態系：MiniCPM-o 5.5 在 Day 0 即支援 Huawei Ascend、Intel、AMD、MetaX、Houmo AI 與 Calculet，並隨著……\n分類：多媒體　語言：Python\n星數：28369，今天新增 362\n出品：OpenBMB（大公司或知名團隊，開頭可以點出來）\n推薦理由：全球首個原生全雙工全模態 Agent，實現邊說邊看邊動。",
+  "image": "picks/2027-01-02.jpg",
+  "video": "picks/2027-01-02.mp4"
+}
